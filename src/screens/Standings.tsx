@@ -22,7 +22,7 @@ function Change({ value }: { value: number }) {
 const displayName = (d: Driver | undefined, n: number) =>
   d ? `${d.first_name} ${d.last_name.charAt(0)}${d.last_name.slice(1).toLowerCase()}` : `Driver #${n}`
 
-function DriverRow({ s }: { s: DriverStanding }) {
+export function DriverRow({ s }: { s: DriverStanding }) {
   return (
     <li>
       <Link to={`/driver/${s.number}`} className="st__row">
@@ -40,7 +40,7 @@ function DriverRow({ s }: { s: DriverStanding }) {
   )
 }
 
-function TeamRow({ s }: { s: TeamStanding }) {
+export function TeamRow({ s }: { s: TeamStanding }) {
   const names = s.drivers.map((d) => d.last_name.charAt(0) + d.last_name.slice(1).toLowerCase()).join(' · ')
   return (
     <li>

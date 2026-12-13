@@ -1,0 +1,25 @@
+.home__block + .home__block {
+  margin-top: var(--s-5);
+}
+
+.home__lead + .home__block {
+  margin-top: var(--s-6);
+}
+
+.home__season-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-2);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.home__champion {
+  margin-top: var(--s-1);
+  color: var(--ink-2);
+}
+
+.home__champion b {
+  color: var(--ink);
+  font-weight: 600;
+}

@@ -12,10 +12,6 @@ function Pending({ title, phase, children }: { title: string; phase: number; chi
   )
 }
 
-export function HomeScreen() {
-  return <Pending title="Home" phase={4} />
-}
-
 export function DriverScreen() {
   return <Pending title="Driver" phase={5} />
 }

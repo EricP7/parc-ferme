@@ -148,5 +148,6 @@ export function useStandings(season: number) {
     /** True when the season has no finished points session yet. */
     noneYet: !!calendar && candidates.length === 0,
     calendar,
+    now,
   }
 }

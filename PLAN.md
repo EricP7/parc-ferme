@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **building**: phases 1–3 done 2026-12-13. Next: phase 4 (Home).
+Status: **building**: phases 1–4 done 2026-12-13. Next: phase 5 (Driver / Team detail).
 
 ---
 
@@ -43,7 +43,9 @@ so the app calls it directly from the browser. **No backend needed.**
 
 Notes / quirks found while probing:
 
-- **Rate limit: 3 requests/second** on the hosted API (returns 429). Must queue + cache.
+- **Rate limit: 3 requests/second and 30/minute** on the free tier (returns 429, no Retry-After).
+  The client queue enforces both (3 per 1.1 s, 28 per 61 s); a 429 backs off 5 s, 10 s, 20 s…
+  First visit to a season costs ~10 requests; switching several seasons in a minute queues.
 - Qualifying results: `duration` and `gap_to_leader` are arrays `[Q1, Q2, Q3]`.
 - Sprint sessions: `session_type = "Race"`, `session_name = "Sprint"`.
   Sprint quali: `session_type = "Qualifying"`, `session_name = "Sprint Qualifying"`.
@@ -231,7 +233,9 @@ Standings, results and driver/team tables stay plain, dense, standard lists. Thi
 3. ~~**Standings**~~: done 2026-12-13. Drivers | Teams (`?view=teams`), ▲/▼ measured from the start of the
    round's weekend (covers Sprint + Race), "After R10 Belgian GP" / "Final · 2026" label.
    Drivers missing from the latest entry list (substitutes) are looked up in one `drivers?driver_number=…` request.
-4. **Home** — composes data from 2 and 3.
+4. ~~**Home**~~: done 2026-12-13. Adapts: a Race/Sprint/Quali result from the last 12 h leads; otherwise the
+   next-race ticket (countdown + per-day mini schedule) leads; then last race podium, top-3 drivers and teams.
+   Off-season / past seasons: "2026 season complete", champions, final race podium, final standings.
 5. **Driver / Team detail** — incl. points chart.
 6. **PWA + iPhone polish** — manifest, icons, offline, safe areas; test on device.
 7. **Deploy** to Vercel.

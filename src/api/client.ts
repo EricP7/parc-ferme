@@ -1,7 +1,7 @@
 // OpenF1 client: rate-limited request queue, retry on 429, and a local cache.
 //
-// - The hosted API allows 3 requests per second, so every request goes through
-//   one queue that starts at most MAX_PER_WINDOW requests per WINDOW_MS.
+// - The free API allows 3 requests per second AND 30 per minute, so every request
+//   goes through one queue that respects both windows (with a little margin).
 // - 429 / 5xx / network errors retry with exponential backoff.
 // - Responses are cached in IndexedDB keyed by URL. The cache is rebuildable:
 //   iOS may clear it at any time, and every read tolerates its absence.
@@ -10,8 +10,11 @@ import { createStore, get as idbGet, set as idbSet } from 'idb-keyval'
 
 export const BASE_URL = 'https://api.openf1.org/v1'
 
-const MAX_PER_WINDOW = 3
-const WINDOW_MS = 1100 // a little over 1 s to stay safely under the limit
+const LIMITS = [
+  { max: 3, ms: 1100 }, // 3 per second (a little over 1 s for margin)
+  { max: 28, ms: 61_000 }, // 30 per minute (kept under for margin)
+]
+const LONGEST = Math.max(...LIMITS.map((l) => l.ms))
 const MAX_ATTEMPTS = 5
 
 type Scalar = string | number | boolean
@@ -37,21 +40,30 @@ export function buildUrl(path: string, params: Params = {}): string {
 // ---------------------------------------------------------------------------
 // Rate-limited queue
 
-const starts: number[] = []
+const starts: number[] = [] // start times within the longest window, oldest first
 const waiting: (() => void)[] = []
 let timer: ReturnType<typeof setTimeout> | undefined
 
+/** Milliseconds until another request may start (0 = now). */
+function waitTime(now: number): number {
+  let wait = 0
+  for (const { max, ms } of LIMITS) {
+    const recent = starts.filter((t) => now - t < ms)
+    if (recent.length >= max) wait = Math.max(wait, ms - (now - recent[recent.length - max]))
+  }
+  return wait
+}
+
 function pump() {
   timer = undefined
-  const now = Date.now()
-  while (starts.length && now - starts[0] >= WINDOW_MS) starts.shift()
-  while (waiting.length && starts.length < MAX_PER_WINDOW) {
+  let now = Date.now()
+  while (starts.length && now - starts[0] >= LONGEST) starts.shift()
+  while (waiting.length && waitTime(now) === 0) {
     starts.push(now)
     waiting.shift()!()
+    now = Date.now()
   }
-  if (waiting.length && !timer) {
-    timer = setTimeout(pump, WINDOW_MS - (now - starts[0]) + 5)
-  }
+  if (waiting.length && !timer) timer = setTimeout(pump, waitTime(now) + 5)
 }
 
 function slot(): Promise<void> {
@@ -83,7 +95,9 @@ async function fetchWithRetry<T>(url: string): Promise<T> {
       if (res.status !== 429 && res.status < 500) throw new HttpError(res.status, url)
       lastError = new HttpError(res.status, url)
       const retryAfter = Number(res.headers.get('retry-after'))
-      await sleep(retryAfter > 0 ? retryAfter * 1000 : 600 * 2 ** attempt)
+      // A 429 usually means the per-minute budget is spent: back off for seconds, not ms.
+      const backoff = res.status === 429 ? 5000 * 2 ** attempt : 600 * 2 ** attempt
+      await sleep(retryAfter > 0 ? retryAfter * 1000 : backoff)
     } catch (err) {
       if (err instanceof HttpError && err.status !== 429 && err.status < 500) throw err
       lastError = err
