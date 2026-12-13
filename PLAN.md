@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **building**: phases 1–6 done 2026-12-13 (pending a test on a real iPhone). Next: phase 7 (deploy).
+Status: **live** at https://parc-ferme-beta.vercel.app (deployed 2026-12-13). Pending: test on a real iPhone.
 
 ---
 
@@ -244,7 +244,8 @@ Standings, results and driver/team tables stay plain, dense, standard lists. Thi
    precached, race media cache-first), ticket-stub app icon (`public/icons/`). Impeccable finish review: 8 fixes +
    3 regressions fixed, verdict **ship**; `DESIGN.md` + `.impeccable/design.json` written from the build.
    Still to do: install on the iPhone and try it (touch on the chart, safe areas, offline).
-7. **Deploy** to Vercel.
+7. ~~**Deploy**~~: done 2026-12-13 with the Vercel CLI (`npx vercel --prod`), project `parc-ferme`,
+   https://parc-ferme-beta.vercel.app. To deploy each push automatically, connect the GitHub repo in Vercel.
 
 ---
 
