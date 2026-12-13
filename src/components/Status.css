@@ -1,0 +1,88 @@
+.skeleton {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.skeleton__row {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--line-soft);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.status-card {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  padding: var(--s-4);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.status-card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.status-card__body {
+  color: var(--ink-2);
+}
+
+.status-card .button {
+  margin-top: var(--s-1);
+}
+
+.status-note {
+  margin-bottom: var(--s-3);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.status-note__retry {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.button {
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

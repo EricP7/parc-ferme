@@ -1,0 +1,121 @@
+.shell {
+  min-height: 100dvh;
+}
+
+/* Header: the ticket-blue shell. Extends under the status bar in standalone mode. */
+.shell__header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: calc(env(safe-area-inset-top) + var(--s-3)) max(var(--s-4), env(safe-area-inset-right))
+    var(--s-3) max(var(--s-4), env(safe-area-inset-left));
+  background: var(--shell);
+  color: var(--shell-ink);
+}
+
+.shell__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-2);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.season-picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.season-picker__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--shell-line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-1);
+  letter-spacing: 0.02em;
+  color: var(--shell-ink);
+  transition: background-color 150ms var(--ease-out);
+}
+
+.season-picker__value svg {
+  color: var(--shell-ink-2);
+}
+
+.season-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  /* 16px stops iOS zooming into the control. */
+  font-size: 16px;
+}
+
+.season-picker:hover .season-picker__value,
+.season-picker select:active + .season-picker__value {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.season-picker:has(select:focus-visible) .season-picker__value {
+  outline: 2px solid var(--shell-ink);
+  outline-offset: 2px;
+}
+
+.shell__main {
+  padding: var(--s-4) max(var(--s-4), env(safe-area-inset-right))
+    calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-6)) max(var(--s-4), env(safe-area-inset-left));
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Bottom tab bar, iOS style. */
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--tabbar);
+  border-top: 1px solid var(--tabbar-line);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  backdrop-filter: saturate(1.6) blur(16px);
+}
+
+.tabbar__tab {
+  flex: 1;
+  max-width: 160px;
+  height: var(--tabbar-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--tab-idle);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 150ms var(--ease-out);
+}
+
+.tabbar__tab:hover {
+  color: var(--ink-2);
+}
+
+.tabbar__tab.active {
+  color: var(--accent);
+}
+
+.tabbar__tab:focus-visible {
+  outline-offset: -4px;
+}

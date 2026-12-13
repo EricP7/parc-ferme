@@ -1,0 +1,122 @@
+/* Parc Fermé design tokens: "Race ticket".
+   Light: deep ticket-blue shell over pale blue-grey ground, white ticket stock.
+   Dark: the same stock at night (navy, never black-and-red). */
+
+:root {
+  color-scheme: light;
+
+  /* Shell (header) */
+  --shell: #0f2a44;
+  --shell-ink: #ffffff;
+  --shell-ink-2: #b4c6d8;
+  --shell-line: #2f4d6c;
+
+  /* Ground and ticket stock */
+  --ground: #e4ebf1;
+  --card: #ffffff;
+  --card-sunk: #f3f7fa;
+  --line: #d3dde6;
+  --line-soft: #ebf0f4;
+
+  /* Ink */
+  --ink: #0f2a44;
+  --ink-2: #4a6178;
+  --ink-3: #8597a8;
+
+  /* Meaning */
+  --accent: #1f6feb;
+  --accent-ink: #ffffff;
+  --accent-soft: #dce8fb;
+  --void: #d7261e;
+  --up: #17834a;
+  --down: #c2362b;
+
+  /* Tab bar */
+  --tabbar: rgba(255, 255, 255, 0.94);
+  --tabbar-line: #c9d5e0;
+  --tab-idle: #6e8296;
+
+  /* Type */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-text: 'Barlow', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+  --step--1: 0.75rem;   /* 12 */
+  --step-0: 0.9375rem;  /* 15 */
+  --step-1: 1.0625rem;  /* 17 */
+  --step-2: 1.375rem;   /* 22 */
+  --step-3: 1.75rem;    /* 28 */
+  --step-4: 2.25rem;    /* 36 */
+
+  /* Space (4-pt) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(15, 42, 68, 0.08), 0 2px 8px rgba(15, 42, 68, 0.06);
+
+  --tabbar-h: 56px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --shell: #081a2c;
+    --shell-ink: #eef4fa;
+    --shell-ink-2: #9fb4c8;
+    --shell-line: #21405f;
+
+    --ground: #0b1726;
+    --card: #132840;
+    --card-sunk: #0f2135;
+    --line: #24405c;
+    --line-soft: #1b334d;
+
+    --ink: #e8f0f7;
+    --ink-2: #a3b7cb;
+    --ink-3: #6d849b;
+
+    --accent: #5d9cff;
+    --accent-ink: #061629;
+    --accent-soft: #19365a;
+    --void: #ff6a5f;
+    --up: #4fc98e;
+    --down: #ff7d72;
+
+    --tabbar: rgba(10, 24, 40, 0.94);
+    --tabbar-line: #1f3a56;
+    --tab-idle: #7f95ab;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --shell: #081a2c;
+  --shell-ink: #eef4fa;
+  --shell-ink-2: #9fb4c8;
+  --shell-line: #21405f;
+  --ground: #0b1726;
+  --card: #132840;
+  --card-sunk: #0f2135;
+  --line: #24405c;
+  --line-soft: #1b334d;
+  --ink: #e8f0f7;
+  --ink-2: #a3b7cb;
+  --ink-3: #6d849b;
+  --accent: #5d9cff;
+  --accent-ink: #061629;
+  --accent-soft: #19365a;
+  --void: #ff6a5f;
+  --up: #4fc98e;
+  --down: #ff7d72;
+  --tabbar: rgba(10, 24, 40, 0.94);
+  --tabbar-line: #1f3a56;
+  --tab-idle: #7f95ab;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
