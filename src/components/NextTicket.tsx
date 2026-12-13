@@ -61,7 +61,7 @@ export function NextTicket({ round, now }: { round: Round; now: Date }) {
         <div className="next-ticket__scale" aria-hidden="true">
           {days.map((day) => (
             <div key={day} className="next-ticket__day">
-              <span>{fmtWeekday(new Date(day)).slice(0, 1)}</span>
+              <span>{fmtWeekday(new Date(day))}</span>
               <span className="next-ticket__track">
                 {round.sessions
                   .filter((s) => s.start.toDateString() === day)

@@ -42,7 +42,7 @@ function pointsSessions(rounds: Round[], now: Date): { session: Session; round: 
 }
 
 export function useStandings(season: number) {
-  const { calendar, status: calStatus, now } = useSeasonCalendar(season)
+  const { calendar, status: calStatus, now, winners } = useSeasonCalendar(season)
   const candidates = useMemo(() => (calendar ? pointsSessions(calendar.rounds, now) : []), [calendar, now])
 
   // Championship data can lag a session by a little: fall back to the previous one if empty.
@@ -149,5 +149,7 @@ export function useStandings(season: number) {
     noneYet: !!calendar && candidates.length === 0,
     calendar,
     now,
+    winners,
+    lookup,
   }
 }

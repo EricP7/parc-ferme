@@ -54,10 +54,15 @@ export function TeamDetailScreen() {
     <section className="detail">
       <BackButton />
 
-      <header className="detail-head">
-        <span className="detail-head__chip" style={{ background: teamColour(standing.colour) }} aria-hidden="true" />
+      <header
+        className="detail-head detail-head--team"
+        style={{ '--team': teamColour(standing.colour) } as React.CSSProperties}
+      >
         <div className="detail-head__text">
-          <h1 className="detail-head__name">{team}</h1>
+          <h1 className="detail-head__name">
+            <span className="swatch detail-head__swatch" aria-hidden="true" />
+            {team}
+          </h1>
           <p className="detail-head__facts">
             <b>P{standing.position}</b> in the {season} teams' championship · <b>{fmtPoints(standing.points)}</b> pts
           </p>

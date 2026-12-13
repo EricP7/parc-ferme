@@ -109,11 +109,28 @@
 }
 
 .tabbar__tab:hover {
-  color: var(--ink-2);
+  color: var(--tab-active);
 }
 
 .tabbar__tab.active {
-  color: var(--accent);
+  color: var(--tab-active);
+}
+
+/* Active tab: a short bar above the icon, like a ticket's printed band. */
+.tabbar__tab {
+  position: relative;
+}
+
+.tabbar__tab.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 0 0 3px 3px;
+  background: var(--tab-active);
 }
 
 .tabbar__tab:focus-visible {

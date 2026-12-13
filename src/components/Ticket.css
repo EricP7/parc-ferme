@@ -177,13 +177,13 @@ a.ticket:active {
 /* Completed: the stub is punched. */
 .ticket--completed .ticket__stub .punch {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 10px;
-  height: 10px;
+  top: 50%;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
   border-radius: 50%;
   background: var(--ground);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
 }
 
 /* Next / live: the stub carries the accent. */

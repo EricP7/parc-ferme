@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **building**: phases 1–5 done 2026-12-13. Next: phase 6 (PWA + iPhone polish).
+Status: **building**: phases 1–6 done 2026-12-13 (pending a test on a real iPhone). Next: phase 7 (deploy).
 
 ---
 
@@ -240,11 +240,14 @@ Standings, results and driver/team tables stay plain, dense, standard lists. Thi
    points chart (tap or drag for any round), per-round Quali / Sprint / Race / Pts table. Team: drivers, chart,
    points scored per round. The chart line uses the team colour only when it holds 3:1 contrast in both themes,
    otherwise the accent blue (most team colours fail on white).
-6. **PWA + iPhone polish** — manifest, icons, offline, safe areas; test on device.
+6. ~~**PWA + iPhone polish**~~: done 2026-12-13. `vite-plugin-pwa` manifest + service worker (app shell and fonts
+   precached, race media cache-first), ticket-stub app icon (`public/icons/`). Impeccable finish review: 8 fixes +
+   3 regressions fixed, verdict **ship**; `DESIGN.md` + `.impeccable/design.json` written from the build.
+   Still to do: install on the iPhone and try it (touch on the chart, safe areas, offline).
 7. **Deploy** to Vercel.
 
 ---
 
 ## 8. Open questions
 
-- App icon (a ticket stub would fit the Race ticket look).
+- ~~App icon~~: a tilted race ticket with a blue stub (`public/icons/icon.svg`). Change it if you prefer another.

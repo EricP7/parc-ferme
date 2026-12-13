@@ -19,11 +19,30 @@
   background: color-mix(in srgb, var(--team) 22%, var(--card-sunk));
 }
 
-.detail-head__chip {
-  flex: none;
-  width: 16px;
-  height: 56px;
-  border-radius: 4px;
+.detail-head--team {
+  background: color-mix(in srgb, var(--team) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--team) 35%, transparent);
+}
+
+/* Navy night keeps its own stock: only the border and swatch carry the team. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .detail-head--team {
+    background: var(--card);
+  }
+}
+
+:root[data-theme='dark'] .detail-head--team {
+  background: var(--card);
+}
+
+.detail-head__swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: var(--s-2);
+  border-radius: 3px;
+  background: var(--team);
+  vertical-align: 0.05em;
 }
 
 .detail-head__text {

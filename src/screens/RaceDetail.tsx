@@ -51,7 +51,6 @@ function HeroStub({ round, now, winnerName, winnerColour }: {
   return (
     <>
       {round.state === 'completed' && <span className="punch" aria-hidden="true" />}
-      <span className="stub__label">Round</span>
       <span className="stub__value hero-stub__round">{roundLabel}</span>
       {line}
     </>
@@ -114,16 +113,15 @@ export function RaceDetailScreen() {
         <div className="ticket__main hero__main">
           {m.circuit_image && <img className="hero__circuit" src={m.circuit_image} alt="" aria-hidden="true" />}
           <div className="hero__text">
+            <h1 className="hero__name">{m.meeting_name}</h1>
             <div className="hero__flagline">
               <Flag src={m.country_flag} country={m.country_name} />
-              <span>{m.country_name}</span>
+              <span>
+                {m.circuit_short_name}
+                {m.location && m.location !== m.circuit_short_name ? ` · ${m.location}` : ''}
+              </span>
               {round.isSprint && <span className="tag">Sprint</span>}
             </div>
-            <h1 className="hero__name">{m.meeting_name}</h1>
-            <p className="hero__meta">
-              {m.circuit_short_name}
-              {m.location && m.location !== m.circuit_short_name ? ` · ${m.location}` : ''}
-            </p>
             <p className="hero__meta hero__dates">{fmtDateRange(round.start, round.end)}</p>
           </div>
         </div>

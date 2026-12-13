@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRightIcon } from '../components/Icons'
 import { NextTicket } from '../components/NextTicket'
+import { Ticket } from '../components/Ticket'
 import { Podium } from '../components/Podium'
 import { QueryStatus } from '../components/Status'
 import type { Round, WeekendSession } from '../data/calendar'
@@ -62,7 +63,8 @@ export function HomeScreen() {
   const fresh = running ? justFinished(cal.rounds, now) : undefined
   const last = cal.lastCompleted
   const lastRace = last?.sessions.find((s) => s.session.session_name === 'Race')
-  const showLastRace = last && lastRace && fresh?.session.session.session_key !== lastRace.session.session_key
+  // While a weekend is running and a fresh result leads, the previous race podium is noise.
+  const showLastRace = last && lastRace && !fresh
 
   return (
     <section className="home">
@@ -108,7 +110,18 @@ export function HomeScreen() {
             to={`/race/${last.meeting.meeting_key}`}
             link="Full result"
           />
-          <Podium session={lastRace} />
+          {!running && (
+            <div className="home__final-ticket">
+              <Ticket
+                round={last}
+                winner={st.winners.get(last.meeting.meeting_key)}
+                winnerDriver={st.winners.get(last.meeting.meeting_key) ? st.lookup.get(st.winners.get(last.meeting.meeting_key)!.driver_number) : undefined}
+                now={now}
+              />
+            </div>
+          )}
+          {/* Off-season the punched ticket carries the winner; the podium would repeat it. */}
+          {running && <Podium session={lastRace} />}
         </div>
       )}
 
