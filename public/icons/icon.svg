@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f2a44"/>
+  <g transform="rotate(-12 256 256)">
+    <!-- ticket stock -->
+    <path d="M106 166a16 16 0 0 1 16-16h268a16 16 0 0 1 16 16v180a16 16 0 0 1-16 16H122a16 16 0 0 1-16-16Z" fill="#ffffff"/>
+    <!-- stub -->
+    <path d="M316 150h74a16 16 0 0 1 16 16v180a16 16 0 0 1-16 16h-74Z" fill="#1f6feb"/>
+    <!-- perforation notches -->
+    <circle cx="316" cy="150" r="15" fill="#0f2a44"/>
+    <circle cx="316" cy="362" r="15" fill="#0f2a44"/>
+    <path d="M316 176v160" stroke="#0f2a44" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>
+    <!-- punch -->
+    <circle cx="146" cy="192" r="13" fill="#0f2a44"/>
+    <!-- printed lines -->
+    <rect x="146" y="238" width="132" height="22" rx="4" fill="#0f2a44"/>
+    <rect x="146" y="276" width="92" height="14" rx="4" fill="#9fb2c4"/>
+    <rect x="146" y="304" width="112" height="14" rx="4" fill="#9fb2c4"/>
+    <!-- stub bars: the weekend drawn to scale -->
+    <rect x="336" y="214" width="22" height="10" rx="5" fill="#ffffff" opacity=".55"/>
+    <rect x="346" y="250" width="30" height="10" rx="5" fill="#ffffff" opacity=".55"/>
+    <rect x="352" y="286" width="34" height="10" rx="5" fill="#ffffff"/>
+  </g>
+</svg>
