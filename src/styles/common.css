@@ -1,0 +1,85 @@
+/* Shared screen-level patterns. */
+
+.screen-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-4);
+}
+
+.screen-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.screen-head .screen-title {
+  margin-bottom: 0;
+}
+
+.screen-head__sub {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.empty {
+  color: var(--ink-2);
+}
+
+.section-title {
+  margin: var(--s-6) 0 var(--s-3);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel {
+  padding: var(--s-2) var(--s-3) var(--s-3);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.panel__note {
+  margin-top: var(--s-2);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* iOS-style segmented control. */
+.segmented {
+  display: flex;
+  gap: 2px;
+  margin-bottom: var(--s-3);
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--seg-track);
+}
+
+.segmented__item {
+  flex: 1;
+  min-height: 32px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.segmented__item[aria-selected='true'] {
+  background: var(--seg-on);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(15, 42, 68, 0.14);
+}

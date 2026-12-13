@@ -68,6 +68,14 @@ export const queries = {
       seasonMaxAge(year),
     ),
 
+  /** Entry-list rows for specific driver numbers across a range of meetings. */
+  driversByNumber: (numbers: number[], firstMeeting: number, lastMeeting: number, year: number) =>
+    query<Driver[]>(
+      'drivers',
+      { driver_number: numbers, 'meeting_key>=': firstMeeting, 'meeting_key<=': lastMeeting },
+      seasonMaxAge(year),
+    ),
+
   drivers: (sessionKey: number) =>
     query<Driver[]>('drivers', { session_key: sessionKey }, FOREVER),
 }

@@ -14,15 +14,16 @@ const MAX_PER_WINDOW = 3
 const WINDOW_MS = 1100 // a little over 1 s to stay safely under the limit
 const MAX_ATTEMPTS = 5
 
-export type Params = Record<string, string | number | boolean | undefined>
+type Scalar = string | number | boolean
+export type Params = Record<string, Scalar | Scalar[] | undefined>
 
 /**
  * Builds an OpenF1 URL. Keys may carry a comparison operator,
- * e.g. { 'meeting_key>=': 1280 } → meeting_key>=1280.
+ * e.g. { 'meeting_key>=': 1280 } → meeting_key>=1280. Arrays repeat the key (OpenF1 ORs them).
  */
 export function buildUrl(path: string, params: Params = {}): string {
   const query = Object.entries(params)
-    .filter(([, v]) => v !== undefined)
+    .flatMap(([k, v]) => (v === undefined ? [] : Array.isArray(v) ? v.map((x) => [k, x] as const) : [[k, v] as const]))
     .map(([k, v]) => {
       const op = k.match(/[<>]=?$/)?.[0]
       const key = op ? k.slice(0, -op.length) : k

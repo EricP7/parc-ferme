@@ -58,3 +58,20 @@ export function ChevronLeftIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
+
+/** Position change marker: a small filled triangle pointing up or down. */
+export function ChangeIcon({ dir, ...props }: SVGProps<SVGSVGElement> & { dir: 'up' | 'down' }) {
+  return (
+    <svg width={8} height={8} viewBox="0 0 8 8" aria-hidden="true" {...props}>
+      <path d={dir === 'up' ? 'M4 1 7.5 7h-7Z' : 'M4 7 .5 1h7Z'} fill="currentColor" />
+    </svg>
+  )
+}
+
+export function ChevronRightIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} width={16} height={16} viewBox="0 0 16 16" strokeWidth={2} {...props}>
+      <path d="m6 3.5 4.5 4.5L6 12.5" />
+    </svg>
+  )
+}

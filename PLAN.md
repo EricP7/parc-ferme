@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **building**: phases 1–2 done 2026-12-13. Next: phase 3 (Standings).
+Status: **building**: phases 1–3 done 2026-12-13. Next: phase 4 (Home).
 
 ---
 
@@ -52,6 +52,7 @@ Notes / quirks found while probing:
 - Calendar includes "Pre-Season Testing" meetings → show separately / de-emphasised.
 - 2026 has two "Bahrain Grand Prix" meetings (one cancelled, one rescheduled) → handle `is_cancelled`.
   2026 cancelled: Bahrain (Apr 10) and Saudi Arabian (Apr 17) GPs.
+- Repeated keys are ORed: `drivers?driver_number=22&driver_number=31` returns both.
 - Empty queries return **404** `{"detail":"No results found."}`, which the client treats as `[]`.
 - `drivers.country_code` is null → no nationality flags for drivers.
 - Team standings have no logo → use team colour as the visual marker.
@@ -227,7 +228,9 @@ Standings, results and driver/team tables stay plain, dense, standard lists. Thi
    auto-scroll to next race, schedule with true-time bars, Race / Sprint / Quali / Sprint Quali tabs.
    Winners for the whole season come from one `session_result?position=1&meeting_key>=…` request.
    Dev-only clock override: open `http://localhost:5199/?now=2026-07-25T10:00:00Z#/calendar` to test race-weekend states.
-3. **Standings** — drivers + teams.
+3. ~~**Standings**~~: done 2026-12-13. Drivers | Teams (`?view=teams`), ▲/▼ measured from the start of the
+   round's weekend (covers Sprint + Race), "After R10 Belgian GP" / "Final · 2026" label.
+   Drivers missing from the latest entry list (substitutes) are looked up in one `drivers?driver_number=…` request.
 4. **Home** — composes data from 2 and 3.
 5. **Driver / Team detail** — incl. points chart.
 6. **PWA + iPhone polish** — manifest, icons, offline, safe areas; test on device.

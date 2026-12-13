@@ -16,6 +16,10 @@ export function HomeScreen() {
   return <Pending title="Home" phase={4} />
 }
 
-export function StandingsScreen() {
-  return <Pending title="Standings" phase={3} />
+export function DriverScreen() {
+  return <Pending title="Driver" phase={5} />
+}
+
+export function TeamScreen() {
+  return <Pending title="Team" phase={5} />
 }
