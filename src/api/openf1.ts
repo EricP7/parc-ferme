@@ -76,6 +76,30 @@ export const queries = {
       seasonMaxAge(year),
     ),
 
+  /** One driver's championship rows for a season (one per Race/Sprint). */
+  driverProgress: (driverNumber: number, firstMeeting: number, lastMeeting: number, year: number) =>
+    query<ChampionshipDriver[]>(
+      'championship_drivers',
+      { driver_number: driverNumber, 'meeting_key>=': firstMeeting, 'meeting_key<=': lastMeeting },
+      seasonMaxAge(year),
+    ),
+
+  /** One driver's results for a season (includes practice; filter by session). */
+  driverResults: (driverNumber: number, firstMeeting: number, lastMeeting: number, year: number) =>
+    query<SessionResult[]>(
+      'session_result',
+      { driver_number: driverNumber, 'meeting_key>=': firstMeeting, 'meeting_key<=': lastMeeting },
+      seasonMaxAge(year),
+    ),
+
+  /** One team's championship rows for a season. */
+  teamProgress: (teamName: string, firstMeeting: number, lastMeeting: number, year: number) =>
+    query<ChampionshipTeam[]>(
+      'championship_teams',
+      { team_name: teamName, 'meeting_key>=': firstMeeting, 'meeting_key<=': lastMeeting },
+      seasonMaxAge(year),
+    ),
+
   drivers: (sessionKey: number) =>
     query<Driver[]>('drivers', { session_key: sessionKey }, FOREVER),
 }

@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { queries } from '../api/openf1'
 import { useQuery } from '../api/useQuery'
-import { ChevronLeftIcon } from '../components/Icons'
 import { Results } from '../components/Results'
 import { Schedule } from '../components/Schedule'
 import { QueryStatus, Skeleton } from '../components/Status'
@@ -11,6 +10,7 @@ import type { Round, WeekendSession } from '../data/calendar'
 import { useSeasonCalendar } from '../data/useSeasonCalendar'
 import { fmtCountdown, fmtDateRange, teamColour } from '../lib/format'
 import { useSeason } from '../season'
+import { BackButton } from './BackButton'
 import './RaceDetail.css'
 
 const TAB_ORDER = ['Race', 'Sprint', 'Qualifying', 'Sprint Qualifying', 'Sprint Shootout']
@@ -24,19 +24,6 @@ function resultSessions(round: Round): WeekendSession[] {
   return round.sessions
     .filter((s) => TAB_ORDER.includes(s.session.session_name) && (s.state === 'completed' || s.state === 'live'))
     .sort((a, b) => TAB_ORDER.indexOf(a.session.session_name) - TAB_ORDER.indexOf(b.session.session_name))
-}
-
-function BackLink() {
-  const navigate = useNavigate()
-  return (
-    <button
-      className="back"
-      onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/calendar'))}
-    >
-      <ChevronLeftIcon />
-      Back
-    </button>
-  )
 }
 
 function HeroStub({ round, now, winnerName, winnerColour }: {
@@ -86,7 +73,7 @@ export function RaceDetailScreen() {
   if (meetingQ.loading || (year && !calendar && !status.error)) {
     return (
       <section className="race">
-        <BackLink />
+        <BackButton fallback="/calendar" />
         <Skeleton rows={6} />
       </section>
     )
@@ -95,7 +82,7 @@ export function RaceDetailScreen() {
   if (!round) {
     return (
       <section className="race">
-        <BackLink />
+        <BackButton fallback="/calendar" />
         {meetingQ.error || status.error ? (
           <QueryStatus state={meetingQ.error ? meetingQ : status} what="this race" />
         ) : (
@@ -121,7 +108,7 @@ export function RaceDetailScreen() {
 
   return (
     <section className="race">
-      <BackLink />
+      <BackButton fallback="/calendar" />
 
       <header className={`ticket ticket--hero ticket--${round.state}`}>
         <div className="ticket__main hero__main">

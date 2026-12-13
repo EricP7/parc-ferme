@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **building**: phases 1–4 done 2026-12-13. Next: phase 5 (Driver / Team detail).
+Status: **building**: phases 1–5 done 2026-12-13. Next: phase 6 (PWA + iPhone polish).
 
 ---
 
@@ -236,7 +236,10 @@ Standings, results and driver/team tables stay plain, dense, standard lists. Thi
 4. ~~**Home**~~: done 2026-12-13. Adapts: a Race/Sprint/Quali result from the last 12 h leads; otherwise the
    next-race ticket (countdown + per-day mini schedule) leads; then last race podium, top-3 drivers and teams.
    Off-season / past seasons: "2026 season complete", champions, final race podium, final standings.
-5. **Driver / Team detail** — incl. points chart.
+5. ~~**Driver / Team detail**~~: done 2026-12-13. Driver: headshot, team, P / pts / wins / podiums, cumulative
+   points chart (tap or drag for any round), per-round Quali / Sprint / Race / Pts table. Team: drivers, chart,
+   points scored per round. The chart line uses the team colour only when it holds 3:1 contrast in both themes,
+   otherwise the accent blue (most team colours fail on white).
 6. **PWA + iPhone polish** — manifest, icons, offline, safe areas; test on device.
 7. **Deploy** to Vercel.
 
