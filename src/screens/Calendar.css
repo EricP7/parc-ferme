@@ -1,0 +1,66 @@
+.screen-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.screen-head .screen-title {
+  margin-bottom: 0;
+}
+
+.screen-head__sub {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.empty {
+  color: var(--ink-2);
+}
+
+/* Testing: de-emphasised, compact rows above the tickets. */
+.testing {
+  margin-bottom: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.testing__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.testing__row + .testing__row {
+  border-top: 1px solid var(--line);
+}
+
+.testing__row .flag {
+  width: 18px;
+  height: 12px;
+}
+
+.testing__name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.testing__row:hover .testing__name {
+  color: var(--ink);
+}
+
+.tickets {
+  list-style: none;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.tickets .ticket {
+  scroll-margin: 96px 0 96px;
+}

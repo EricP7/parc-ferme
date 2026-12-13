@@ -50,3 +50,11 @@ export function ChevronDownIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
+
+export function ChevronLeftIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} width={20} height={20} viewBox="0 0 20 20" strokeWidth={2} {...props}>
+      <path d="m12.5 4.5-5.5 5.5 5.5 5.5" />
+    </svg>
+  )
+}

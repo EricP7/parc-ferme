@@ -13,31 +13,3 @@
   color: var(--ink-2);
 }
 
-.pending__facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.pending__facts div {
-  padding: var(--s-3) var(--s-4);
-}
-
-.pending__facts div + div {
-  border-left: 1px solid var(--line-soft);
-}
-
-.pending__facts dt {
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.pending__facts dd {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--step-4);
-  line-height: 1;
-}

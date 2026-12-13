@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **building**: phase 1 (setup) done 2026-12-13. Next: phase 2.
+Status: **building**: phases 1–2 done 2026-12-13. Next: phase 3 (Standings).
 
 ---
 
@@ -223,7 +223,10 @@ Standings, results and driver/team tables stay plain, dense, standard lists. Thi
 1. ~~**Setup**~~: done 2026-12-13. Vite + React 19 + TS at the repo root, `react-router-dom` hash routes,
    `idb-keyval` cache, self-hosted Barlow / Barlow Condensed (`@fontsource`).
    Code: `src/api/` (client, queries, `useQuery`), `src/components/` (Shell, Status, Icons), `src/styles/`.
-2. **Calendar + Race detail** — the core data flows.
+2. ~~**Calendar + Race detail**~~: done 2026-12-13. Ticket strip (punched winners, VOID, next/live stub),
+   auto-scroll to next race, schedule with true-time bars, Race / Sprint / Quali / Sprint Quali tabs.
+   Winners for the whole season come from one `session_result?position=1&meeting_key>=…` request.
+   Dev-only clock override: open `http://localhost:5199/?now=2026-07-25T10:00:00Z#/calendar` to test race-weekend states.
 3. **Standings** — drivers + teams.
 4. **Home** — composes data from 2 and 3.
 5. **Driver / Team detail** — incl. points chart.

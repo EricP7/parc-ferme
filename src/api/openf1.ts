@@ -34,6 +34,8 @@ export const queries = {
   meetings: (year: number) =>
     query<Meeting[]>('meetings', { year }, seasonMaxAge(year)),
 
+  meeting: (meetingKey: number) => query<Meeting[]>('meetings', { meeting_key: meetingKey }, HOUR),
+
   sessions: (year: number) =>
     query<Session[]>('sessions', { year }, seasonMaxAge(year)),
 
@@ -56,6 +58,14 @@ export const queries = {
       'session_result',
       { session_key: sessionKey },
       final ? FOREVER : 5 * MINUTE,
+    ),
+
+  /** Every P1 finish across a range of meetings (one request for a whole season). */
+  winners: (year: number, firstMeeting: number, lastMeeting: number) =>
+    query<SessionResult[]>(
+      'session_result',
+      { position: 1, 'meeting_key>=': firstMeeting, 'meeting_key<=': lastMeeting },
+      seasonMaxAge(year),
     ),
 
   drivers: (sessionKey: number) =>

@@ -1,6 +1,8 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Shell } from './components/Shell'
-import { CalendarScreen, HomeScreen, StandingsScreen } from './screens/Placeholders'
+import { CalendarScreen } from './screens/Calendar'
+import { HomeScreen, StandingsScreen } from './screens/Placeholders'
+import { RaceDetailScreen } from './screens/RaceDetail'
 import { SeasonProvider } from './season'
 
 // Hash routes: works on any static host and inside the installed home-screen app
@@ -14,6 +16,7 @@ export default function App() {
             <Route index element={<HomeScreen />} />
             <Route path="standings" element={<StandingsScreen />} />
             <Route path="calendar" element={<CalendarScreen />} />
+            <Route path="race/:meetingKey" element={<RaceDetailScreen />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
