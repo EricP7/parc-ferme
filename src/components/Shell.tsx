@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useSeason } from '../season'
-import { CalendarIcon, ChevronDownIcon, PodiumIcon, TicketIcon } from './Icons'
+import { BoardIcon, CalendarIcon, ChevronDownIcon, PodiumIcon } from './Icons'
 import './Shell.css'
 
 function SeasonPicker() {
@@ -25,7 +25,7 @@ function SeasonPicker() {
 }
 
 const tabs = [
-  { to: '/', label: 'Home', Icon: TicketIcon, end: true },
+  { to: '/', label: 'Home', Icon: BoardIcon, end: true },
   { to: '/standings', label: 'Standings', Icon: PodiumIcon, end: false },
   { to: '/calendar', label: 'Calendar', Icon: CalendarIcon, end: false },
 ]

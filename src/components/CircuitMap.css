@@ -1,0 +1,209 @@
+/* Circuit maps. Drawn on the board in both themes. */
+
+.cmap-mini {
+  width: 84px;
+  height: 64px;
+  flex: none;
+}
+
+.cmap-mini--empty {
+  display: block;
+}
+
+.cmap__line {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 2.25px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.cmap__start {
+  fill: var(--yellow);
+}
+
+.cpanel {
+  padding: var(--s-3) var(--s-3) var(--s-3);
+  background: var(--board);
+  color: var(--board-ink);
+  border-radius: var(--radius);
+}
+
+.cpanel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-3);
+}
+
+.cpanel__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--step-3);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.cpanel__detail {
+  font-size: var(--step--1);
+  color: var(--board-ink-2);
+}
+
+.cpanel__map {
+  margin: var(--s-2) 0 var(--s-1);
+}
+
+.cpanel__map svg {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+}
+
+.cpanel__wait {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  font-size: var(--step--1);
+  color: var(--board-ink-2);
+}
+
+.cmap__sector {
+  fill: none;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+.cmap__sector--1 {
+  stroke: var(--s1);
+}
+
+.cmap__sector--2 {
+  stroke: var(--s2);
+}
+
+.cmap__sector--3 {
+  stroke: var(--s3);
+  stroke-dasharray: 2 7;
+}
+
+.cmap__sector.is-selected {
+  stroke: var(--yellow);
+  stroke-dasharray: none;
+}
+
+.cmap__sector.is-dim {
+  opacity: 0.45;
+}
+
+.cmap__corner {
+  fill: var(--board-ink);
+  opacity: 0.78;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.cmap__line-mark {
+  fill: var(--yellow);
+}
+
+.cpanel__sectors {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.cpanel__sector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--radius-plate);
+  background: var(--board-2);
+  color: var(--board-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.cpanel__sector i {
+  width: 18px;
+  height: 5px;
+  border-radius: 2px;
+}
+
+.cpanel__sector--1 i {
+  background: var(--s1);
+}
+
+.cpanel__sector--2 i {
+  background: var(--s2);
+}
+
+.cpanel__sector--3 i {
+  background: repeating-linear-gradient(90deg, var(--s3) 0 3px, transparent 3px 6px);
+}
+
+.cpanel__sector[aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+
+.cpanel__sector[aria-pressed='true'] i {
+  background: var(--yellow-ink);
+  box-shadow: none;
+}
+
+.cpanel__sector:focus-visible {
+  outline-color: var(--yellow);
+}
+
+.cpanel__turns {
+  margin-left: auto;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--board-ink-2);
+}
+
+.cpanel__record {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--board-line);
+}
+
+.cpanel__record-label {
+  height: 34px;
+  padding: 0 var(--s-2);
+  font-size: 15px;
+}
+
+.cpanel__record-time {
+  height: 34px;
+  padding: 0 var(--s-2);
+  font-size: 24px;
+}
+
+.cpanel__holder {
+  display: grid;
+  min-width: 0;
+  font-weight: 600;
+  font-size: var(--step--1);
+  line-height: 1.25;
+}
+
+.cpanel__holder small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--board-ink-2);
+}

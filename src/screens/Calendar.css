@@ -1,8 +1,7 @@
-/* Testing: de-emphasised, compact rows above the tickets. */
+/* Testing: de-emphasised, compact rows above the season. */
 .testing {
   margin-bottom: var(--s-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-top: 1px solid var(--line);
 }
 
 .testing__row {
@@ -10,13 +9,9 @@
   align-items: center;
   gap: var(--s-2);
   min-height: 44px;
-  padding: 0 var(--s-3);
+  border-bottom: 1px solid var(--line);
   font-size: var(--step--1);
   color: var(--ink-2);
-}
-
-.testing__row + .testing__row {
-  border-top: 1px solid var(--line);
 }
 
 .testing__row .flag {
@@ -33,12 +28,153 @@
   color: var(--ink);
 }
 
-.tickets {
+/* The season: one ruled row per round. */
+.cal {
   list-style: none;
-  display: grid;
-  gap: var(--s-3);
+  border-top: 1px solid var(--line);
 }
 
-.tickets .ticket {
+.cal li {
+  border-bottom: 1px solid var(--line);
+}
+
+.cal__row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 64px;
+  padding: var(--s-3) 2px;
   scroll-margin: 96px 0 96px;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.cal__row:hover {
+  background: var(--line-soft);
+}
+
+.cal__row:active {
+  background: var(--line);
+}
+
+.cal__round {
+  align-self: start;
+  height: 34px;
+  font-size: 24px;
+}
+
+.cal__body {
+  min-width: 0;
+}
+
+.cal__name {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--step-2);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.cal__name {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.cal__name > span:not(.tag) {
+  text-wrap: balance;
+}
+
+.cal__meta {
+  margin-top: 4px;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.cal__side {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cal__side-plate {
+  height: 34px;
+  padding: 0 var(--s-2);
+  font-size: 22px;
+}
+
+.cal__side-plate.is-muted {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.cal__side-text {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Finished rounds: the whole podium as three small plates. */
+.cal__podium {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin-top: var(--s-2);
+}
+
+.cal__pod {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px 0 0;
+  border-radius: var(--radius-plate);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.cal__pod-pos {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 22px;
+  background: var(--row-plate);
+  color: var(--row-plate-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.cal__pod .team-tab {
+  height: 14px;
+  width: 4px;
+}
+
+.cal__pod-code {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* Finished rounds read quieter than what's still to come. */
+.cal__row.is-completed .cal__round {
+  opacity: 0.75;
+}
+
+/* Cancelled rounds keep their place, greyed and struck through. */
+.cal__row.is-cancelled .cal__round,
+.cal__row.is-cancelled .cal__body {
+  opacity: 0.5;
+}
+
+.cal__row.is-cancelled .cal__name > span:not(.tag) {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
 }

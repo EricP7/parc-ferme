@@ -2,7 +2,7 @@
   min-height: 100dvh;
 }
 
-/* Header: the ticket-blue shell. Extends under the status bar in standalone mode. */
+/* Header: the board. Extends under the status bar in standalone mode. */
 .shell__header {
   position: sticky;
   top: 0;
@@ -13,16 +13,16 @@
   gap: var(--s-3);
   padding: calc(env(safe-area-inset-top) + var(--s-3)) max(var(--s-4), env(safe-area-inset-right))
     var(--s-3) max(var(--s-4), env(safe-area-inset-left));
-  background: var(--shell);
-  color: var(--shell-ink);
+  background: var(--board);
+  color: var(--board-ink);
 }
 
 .shell__brand {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--step-2);
+  font-weight: 900;
+  font-size: 1.75rem;
   line-height: 1;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -35,20 +35,22 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
-  padding: 0 10px 0 12px;
-  border: 1px solid var(--shell-line);
-  border-radius: var(--radius-sm);
+  min-height: 34px;
+  padding: 0 8px 0 10px;
+  border: 1.5px solid var(--board-line);
+  border-radius: 6px;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--step-1);
-  letter-spacing: 0.02em;
-  color: var(--shell-ink);
+  font-weight: 900;
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--board-ink);
   transition: background-color 150ms var(--ease-out);
 }
 
 .season-picker__value svg {
-  color: var(--shell-ink-2);
+  width: 18px;
+  height: 18px;
+  color: var(--board-ink-2);
 }
 
 .season-picker select {
@@ -63,11 +65,11 @@
 
 .season-picker:hover .season-picker__value,
 .season-picker select:active + .season-picker__value {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--board-2);
 }
 
 .season-picker:has(select:focus-visible) .season-picker__value {
-  outline: 2px solid var(--shell-ink);
+  outline: 2px solid var(--yellow);
   outline-offset: 2px;
 }
 
@@ -78,7 +80,7 @@
   margin: 0 auto;
 }
 
-/* Bottom tab bar, iOS style. */
+/* Bottom tab bar: board black, the active tab in yellow. */
 .tabbar {
   position: fixed;
   inset: auto 0 0 0;
@@ -87,12 +89,11 @@
   justify-content: space-around;
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--tabbar);
-  border-top: 1px solid var(--tabbar-line);
-  -webkit-backdrop-filter: saturate(1.6) blur(16px);
-  backdrop-filter: saturate(1.6) blur(16px);
+  border-top: 1px solid var(--board-line);
 }
 
 .tabbar__tab {
+  position: relative;
   flex: 1;
   max-width: 160px;
   height: var(--tabbar-h);
@@ -101,7 +102,7 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  color: var(--tab-idle);
+  color: var(--board-ink-2);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -109,30 +110,14 @@
 }
 
 .tabbar__tab:hover {
-  color: var(--tab-active);
+  color: var(--board-ink);
 }
 
 .tabbar__tab.active {
-  color: var(--tab-active);
-}
-
-/* Active tab: a short bar above the icon, like a ticket's printed band. */
-.tabbar__tab {
-  position: relative;
-}
-
-.tabbar__tab.active::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 28px;
-  height: 3px;
-  margin-left: -14px;
-  border-radius: 0 0 3px 3px;
-  background: var(--tab-active);
+  color: var(--yellow);
 }
 
 .tabbar__tab:focus-visible {
+  outline-color: var(--yellow);
   outline-offset: -4px;
 }

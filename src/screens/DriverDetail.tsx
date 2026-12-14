@@ -4,9 +4,9 @@ import { queries } from '../api/openf1'
 import type { SessionResult } from '../api/types'
 import { useQuery } from '../api/useQuery'
 import { PointsChart } from '../components/PointsChart'
-import { chartColour } from '../lib/colour'
+import { Plate } from '../components/Plate'
 import { QueryStatus, Skeleton } from '../components/Status'
-import { Flag } from '../components/Ticket'
+import { Flag } from '../components/Flag'
 import { buildProgress, meetingRange } from '../data/progress'
 import { useStandings } from '../data/useStandings'
 import { fmtPoints, shortGpName, teamColour } from '../lib/format'
@@ -85,37 +85,44 @@ export function DriverDetailScreen() {
     <section className="detail">
       <BackButton />
 
-      <header className="detail-head" style={{ '--team': teamColour(colour) } as React.CSSProperties}>
-        {d?.headshot_url && (
-          <img className="detail-head__photo" src={d.headshot_url} alt="" width={72} height={72} />
-        )}
-        <div className="detail-head__text">
-          <h1 className="detail-head__name">{name}</h1>
-          <p className="detail-head__team">
-            <span className="swatch" style={{ background: teamColour(colour) }} aria-hidden="true" />
-            {d?.team_name ?? '—'} · #{number}
-          </p>
-          <p className="detail-head__facts">
-            <b>P{standing.position}</b> · <b>{fmtPoints(standing.points)}</b> pts
-            {wins > 0 && (
-              <>
-                {' · '}
-                <b>{wins}</b> {wins === 1 ? 'win' : 'wins'}
-              </>
-            )}
-            {podiums > 0 && (
-              <>
-                {' · '}
-                <b>{podiums}</b> {podiums === 1 ? 'podium' : 'podiums'}
-              </>
-            )}
-          </p>
+      <header className="board detail-head" style={{ '--team': teamColour(colour) } as React.CSSProperties}>
+        <div className="detail-head__top">
+          {d?.headshot_url && (
+            <img className="detail-head__photo" src={d.headshot_url} alt="" width={72} height={72} />
+          )}
+          <div className="detail-head__text">
+            <h1 className="detail-head__name">{name}</h1>
+            <p className="detail-head__team">
+              <span className="team-tab" style={{ background: teamColour(colour) }} aria-hidden="true" />
+              {d?.team_name ?? '—'}
+            </p>
+          </div>
+          <Plate className="detail-head__number" label={`Car number ${number}`}>{number}</Plate>
+        </div>
+        <div className="detail-head__facts">
+          <Plate tone={standing.position === 1 ? 'yellow' : undefined} className="detail-head__fact">{`P${standing.position}`}</Plate>
+          <Plate tone="label" className="detail-head__fact">
+            {fmtPoints(standing.points)}
+            <span className="plate__unit">pts</span>
+          </Plate>
+          {wins > 0 && (
+            <Plate tone="label" className="detail-head__fact">
+              {wins}
+              <span className="plate__unit">{wins === 1 ? 'win' : 'wins'}</span>
+            </Plate>
+          )}
+          {podiums > 0 && (
+            <Plate tone="label" className="detail-head__fact">
+              {podiums}
+              <span className="plate__unit">{podiums === 1 ? 'podium' : 'podiums'}</span>
+            </Plate>
+          )}
         </div>
       </header>
 
       <h2 className="section-title">Points in {season}</h2>
       {progressQ.data ? (
-        <PointsChart points={progress} colour={chartColour(colour)} label={`${name}'s championship points by round, ${season}`} />
+        <PointsChart points={progress} colour="var(--yellow)" label={`${name}'s championship points by round, ${season}`} />
       ) : (
         <QueryStatus state={progressQ} what="the points history" rows={5} />
       )}

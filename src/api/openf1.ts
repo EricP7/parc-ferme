@@ -60,11 +60,11 @@ export const queries = {
       final ? FOREVER : 5 * MINUTE,
     ),
 
-  /** Every P1 finish across a range of meetings (one request for a whole season). */
-  winners: (year: number, firstMeeting: number, lastMeeting: number) =>
+  /** Every top-3 finish across a range of meetings (one request for a whole season). */
+  podiums: (year: number, firstMeeting: number, lastMeeting: number) =>
     query<SessionResult[]>(
       'session_result',
-      { position: 1, 'meeting_key>=': firstMeeting, 'meeting_key<=': lastMeeting },
+      { 'position<=': 3, 'meeting_key>=': firstMeeting, 'meeting_key<=': lastMeeting },
       seasonMaxAge(year),
     ),
 

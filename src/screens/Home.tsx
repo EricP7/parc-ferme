@@ -1,20 +1,21 @@
 // Home adapts to the moment:
-// - just after a result session: that result leads, then the next session
-// - before a session / other days: the next race ticket leads
-// - off-season or a past season: the final race and final standings
+// - the next race is always the big board, with its countdown plate in yellow
+// - just after a result session, that result follows as P-plates; otherwise the last race
+// - off-season or a past season: a season board with the champions, then the final race
 
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRightIcon } from '../components/Icons'
-import { NextTicket } from '../components/NextTicket'
-import { Ticket } from '../components/Ticket'
-import { Podium } from '../components/Podium'
+import { Plate } from '../components/Plate'
+import { NextRaceBoard, Slot } from '../components/RaceBoard'
+import { ResultPlates } from '../components/ResultPlates'
 import { QueryStatus } from '../components/Status'
 import type { Round, WeekendSession } from '../data/calendar'
 import { useStandings } from '../data/useStandings'
-import { shortGpName } from '../lib/format'
+import { shortGpName, teamColour } from '../lib/format'
 import { useSeason } from '../season'
 import { DriverRow, TeamRow } from './Standings'
+import '../components/RaceBoard.css'
 import './Home.css'
 
 /** A Race/Sprint/Quali session that ended in the last 12 hours, newest first. */
@@ -45,6 +46,8 @@ function SectionHead({ title, to, link }: { title: ReactNode; to: string; link: 
   )
 }
 
+const cap = (s: string) => s.charAt(0) + s.slice(1).toLowerCase()
+
 export function HomeScreen() {
   const { season } = useSeason()
   const st = useStandings(season)
@@ -63,65 +66,60 @@ export function HomeScreen() {
   const fresh = running ? justFinished(cal.rounds, now) : undefined
   const last = cal.lastCompleted
   const lastRace = last?.sessions.find((s) => s.session.session_name === 'Race')
-  // While a weekend is running and a fresh result leads, the previous race podium is noise.
-  const showLastRace = last && lastRace && !fresh
+  const finalRound = cal.rounds.filter((r) => r.state !== 'cancelled').at(-1)
+  const seasonDone = !running && last && last === finalRound
+  const champ = st.drivers?.[0]
+  const champTeam = st.teams?.[0]
+  const result = fresh ?? (last && lastRace ? { round: last, session: lastRace } : undefined)
 
   return (
     <section className="home">
       <h1 className="visually-hidden">Parc Fermé: {season} season</h1>
 
-      {fresh && (
-        <div className="home__block">
-          <SectionHead
-            title={`${shortGpName(fresh.round.meeting.meeting_name)} ${fresh.session.session.session_name}`}
-            to={`/race/${fresh.round.meeting.meeting_key}`}
-            link="Full result"
-          />
-          <Podium session={fresh.session} />
-        </div>
-      )}
-
       {cal.next ? (
-        <div className="home__block home__lead">
-          <NextTicket round={cal.next} now={now} />
-        </div>
+        <NextRaceBoard round={cal.next} now={now} />
       ) : (
         cal.rounds.length > 0 && (
-          <div className="home__season-done home__block">
-            <p className="home__season-title">
-              {last && last === cal.rounds.filter((r) => r.state !== 'cancelled').at(-1)
-                ? `${season} season complete`
-                : `No upcoming races in ${season}`}
-            </p>
-            {st.drivers?.[0]?.driver && last === cal.rounds.filter((r) => r.state !== 'cancelled').at(-1) && (
-              <p className="home__champion">
-                Champion: <b>{st.drivers[0].driver.first_name} {st.drivers[0].driver.last_name.charAt(0)}{st.drivers[0].driver.last_name.slice(1).toLowerCase()}</b>
-                {st.teams?.[0] && <> · Teams: <b>{st.teams[0].team}</b></>}
-              </p>
+          <div className="board board--season">
+            <div className="board__head">
+              <h2 className="board__name">{seasonDone ? `${season} season complete` : `No upcoming races in ${season}`}</h2>
+            </div>
+            {seasonDone && (champ?.driver || champTeam) && (
+              <div className="board__slots">
+                {champ?.driver && (
+                  <Slot label="Champ">
+                    <Plate tone="yellow" className="slot__value" label={`Drivers' champion ${champ.driver.full_name}`}>
+                      <span className="team-tab slot__tab" style={{ background: teamColour(champ.driver.team_colour) }} />
+                      {cap(champ.driver.last_name)}
+                    </Plate>
+                  </Slot>
+                )}
+                {champTeam && (
+                  <Slot label="Teams">
+                    <Plate className="slot__value" label={`Teams' champion ${champTeam.team}`}>
+                      <span className="team-tab slot__tab" style={{ background: teamColour(champTeam.colour) }} />
+                      {champTeam.team}
+                    </Plate>
+                  </Slot>
+                )}
+              </div>
             )}
           </div>
         )
       )}
 
-      {showLastRace && (
+      {result && (
         <div className="home__block">
           <SectionHead
-            title={`${running ? 'Last race' : 'Final race'}: ${shortGpName(last.meeting.meeting_name)}`}
-            to={`/race/${last.meeting.meeting_key}`}
+            title={
+              fresh
+                ? `${shortGpName(fresh.round.meeting.meeting_name)} ${fresh.session.session.session_name}`
+                : `${running ? 'Last race' : seasonDone ? 'Final race' : 'Last race'}: ${shortGpName(result.round.meeting.meeting_name)}`
+            }
+            to={`/race/${result.round.meeting.meeting_key}`}
             link="Full result"
           />
-          {!running && (
-            <div className="home__final-ticket">
-              <Ticket
-                round={last}
-                winner={st.winners.get(last.meeting.meeting_key)}
-                winnerDriver={st.winners.get(last.meeting.meeting_key) ? st.lookup.get(st.winners.get(last.meeting.meeting_key)!.driver_number) : undefined}
-                now={now}
-              />
-            </div>
-          )}
-          {/* Off-season the punched ticket carries the winner; the podium would repeat it. */}
-          {running && <Podium session={lastRace} />}
+          <ResultPlates session={result.session} fresh={!!fresh} />
         </div>
       )}
 
@@ -130,7 +128,7 @@ export function HomeScreen() {
       ) : (
         <>
           <div className="home__block">
-            <SectionHead title={running ? 'Drivers' : 'Final drivers'} to="/standings" link="Standings" />
+            <SectionHead title={seasonDone ? 'Final drivers' : 'Drivers'} to="/standings" link="Standings" />
             {st.drivers ? (
               <ol className="st">
                 {st.drivers.slice(0, 3).map((s) => (
@@ -143,7 +141,7 @@ export function HomeScreen() {
           </div>
 
           <div className="home__block">
-            <SectionHead title={running ? 'Teams' : 'Final teams'} to="/standings?view=teams" link="Standings" />
+            <SectionHead title={seasonDone ? 'Final teams' : 'Teams'} to="/standings?view=teams" link="Standings" />
             {st.teams ? (
               <ol className="st">
                 {st.teams.slice(0, 3).map((s) => (

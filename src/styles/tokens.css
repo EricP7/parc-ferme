@@ -1,54 +1,59 @@
-/* Parc Fermé design tokens: "Race ticket".
-   Light: deep ticket-blue shell over pale blue-grey ground, white ticket stock.
-   Dark: the same stock at night (navy, never black-and-red). */
+/* Parc Fermé design tokens: "Pit board".
+   Black boards with white enamel plates; yellow only for next / now / selected.
+   Light: boards on pale pit-wall grey. Dark: the board is the ground. */
 
 :root {
   color-scheme: light;
 
-  /* Shell (header) */
-  --shell: #0f2a44;
-  --shell-ink: #ffffff;
-  --shell-ink-2: #b4c6d8;
-  --shell-line: #2f4d6c;
+  /* Ground and flat panels */
+  --ground: #e6e7e3;
+  --panel: #f7f7f4;
+  --line: #c9cbc5;
+  --line-soft: #dcddd8;
 
-  /* Ground and ticket stock */
-  --ground: #e4ebf1;
-  --card: #ffffff;
-  --card-sunk: #f3f7fa;
-  --line: #d3dde6;
-  --line-soft: #ebf0f4;
+  /* Ink on the ground */
+  --ink: #141517;
+  --ink-2: #4d5157;
+  --ink-3: #7b7f86;
 
-  /* Ink */
-  --ink: #0f2a44;
-  --ink-2: #4a6178;
-  --ink-3: #8597a8;
+  /* The board (header, tab bar, race boards, chart) is black in both themes */
+  --board: #161719;
+  --board-2: #26282c;
+  --board-line: #34373c;
+  --board-ink: #f2f2ee;
+  --board-ink-2: #a9acb2;
+  --tabbar: #0f1012;
+
+  /* Enamel plates */
+  --plate: #f2f2ee;
+  --plate-ink: #141517;
+  /* List plates: black on the pale pit-wall ground (white enamel would vanish into it);
+     white enamel in dark mode. */
+  --row-plate: #161719;
+  --row-plate-ink: #f2f2ee;
 
   /* Meaning */
-  --accent: #1f6feb;
-  --accent-ink: #ffffff;
-  --accent-soft: #dce8fb;
-  --seg-track: #d3dde7;
-  --seg-on: #ffffff;
-  --void: #d7261e;
-  --up: #17834a;
-  --down: #c2362b;
-
-  /* Tab bar */
-  --tabbar: rgba(15, 42, 68, 0.97);
-  --tabbar-line: #2f4d6c;
-  --tab-idle: #9db3c8;
-  --tab-active: #ffffff;
+  --yellow: #ffd000;
+  --yellow-ink: #141517;
+  --link: #141517;
+  --focus: #141517;
+  --up: #13804a;
+  --down: #c23a2b;
+  --s1: #f2f2ee;
+  --s2: #8f9399;
+  --s3: #565a61;
 
   /* Type */
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-text: 'Barlow', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-text: 'Archivo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
 
-  --step--1: 0.75rem;   /* 12 */
+  --step--1: 0.8125rem; /* 13 */
   --step-0: 0.9375rem;  /* 15 */
-  --step-1: 1.0625rem;  /* 17 */
-  --step-2: 1.375rem;   /* 22 */
-  --step-3: 1.75rem;    /* 28 */
-  --step-4: 2.25rem;    /* 36 */
+  --step-1: 1.125rem;   /* 18 */
+  --step-2: 1.5rem;     /* 24 */
+  --step-3: 2rem;       /* 32 */
+  --step-4: 2.75rem;    /* 44 */
+  --step-5: 4rem;       /* 64 */
 
   /* Space (4-pt) */
   --s-1: 4px;
@@ -58,9 +63,8 @@
   --s-5: 24px;
   --s-6: 32px;
 
-  --radius: 10px;
-  --radius-sm: 6px;
-  --shadow: 0 1px 2px rgba(15, 42, 68, 0.08), 0 2px 8px rgba(15, 42, 68, 0.06);
+  --radius: 8px;
+  --radius-plate: 4px;
 
   --tabbar-h: 56px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -69,63 +73,43 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --shell: #11304f;
-    --shell-ink: #eef4fa;
-    --shell-ink-2: #9fb4c8;
-    --shell-line: #2c5076;
-
-    --ground: #0b1726;
-    --card: #132840;
-    --card-sunk: #0f2135;
-    --line: #24405c;
-    --line-soft: #1b334d;
-
-    --ink: #e8f0f7;
-    --ink-2: #a3b7cb;
-    --ink-3: #6d849b;
-
-    --accent: #5d9cff;
-    --accent-ink: #061629;
-    --accent-soft: #19365a;
-    --seg-track: #0f2135;
-    --seg-on: #2a4a6d;
-    --void: #ff6a5f;
-    --up: #4fc98e;
-    --down: #ff7d72;
-
-    --tabbar: rgba(17, 48, 79, 0.97);
-    --tabbar-line: #2c5076;
-    --tab-idle: #9db3c8;
-    --tab-active: #ffffff;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+    --ground: #0d0e10;
+    --panel: #17181b;
+    --line: #2c2e33;
+    --line-soft: #222428;
+    --ink: #efefeb;
+    --ink-2: #a9acb2;
+    --ink-3: #74787f;
+    --board: #1b1d20;
+    --board-2: #2c2e33;
+    --board-line: #383b40;
+    --tabbar: #0a0b0c;
+    --row-plate: #f2f2ee;
+    --row-plate-ink: #141517;
+    --link: #ffd000;
+    --focus: #ffd000;
+    --up: #4cc98a;
+    --down: #ff7a6b;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --shell: #11304f;
-  --shell-ink: #eef4fa;
-  --shell-ink-2: #9fb4c8;
-  --shell-line: #2c5076;
-  --ground: #0b1726;
-  --card: #132840;
-  --card-sunk: #0f2135;
-  --line: #24405c;
-  --line-soft: #1b334d;
-  --ink: #e8f0f7;
-  --ink-2: #a3b7cb;
-  --ink-3: #6d849b;
-  --accent: #5d9cff;
-  --accent-ink: #061629;
-  --accent-soft: #19365a;
-  --seg-track: #0f2135;
-  --seg-on: #2a4a6d;
-  --void: #ff6a5f;
-  --up: #4fc98e;
-  --down: #ff7d72;
-  --tabbar: rgba(17, 48, 79, 0.97);
-  --tabbar-line: #2c5076;
-  --tab-idle: #9db3c8;
-    --tab-active: #ffffff;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --ground: #0d0e10;
+  --panel: #17181b;
+  --line: #2c2e33;
+  --line-soft: #222428;
+  --ink: #efefeb;
+  --ink-2: #a9acb2;
+  --ink-3: #74787f;
+  --board: #1b1d20;
+  --board-2: #2c2e33;
+  --board-line: #383b40;
+  --tabbar: #0a0b0c;
+  --row-plate: #f2f2ee;
+  --row-plate-ink: #141517;
+  --link: #ffd000;
+  --focus: #ffd000;
+  --up: #4cc98a;
+  --down: #ff7a6b;
 }

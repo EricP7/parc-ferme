@@ -1,24 +1,24 @@
-/* Plain, dense, standard table: no ticket decoration inside data. */
+/* Plain, dense, standard table on a flat panel. */
 .res {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--step--1);
-  background: var(--card);
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   overflow: hidden;
 }
 
 .res th {
   padding: var(--s-2) var(--s-2);
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 12px;
+  font-weight: 800;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: right;
   color: var(--ink-2);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--ink);
 }
 
 .res th:nth-child(2) {
@@ -49,8 +49,9 @@
 
 .res__pos {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--step-1);
+  font-weight: 900;
+  font-size: var(--step-2);
+  line-height: 1;
 }
 
 .res__driver {
@@ -91,6 +92,10 @@
   font-weight: 700;
 }
 
+.res__num {
+  font-variant-numeric: tabular-nums;
+}
+
 .res--quali .res__num {
   font-size: 12px;
   padding-left: 4px;
@@ -99,8 +104,8 @@
 
 .res tr.is-out .res__pos,
 .res tr.is-out td:nth-child(4) {
-  color: var(--void);
-  font-size: 13px;
+  color: var(--down);
+  font-size: 14px;
 }
 
 .res tr.is-out .res__pos {
@@ -114,7 +119,8 @@
 
 .res__empty {
   padding: var(--s-4);
-  background: var(--card);
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius);
   color: var(--ink-2);
 }

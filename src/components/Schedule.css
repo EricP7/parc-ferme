@@ -17,8 +17,8 @@
 
 .schedule__day {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 13px;
+  font-weight: 800;
+  font-size: 15px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -38,23 +38,30 @@
 }
 
 .schedule__flag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
   white-space: nowrap;
 }
 
 .schedule__flag--void {
-  color: var(--void);
+  background: var(--line);
+  color: var(--ink-2);
 }
 
 .schedule__track {
   position: relative;
-  height: 6px;
-  border-radius: 3px;
+  height: 8px;
+  border-radius: 2px;
   background: var(--line-soft);
 }
 
@@ -62,7 +69,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--ink);
 }
 
@@ -72,6 +79,7 @@
 
 .schedule__row.is-completed .schedule__bar {
   background: var(--ink-3);
+  opacity: 0.6;
 }
 
 .schedule__row.is-next .schedule__time,
@@ -83,7 +91,8 @@
 
 .schedule__row.is-next .schedule__bar,
 .schedule__row.is-live .schedule__bar {
-  background: var(--accent);
+  background: var(--yellow);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 
 .schedule__row.is-cancelled {

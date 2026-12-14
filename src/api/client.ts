@@ -154,6 +154,30 @@ export function fetchFresh<T>(url: string): Promise<T> {
   return p
 }
 
+/**
+ * Same as fetchFresh for a value the app derives from several requests (e.g. a circuit map):
+ * de-duplicated while running and saved under its own cache key.
+ */
+export function runCached<T>(key: string, run: () => Promise<T>): Promise<T> {
+  const existing = inFlight.get(key)
+  if (existing) return existing as Promise<T>
+  const p = run()
+    .then(async (data) => {
+      await writeCache(key, data)
+      return data
+    })
+    .finally(() => inFlight.delete(key))
+  inFlight.set(key, p)
+  return p
+}
+
+/** A saved copy when one exists and is young enough, otherwise the network. For data that rarely changes. */
+export async function fetchCached<T>(url: string, maxAge = Number.POSITIVE_INFINITY): Promise<T> {
+  const cached = await readCache<T>(url)
+  if (cached && Date.now() - cached.savedAt < maxAge) return cached.data
+  return fetchFresh<T>(url)
+}
+
 /** How long a cached response counts as fresh. */
 export const FOREVER = Number.POSITIVE_INFINITY
 export const HOUR = 60 * 60 * 1000

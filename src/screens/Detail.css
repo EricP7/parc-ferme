@@ -1,59 +1,35 @@
-/* Driver / Team detail. Plain cards: the ticket look stays with races. */
+/* Driver / Team detail: the header is a board with fact plates. */
 .detail-head {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.detail-head__top {
   display: flex;
   align-items: center;
-  gap: var(--s-4);
-  padding: var(--s-4);
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  gap: var(--s-3);
 }
 
 .detail-head__photo {
   flex: none;
   width: 72px;
   height: 72px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-plate);
   object-fit: cover;
   object-position: top;
-  background: color-mix(in srgb, var(--team) 22%, var(--card-sunk));
-}
-
-.detail-head--team {
-  background: color-mix(in srgb, var(--team) 10%, var(--card));
-  border: 1px solid color-mix(in srgb, var(--team) 35%, transparent);
-}
-
-/* Navy night keeps its own stock: only the border and swatch carry the team. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .detail-head--team {
-    background: var(--card);
-  }
-}
-
-:root[data-theme='dark'] .detail-head--team {
-  background: var(--card);
-}
-
-.detail-head__swatch {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin-right: var(--s-2);
-  border-radius: 3px;
-  background: var(--team);
-  vertical-align: 0.05em;
+  background: color-mix(in srgb, var(--team) 45%, var(--board-2));
 }
 
 .detail-head__text {
+  flex: 1;
   min-width: 0;
 }
 
 .detail-head__name {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 900;
   font-size: var(--step-3);
-  line-height: 1;
+  line-height: 0.95;
   text-transform: uppercase;
   letter-spacing: 0.01em;
   text-wrap: balance;
@@ -62,21 +38,35 @@
 .detail-head__team {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s-2);
   margin-top: var(--s-2);
   font-size: var(--step--1);
-  color: var(--ink-2);
+  color: var(--board-ink-2);
+}
+
+.detail-head__team .team-tab {
+  height: 16px;
+}
+
+.detail-head__number {
+  flex: none;
+  align-self: flex-start;
+  min-width: 56px;
+  height: 48px;
+  padding: 0 var(--s-2);
+  font-size: 40px;
 }
 
 .detail-head__facts {
-  margin-top: var(--s-2);
-  font-size: var(--step--1);
-  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.detail-head__facts b {
-  font-weight: 700;
-  color: var(--ink);
+.detail-head__fact {
+  height: 40px;
+  padding: 0 var(--s-3);
+  font-size: 28px;
 }
 
 /* Per-round results table (extends .res). */
@@ -114,13 +104,15 @@
 }
 
 .dres .is-void {
-  color: var(--void);
+  color: var(--down);
   font-weight: 600;
 }
 
 .dres .is-win {
-  color: var(--accent);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 19px;
+  color: var(--ink);
 }
 
 .dres .res__pos {

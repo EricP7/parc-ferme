@@ -1,10 +1,10 @@
-/* Shared screen-level patterns. */
+/* Shared screen-level patterns and the plate primitives. */
 
 .screen-title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 900;
   font-size: var(--step-3);
-  line-height: 1.05;
+  line-height: 1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   margin-bottom: var(--s-4);
@@ -33,19 +33,21 @@
 }
 
 .section-title {
-  margin: var(--s-6) 0 var(--s-3);
+  margin: var(--s-6) 0 var(--s-2);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: var(--step-1);
-  letter-spacing: 0.08em;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
+/* Flat panel: no shadow, one hairline. */
 .panel {
   padding: var(--s-2) var(--s-3) var(--s-3);
-  background: var(--card);
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 
 .panel__note {
@@ -54,43 +56,62 @@
   color: var(--ink-2);
 }
 
-/* iOS-style segmented control. */
+/* Segmented control: black track with a yellow selected plate. Scrolls sideways when it has many items. */
 .segmented {
   display: flex;
   gap: 2px;
   margin-bottom: var(--s-3);
-  padding: 2px;
-  border-radius: 9px;
-  background: var(--seg-track);
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--board);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.segmented::-webkit-scrollbar {
+  display: none;
 }
 
 .segmented__item {
-  flex: 1;
-  min-height: 32px;
-  padding: 0 var(--s-2);
+  flex: 1 0 auto;
+  min-width: 52px;
+  min-height: 34px;
+  padding: 0 var(--s-3);
   border: 0;
-  border-radius: 7px;
+  border-radius: 5px;
   background: transparent;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--board-ink-2);
   cursor: pointer;
   transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
 
+.segmented__item:hover {
+  color: var(--board-ink);
+}
+
 .segmented__item[aria-selected='true'] {
-  background: var(--seg-on);
-  color: var(--ink);
-  box-shadow: 0 1px 3px rgba(15, 42, 68, 0.14);
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+
+.segmented__item:focus-visible {
+  outline-color: var(--yellow);
+  outline-offset: -2px;
 }
 
 /* Section heading with a trailing link ("Full result ›"). */
 .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  margin-bottom: var(--s-3);
+  margin-bottom: var(--s-2);
+  padding-bottom: var(--s-1);
 }
 
 .section-head .section-title {
@@ -108,8 +129,8 @@
   gap: 2px;
   min-height: 32px;
   font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--link);
 }
 
 .section-link svg {
@@ -132,12 +153,124 @@
   padding: 0 var(--s-2) 0 4px;
   border: 0;
   background: none;
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--link);
+  font-weight: 700;
   cursor: pointer;
 }
 
 .back:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Plates: enamel rectangles with display numerals. */
+
+.plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-plate);
+  background: var(--plate);
+  color: var(--plate-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  perspective: 300px;
+}
+
+.plate--yellow {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+
+.plate--row {
+  background: var(--row-plate);
+  color: var(--row-plate-ink);
+}
+
+.plate--label {
+  background: var(--board-2);
+  color: var(--board-ink);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.plate--muted {
+  background: transparent;
+  color: var(--board-ink-2);
+  box-shadow: inset 0 0 0 1.5px var(--board-line);
+}
+
+/* A plate's face flips down like a split-flap when its value changes. */
+.plate__face {
+  display: inline-flex;
+  align-items: baseline;
+  transform-origin: 50% 0;
+  animation: plate-flip 320ms var(--ease-out);
+}
+
+.plate__unit {
+  font-size: 0.5em;
+  margin: 0 0.18em 0 0.04em;
+  letter-spacing: 0.04em;
+}
+
+@keyframes plate-flip {
+  from {
+    transform: rotateX(-80deg);
+    opacity: 0.2;
+  }
+}
+
+/* Team colour as a small separate tab beside a name. */
+.team-tab {
+  flex: none;
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  border-radius: 2px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  color: inherit;
+}
+
+.flag {
+  flex: none;
+  width: 22px;
+  height: 15px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.35);
+  background: var(--line-soft);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  50% {
+    opacity: 0.35;
+  }
 }

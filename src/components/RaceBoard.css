@@ -1,0 +1,189 @@
+/* The pit board: black panel, plate slots, yellow for what's next. */
+
+.board {
+  display: block;
+  padding: var(--s-3);
+  background: var(--board);
+  color: var(--board-ink);
+  border-radius: var(--radius);
+  transition: transform 150ms var(--ease-out);
+}
+
+a.board:active {
+  transform: scale(0.99);
+}
+
+.board__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+
+.board__title {
+  min-width: 0;
+}
+
+.board__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--step-3);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.board__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--s-2);
+  margin-top: 6px;
+  font-size: var(--step--1);
+  color: var(--board-ink-2);
+}
+
+.board__slots {
+  display: grid;
+  gap: 6px;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 6px;
+  height: 46px;
+}
+
+.slot--big {
+  height: 72px;
+}
+
+.slot__label {
+  gap: 5px;
+  height: 100%;
+  font-size: 19px;
+}
+
+.slot__value {
+  justify-content: flex-start;
+  height: 100%;
+  padding: 0 var(--s-3);
+  font-size: 34px;
+}
+
+.slot--big .slot__value {
+  font-size: 62px;
+}
+
+.slot__tab {
+  height: 26px;
+  margin-right: 10px;
+}
+
+/* Weekend on true time: one track per day, each session at its real hour. */
+.days {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--board-line);
+}
+
+.days__row {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: end;
+  gap: var(--s-2);
+  height: 26px;
+}
+
+.days__label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--board-ink-2);
+  line-height: 1;
+  padding-bottom: 1px;
+}
+
+.days__track {
+  position: relative;
+  height: 100%;
+  border-bottom: 1px solid var(--board-line);
+}
+
+.days__mark {
+  position: absolute;
+  bottom: 0;
+  height: 8px;
+  border-radius: 2px 2px 0 0;
+  background: var(--board-ink);
+}
+
+.days__mark b {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  font: 700 12px/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--board-ink);
+}
+
+.days__mark.is-completed {
+  background: var(--board-2);
+}
+
+.days__mark.is-completed b {
+  color: var(--board-ink-2);
+  font-weight: 500;
+}
+
+.days__mark.is-next,
+.days__mark.is-live {
+  background: var(--yellow);
+}
+
+.days__mark b span {
+  font-weight: 500;
+  color: var(--board-ink-2);
+}
+
+.days__mark.is-next b span,
+.days__mark.is-live b span {
+  color: inherit;
+}
+
+.days__mark.is-next b,
+.days__mark.is-live b {
+  color: var(--yellow);
+}
+
+/* Session times on the board are the reader's own clock. */
+.board__note {
+  margin-top: var(--s-2);
+  font-size: 12px;
+  color: var(--board-ink-2);
+  text-align: right;
+}
+
+/* Race detail: the header board. */
+.board--detail .board__name {
+  font-size: var(--step-4);
+  line-height: 0.92;
+}
+
+.board--detail.is-cancelled .board__name {
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  color: var(--board-ink-2);
+}
+
+.board--detail .slot__value {
+  font-size: 30px;
+}

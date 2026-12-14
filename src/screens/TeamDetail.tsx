@@ -3,9 +3,9 @@ import { Link, useParams } from 'react-router-dom'
 import { queries } from '../api/openf1'
 import { useQuery } from '../api/useQuery'
 import { PointsChart } from '../components/PointsChart'
-import { chartColour } from '../lib/colour'
+import { Plate } from '../components/Plate'
 import { QueryStatus, Skeleton } from '../components/Status'
-import { Flag } from '../components/Ticket'
+import { Flag } from '../components/Flag'
 import { buildProgress, meetingRange } from '../data/progress'
 import { useStandings } from '../data/useStandings'
 import { fmtPoints, shortGpName, teamColour } from '../lib/format'
@@ -54,18 +54,22 @@ export function TeamDetailScreen() {
     <section className="detail">
       <BackButton />
 
-      <header
-        className="detail-head detail-head--team"
-        style={{ '--team': teamColour(standing.colour) } as React.CSSProperties}
-      >
-        <div className="detail-head__text">
-          <h1 className="detail-head__name">
-            <span className="swatch detail-head__swatch" aria-hidden="true" />
-            {team}
-          </h1>
-          <p className="detail-head__facts">
-            <b>P{standing.position}</b> in the {season} teams' championship · <b>{fmtPoints(standing.points)}</b> pts
-          </p>
+      <header className="board detail-head" style={{ '--team': teamColour(standing.colour) } as React.CSSProperties}>
+        <div className="detail-head__top">
+          <div className="detail-head__text">
+            <h1 className="detail-head__name">{team}</h1>
+            <p className="detail-head__team">
+              <span className="team-tab" style={{ background: teamColour(standing.colour) }} aria-hidden="true" />
+              Teams' championship {season}
+            </p>
+          </div>
+        </div>
+        <div className="detail-head__facts">
+          <Plate tone={standing.position === 1 ? 'yellow' : undefined} className="detail-head__fact">{`P${standing.position}`}</Plate>
+          <Plate tone="label" className="detail-head__fact">
+            {fmtPoints(standing.points)}
+            <span className="plate__unit">pts</span>
+          </Plate>
         </div>
       </header>
 
@@ -82,7 +86,7 @@ export function TeamDetailScreen() {
 
       <h2 className="section-title">Points in {season}</h2>
       {progressQ.data ? (
-        <PointsChart points={progress} colour={chartColour(standing.colour)} label={`${team} championship points by round, ${season}`} />
+        <PointsChart points={progress} colour="var(--yellow)" label={`${team} championship points by round, ${season}`} />
       ) : (
         <QueryStatus state={progressQ} what="the points history" rows={5} />
       )}

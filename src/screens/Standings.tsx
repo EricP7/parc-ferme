@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import type { Driver } from '../api/types'
 import { ChangeIcon, ChevronRightIcon } from '../components/Icons'
+import { Plate } from '../components/Plate'
 import { QueryStatus } from '../components/Status'
 import { useStandings, type DriverStanding, type TeamStanding } from '../data/useStandings'
 import { fmtPoints, shortGpName, teamColour } from '../lib/format'
@@ -26,9 +27,9 @@ export function DriverRow({ s }: { s: DriverStanding }) {
   return (
     <li>
       <Link to={`/driver/${s.number}`} className="st__row">
-        <span className="st__pos">{s.position}</span>
+        <Plate tone={s.position === 1 ? 'yellow' : 'row'} className="st__pos">{s.position}</Plate>
         <Change value={s.change} />
-        <span className="swatch st__swatch" style={{ background: teamColour(s.driver?.team_colour) }} />
+        <span className="team-tab" style={{ background: teamColour(s.driver?.team_colour) }} aria-hidden="true" />
         <span className="st__name">
           <b>{displayName(s.driver, s.number)}</b>
           <small>{s.driver?.team_name ?? '—'}</small>
@@ -45,9 +46,9 @@ export function TeamRow({ s }: { s: TeamStanding }) {
   return (
     <li>
       <Link to={`/team/${encodeURIComponent(s.team)}`} className="st__row">
-        <span className="st__pos">{s.position}</span>
+        <Plate tone={s.position === 1 ? 'yellow' : 'row'} className="st__pos">{s.position}</Plate>
         <Change value={s.change} />
-        <span className="swatch st__swatch" style={{ background: teamColour(s.colour) }} />
+        <span className="team-tab" style={{ background: teamColour(s.colour) }} aria-hidden="true" />
         <span className="st__name">
           <b>{s.team}</b>
           {names && <small>{names}</small>}

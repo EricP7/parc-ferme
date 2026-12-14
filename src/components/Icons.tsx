@@ -14,12 +14,12 @@ const base: SVGProps<SVGSVGElement> = {
   'aria-hidden': true,
 }
 
-/** Home: a race ticket with its perforated stub. */
-export function TicketIcon(props: SVGProps<SVGSVGElement>) {
+/** Home: a pit board on its pole. */
+export function BoardIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M3 7a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 7v2.25a2.75 2.75 0 0 0 0 5.5V17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17v-2.25a2.75 2.75 0 0 0 0-5.5Z" />
-      <path d="M15.5 6v1.5M15.5 11.25v1.5M15.5 16.5V18" />
+      <rect x="3.5" y="3.5" width="17" height="12" rx="1.5" />
+      <path d="M7 7.5h5M7 11.5h10M12 15.5V21" />
     </svg>
   )
 }

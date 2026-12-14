@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **live** at https://parc-ferme-beta.vercel.app (deployed 2026-12-13). Next: version 2 (§9), redesign + content, being planned.
+Status: **live** at https://parc-ferme-beta.vercel.app. Version 2 (§9, Pit board + circuit panel, podiums, practice tabs) built and deployed 2026-12-14. Open: the extra OpenF1 detail in §9.2.
 
 ---
 
@@ -158,7 +158,7 @@ Workflow:
 5. Per screen when done: `/impeccable critique <screen>` and `/impeccable polish <screen>`;
    before deploy: `/impeccable audit` + `/impeccable adapt` (iPhone sizes, safe areas).
 
-### 6.1 Direction: Race ticket (agreed 2026-12-13)
+### 6.1 Direction: Race ticket (agreed 2026-12-13; replaced by Pit board in v2, see §9.1 and DESIGN.md)
 
 Chosen sketch (Home, 390×844): `.impeccable/mocks/decision/assigned.html`.
 
@@ -255,7 +255,7 @@ Standings, results and driver/team tables stay plain, dense, standard lists. Thi
 - Git remote: the repo was renamed to `EricP7/parc-ferme`, and port 22 to GitHub is blocked on this network.
   Pushing works via `ssh://git@ssh.github.com:443/...`. `origin` hasn't been updated yet (your call).
 
-## 9. Version 2: redesign + content (look agreed 2026-12-14; build not started)
+## 9. Version 2: redesign + content (built and deployed 2026-12-14; extra detail still to decide)
 
 ### 9.1 New look: "Pit board" (agreed 2026-12-14)
 A **redesign** replacing Race ticket. Chosen sketch: `.impeccable/mocks/decision/model-pick.html`
@@ -311,3 +311,10 @@ A **redesign** replacing Race ticket. Chosen sketch: `.impeccable/mocks/decision
 2. Decide the extra data for §9.2 and add it to this plan.
 3. Build: new tokens and components first, then screen by screen; content changes go in with their screens.
 4. Finish review, `DESIGN.md` rewritten, deploy.
+
+Done 2026-12-14: steps 1, 3 and 4. Step 2 (extra data) is still open.
+Notes from the build:
+- Sector boundaries are checked against the lap's shape; if the newest race's position data is bad,
+  the app tries the two races before it. Lap and position data is cached (it never changes).
+- MultiViewer letters split corners (1A, 12A); they are shown as labelled.
+- Lap records in `src/data/circuits.ts` are hand-kept and some still need checking against official sources.

@@ -41,9 +41,9 @@ const SHORT: Record<string, string> = {
   'Practice 1': 'FP1',
   'Practice 2': 'FP2',
   'Practice 3': 'FP3',
-  'Sprint Qualifying': 'Sprint Quali',
-  'Sprint Shootout': 'Sprint Quali',
-  Qualifying: 'Qualifying',
+  'Sprint Qualifying': 'SQ',
+  'Sprint Shootout': 'SQ',
+  Qualifying: 'Quali',
   Sprint: 'Sprint',
   Race: 'Race',
 }
@@ -123,16 +123,17 @@ export function buildCalendar(meetings: Meeting[], sessions: Session[], now: Dat
   return { rounds, testing, next, lastCompleted }
 }
 
-/** Winner of each Race session, keyed by meeting_key. */
-export function winnersByMeeting(
-  results: SessionResult[],
-  rounds: Round[],
-): Map<number, SessionResult> {
+/** P1–P3 of each Race session, keyed by meeting_key. */
+export function podiumsByMeeting(results: SessionResult[], rounds: Round[]): Map<number, SessionResult[]> {
   const raceKeys = new Set(rounds.map((r) => r.race?.session_key).filter(Boolean))
-  const map = new Map<number, SessionResult>()
+  const map = new Map<number, SessionResult[]>()
   for (const r of results) {
-    if (r.position === 1 && raceKeys.has(r.session_key)) map.set(r.meeting_key, r)
+    if (r.position == null || r.position > 3 || !raceKeys.has(r.session_key)) continue
+    const list = map.get(r.meeting_key) ?? []
+    list.push(r)
+    map.set(r.meeting_key, list)
   }
+  for (const list of map.values()) list.sort((a, b) => a.position! - b.position!)
   return map
 }
 
