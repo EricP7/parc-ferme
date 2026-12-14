@@ -14,6 +14,26 @@ const base: SVGProps<SVGSVGElement> = {
   'aria-hidden': true,
 }
 
+/** Home: a filled house. */
+export function HomeIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} stroke="none" fill="currentColor" {...props}>
+      <path d="M3.5 10.6 12 3.5l8.5 7.1V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" />
+    </svg>
+  )
+}
+
+/** Standings: filled bars. */
+export function BarsIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} stroke="none" fill="currentColor" {...props}>
+      <rect x="3" y="12.5" width="5" height="8" rx="1" />
+      <rect x="9.5" y="5" width="5" height="15.5" rx="1" />
+      <rect x="16" y="9.5" width="5" height="11" rx="1" />
+    </svg>
+  )
+}
+
 /** Home: a gauge, needle off centre. */
 export function GaugeIcon(props: SVGProps<SVGSVGElement>) {
   return (

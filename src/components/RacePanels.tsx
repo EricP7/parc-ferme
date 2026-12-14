@@ -1,126 +1,147 @@
-// A race weekend as pit-wall panels. Home leads with the next race; race detail uses the header.
+// A race weekend as race cards. Home leads with the yellow next-race card;
+// race detail leads with the round and the race countdown (or the winner) as giant numbers.
 
 import { Link } from 'react-router-dom'
 import type { Driver, SessionResult } from '../api/types'
 import type { Round } from '../data/calendar'
-import { fanName } from '../data/circuits'
-import { fmtCountdown, fmtDateRange, fmtWeekdayTime, surname, teamCode, teamColour } from '../lib/format'
-import { CircuitMini } from './CircuitMap'
-import { Flag } from './Flag'
-import { Panel, Stripe } from './Panel'
+import { seasonTicks } from '../data/seasonTicks'
+import { fmtCountdown, fmtWeekdayTime, shortGpName, surname } from '../lib/format'
+import { ChevronRightIcon } from './Icons'
+import { Ticks } from './Ticks'
 import './RacePanels.css'
 
-const rnd = (r: Round) => (r.isTesting ? 'Testing' : r.round ? `Round ${r.round}` : 'Round —')
 const upper = (s: string) => s.toUpperCase()
 
-/** The two readouts under a race name: race local time and the live / next countdown. */
-function Readouts({ round, now }: { round: Round; now: Date }) {
+/** The weekend's sessions as chips: done ✓, the next one in black, live with a dot. */
+function SessionChips({ round }: { round: Round }) {
+  return (
+    <ol className="chips" aria-label="Weekend sessions">
+      {round.sessions.map((s) => (
+        <li key={s.session.session_key} className={`chip is-${s.state}`}>
+          {s.state === 'live' && <i aria-hidden="true" />}
+          {upper(s.short)}
+          <span className="visually-hidden">
+            {s.state === 'completed' ? ', done' : s.state === 'next' ? ', next' : s.state === 'live' ? ', live' : ''}
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+export function NextRaceHero({ round, rounds, now }: { round: Round; rounds: Round[]; now: Date }) {
+  const m = round.meeting
   const race = round.sessions.find((s) => s.session.session_name === 'Race')
   const live = round.sessions.find((s) => s.state === 'live')
-  const next = round.sessions.find((s) => s.state === 'next')
-  const count = next ? fmtCountdown(next.start, now) : null
+  const t = seasonTicks(rounds, round)
+  const raceLive = race?.state === 'live'
+  const count = race && race.start > now ? upper(fmtCountdown(race.start, now)) : null
+
   return (
-    <dl className="readouts">
-      {race && (
-        <div>
-          <dt className="label">Race local</dt>
-          <dd className="mono">{upper(fmtWeekdayTime(race.start))}</dd>
-        </div>
-      )}
-      {live ? (
-        <div>
-          <dt className="label">
-            <span className="live-dot" aria-hidden="true" /> Live
-          </dt>
-          <dd className="mono accent">{upper(live.short)}</dd>
-        </div>
-      ) : next && count ? (
-        <div>
-          <dt className="label">{next.session.session_name === 'Race' ? 'Countdown' : `To ${next.short}`}</dt>
-          <dd className="mono accent" aria-label={`${next.session.session_name} in ${count}`}>
+    <section className="hero next-hero" aria-label={`Next race: ${m.meeting_name}`}>
+      <div className="hero__row">
+        <h1 className="label">
+          {round.state === 'live' ? 'This weekend' : 'Next race'} · {shortGpName(m.meeting_name)}
+        </h1>
+        {live ? (
+          <span className="pill is-live">
+            <i aria-hidden="true" />
+            Live · {live.short}
+          </span>
+        ) : (
+          <span className="pill">
+            <i aria-hidden="true" />R{round.round}
+          </span>
+        )}
+      </div>
+      <div className="hero__big">
+        <span className="huge" aria-label={count ? `Race in ${count}` : undefined}>
+          {raceLive ? (
+            'Race live'
+          ) : count ? (
             <span key={count} className="tick">
               {count}
             </span>
-          </dd>
-        </div>
-      ) : null}
-    </dl>
-  )
-}
-
-export function NextRacePanel({ round, now }: { round: Round; now: Date }) {
-  const m = round.meeting
-  return (
-    <Panel
-      title={round.sessions.some((s) => s.state === 'live') ? 'Live now' : 'Next race'}
-      aside={<span className="accent">{upper(`${rnd(round)} · ${fmtDateRange(round.start, round.end)}`)}</span>}
-      className="next"
-    >
-      <Link to={`/race/${m.meeting_key}`} className="next__body" aria-label={`${m.meeting_name}, details`}>
-        <div className="next__info">
-          <h1 className="next__name">{m.meeting_name.replace(/\s*Grand Prix$/i, ' GP')}</h1>
-          <p className="next__where">
-            <Flag src={m.country_flag} country={m.country_name} />
-            {fanName(m.circuit_key, m.circuit_short_name)}
-            {round.isSprint && <span className="tag">Sprint</span>}
-          </p>
-          <Readouts round={round} now={now} />
-        </div>
-        <CircuitMini circuitKey={m.circuit_key} year={m.year} />
+          ) : (
+            '—'
+          )}
+        </span>
+        {race && (
+          <span className="hero__side">
+            <span className="label">Race start</span>
+            <span className="mid">{upper(fmtWeekdayTime(race.start))}</span>
+          </span>
+        )}
+      </div>
+      <Ticks total={t.total} on={t.done} current={t.current} label={`Round ${round.round} of ${t.total}`} />
+      {round.sessions.length > 0 && <SessionChips round={round} />}
+      <Link to={`/race/${m.meeting_key}`} className="btn-black">
+        Race details <ChevronRightIcon />
       </Link>
-    </Panel>
+    </section>
   )
 }
 
-export function RaceHeader({
+/**
+ * Race detail lead: ROUND 11/23 on the left; on the right the race countdown, LIVE,
+ * the winner, or CANCELLED.
+ */
+export function RaceHero({
   round,
+  total,
   now,
   winner,
   winnerDriver,
 }: {
   round: Round
+  total: number
   now: Date
   winner?: SessionResult
   winnerDriver?: Driver
 }) {
-  const m = round.meeting
-  const code = round.isTesting ? 'TEST' : `R${round.round ?? '—'} · ${m.country_code}`
+  const race = round.sessions.find((s) => s.session.session_name === 'Race')
+  const live = round.sessions.find((s) => s.state === 'live')
+  let rightLabel = ''
+  let right = ''
+  if (round.state === 'cancelled') {
+    rightLabel = 'Status'
+    right = 'Cancelled'
+  } else if (live) {
+    rightLabel = 'Live now'
+    right = live.short
+  } else if (round.state === 'completed') {
+    rightLabel = 'Winner'
+    right = winner ? (winnerDriver ? surname(winnerDriver.last_name) : `#${winner.driver_number}`) : '—'
+  } else if (race && race.start > now) {
+    rightLabel = 'Race in'
+    right = fmtCountdown(race.start, now)
+  }
+
   return (
-    <Panel
-      title={code}
-      titleAs="h2"
-      aside={upper(fmtDateRange(round.start, round.end))}
-      accent={round.state === 'next' || round.state === 'live'}
-      className={`rhead is-${round.state}`}
-    >
-      <div className="rhead__body">
-        <h1 className="rhead__name">{m.meeting_name}</h1>
-        <p className="next__where">
-          <Flag src={m.country_flag} country={m.country_name} />
-          {m.location}, {m.country_name}
-          {round.isSprint && <span className="tag">Sprint</span>}
-        </p>
-        {round.state === 'cancelled' ? (
-          <p className="rhead__void mono">CANCELLED · NOT PART OF THE CHAMPIONSHIP</p>
-        ) : round.state === 'completed' ? (
-          winner && (
-            <dl className="readouts">
-              <div>
-                <dt className="label">Winner</dt>
-                <dd className="who">
-                  <Stripe colour={teamColour(winnerDriver?.team_colour)} />
-                  <span className="who__name">
-                    {winnerDriver ? surname(winnerDriver.last_name) : `#${winner.driver_number}`}{' '}
-                    <span className="who__code">{teamCode(winnerDriver?.team_name)}</span>
-                  </span>
-                </dd>
-              </div>
-            </dl>
-          )
-        ) : (
-          <Readouts round={round} now={now} />
-        )}
+    <section className="race-hero">
+      <div>
+        <span className="race-hero__label">{round.isTesting ? 'Pre-season' : 'Round'}</span>
+        <span className="giant">
+          {round.isTesting ? (
+            'Test'
+          ) : (
+            <>
+              <span className="accent">{round.round ?? '—'}</span>
+              <span className="giant__of">/{total}</span>
+            </>
+          )}
+        </span>
       </div>
-    </Panel>
+      {right && (
+        <div className="race-hero__right">
+          <span className="race-hero__label">{rightLabel}</span>
+          <span className={`giant giant--side${round.state === 'cancelled' ? ' is-void' : ''}`}>
+            <span key={right} className="tick">
+              {upper(right)}
+            </span>
+          </span>
+        </div>
+      )}
+    </section>
   )
 }

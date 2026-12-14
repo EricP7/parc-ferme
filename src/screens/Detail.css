@@ -1,89 +1,44 @@
-/* Driver / team header: photo, name, team stripe, car number; then a ruled stat sheet. */
-.dhead {
-  display: flex;
+.dhero .hero__big {
   align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-3);
 }
 
-.dhead__photo {
+.dhero__photo {
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
+  margin: -8px -4px -8px 0;
   object-fit: cover;
   object-position: top;
-  background: var(--well);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
 }
 
-.dhead__text {
-  flex: 1;
-  min-width: 0;
+.dhero__team {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 19px;
 }
 
-.dhead__name {
-  font-family: var(--font-head);
-  font-weight: 400;
-  font-size: var(--t-display);
-  line-height: 32px;
-  letter-spacing: -0.25px;
-  text-wrap: balance;
+.dhero__team .stripe {
+  height: 18px;
 }
 
-.dhead__team {
-  margin-top: 2px;
-  font-size: var(--t-body-sm);
-  color: var(--ink-2);
+.dhero__team-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.dhead__number {
-  flex: none;
-  align-self: flex-start;
-  font-size: var(--t-mono-lg);
-  font-weight: 600;
-  line-height: 26px;
-  color: var(--ink-2);
+.dhero__team-name .stripe {
+  width: 6px;
+  height: 0.8em;
 }
 
-.sheet {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--rule);
-}
-
-.sheet--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.sheet > div {
-  padding: var(--s-2) var(--s-3);
-}
-
-.sheet > div + div {
-  border-left: 1px solid var(--rule);
-}
-
-.sheet dd {
-  margin-top: 2px;
-  font-size: var(--t-mono-lg);
-  font-weight: 600;
-  line-height: 26px;
-  letter-spacing: -0.02em;
-}
-
-/* Per-round tables. */
+/* Per-round results. */
 .dres__gp {
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
-  min-height: 28px;
-  color: var(--ink);
-}
-
-.dres__gp:hover span {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-transform: uppercase;
 }
 
 .dres .is-void {
@@ -92,4 +47,29 @@
 
 .dres tr.is-win td {
   background: var(--well);
+}
+
+.dres tr.is-win td:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.dres tr.is-win td:last-child {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.dres td,
+.dres th {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.dres .num {
+  font-size: 16px;
+}
+
+.dres__gp span {
+  overflow: hidden;
+  max-width: 30vw;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

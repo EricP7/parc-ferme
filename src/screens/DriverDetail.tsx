@@ -11,7 +11,7 @@ import { buildProgress, meetingRange } from '../data/progress'
 import { useStandings } from '../data/useStandings'
 import { fmtPoints, shortGpName, surname, teamCode, teamColour } from '../lib/format'
 import { useSeason } from '../season'
-import { BackButton } from './BackButton'
+import { useHeader } from '../lib/header'
 import './Detail.css'
 
 function cell(r: SessionResult | undefined): { text: string; out: boolean } {
@@ -28,6 +28,7 @@ export function DriverDetailScreen() {
   const st = useStandings(season)
   const standing = st.drivers?.find((d) => d.number === number)
   const d = standing?.driver
+  useHeader({ title: d ? d.first_name : 'Driver', sub: d?.team_name ?? `#${number}`, back: '/standings' })
   const rounds = useMemo(() => st.calendar?.rounds.filter((r) => r.round) ?? [], [st.calendar])
   const range = meetingRange(rounds)
 
@@ -60,7 +61,6 @@ export function DriverDetailScreen() {
   if (!st.drivers) {
     return (
       <section className="screen detail">
-        <BackButton />
         {st.status.error ? <QueryStatus state={st.status} what="this driver" /> : <Skeleton rows={6} />}
       </section>
     )
@@ -69,7 +69,6 @@ export function DriverDetailScreen() {
   if (!standing) {
     return (
       <section className="screen detail">
-        <BackButton />
         <div className="status-card">
           <p className="status-card__title">Not in the {season} championship</p>
           <p className="status-card__body">Driver #{number} has no {season} standings. Try another season.</p>
@@ -83,41 +82,42 @@ export function DriverDetailScreen() {
 
   return (
     <section className="screen detail">
-      <BackButton />
-
-      <Panel title={`Driver · #${number}`} titleAs="h2" aside={teamCode(d?.team_name)}>
-        <div className="dhead">
-          {d?.headshot_url && <img className="dhead__photo" src={d.headshot_url} alt="" width={64} height={64} />}
-          <div className="dhead__text">
-            <h1 className="dhead__name">{name}</h1>
-            <p className="who dhead__team">
-              <Stripe colour={colour} />
-              {d?.team_name ?? '—'}
-            </p>
-          </div>
-          <span className="dhead__number mono" aria-label={`Car number ${number}`}>
-            {number}
+      <section className="hero dhero">
+        <div className="hero__row">
+          <h1 className="label">Driver · #{number}</h1>
+          <span className="pill">
+            <i aria-hidden="true" />
+            {teamCode(d?.team_name) || season}
           </span>
         </div>
-        <dl className="sheet">
-          <div>
-            <dt className="label">Pos</dt>
-            <dd className={`mono${standing.position === 1 ? ' accent' : ''}`}>P{standing.position}</dd>
-          </div>
-          <div>
-            <dt className="label">Pts</dt>
-            <dd className="mono">{fmtPoints(standing.points)}</dd>
-          </div>
-          <div>
-            <dt className="label">Wins</dt>
-            <dd className="mono">{wins}</dd>
-          </div>
-          <div>
-            <dt className="label">Podiums</dt>
-            <dd className="mono">{podiums}</dd>
-          </div>
-        </dl>
-      </Panel>
+        <div className="hero__big">
+          <span className="huge huge--name" aria-label={name}>
+            {d ? surname(d.last_name) : `#${number}`}
+          </span>
+          {d?.headshot_url && <img className="dhero__photo" src={d.headshot_url} alt="" width={72} height={72} />}
+        </div>
+        <div className="hero__row">
+          <span className="mid dhero__team">
+            <Stripe colour={colour} />
+            {d?.team_name ?? '—'}
+          </span>
+        </div>
+        <div className="hero__row">
+          <span className="mid">P{standing.position}</span>
+          <span className="mid">{fmtPoints(standing.points)} pts</span>
+        </div>
+      </section>
+
+      <div className="pair">
+        <div className="tile">
+          <span className="label">Wins</span>
+          <span className="tile__value">{wins}</span>
+        </div>
+        <div className="tile">
+          <span className="label">Podiums</span>
+          <span className="tile__value">{podiums}</span>
+        </div>
+      </div>
 
       <Panel title={`Points trace · ${season}`} aside={progress.length ? `R01–R${String(progress.at(-1)!.round.round).padStart(2, '0')}` : undefined}>
         {progressQ.data ? (
@@ -167,7 +167,7 @@ export function DriverDetailScreen() {
                       </td>
                       <td className="num dim">{cell(quali).text}</td>
                       {hasSprints && <td className={`num${sc.out ? ' is-void' : ' dim'}`}>{sc.text}</td>}
-                      <td className={`num${rc.out ? ' is-void' : ''}${race?.position === 1 ? ' accent' : ''}`}>{rc.text}</td>
+                      <td className={`num${rc.out ? ' is-void' : ''}`}>{rc.text}</td>
                       <td className="num">{points ? fmtPoints(points) : ''}</td>
                     </tr>
                   )

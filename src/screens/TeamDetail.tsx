@@ -10,9 +10,8 @@ import { buildProgress, meetingRange } from '../data/progress'
 import { useStandings } from '../data/useStandings'
 import { fmtPoints, shortGpName, teamCode, teamColour } from '../lib/format'
 import { useSeason } from '../season'
-import { BackButton } from './BackButton'
+import { useHeader } from '../lib/header'
 import { DriverTable } from './Standings'
-import './Standings.css'
 import './Detail.css'
 
 export function TeamDetailScreen() {
@@ -20,6 +19,7 @@ export function TeamDetailScreen() {
   const { season } = useSeason()
   const st = useStandings(season)
   const standing = st.teams?.find((t) => t.team === team)
+  useHeader({ title: team || 'Team', sub: `Constructors · ${season}`, back: '/standings?view=teams' })
   const rounds = useMemo(() => st.calendar?.rounds.filter((r) => r.round) ?? [], [st.calendar])
   const range = meetingRange(rounds)
 
@@ -30,7 +30,6 @@ export function TeamDetailScreen() {
   if (!st.teams) {
     return (
       <section className="screen detail">
-        <BackButton />
         {st.teamsStatus.error ? <QueryStatus state={st.teamsStatus} what="this team" /> : <Skeleton rows={6} />}
       </section>
     )
@@ -39,7 +38,6 @@ export function TeamDetailScreen() {
   if (!standing) {
     return (
       <section className="screen detail">
-        <BackButton />
         <div className="status-card">
           <p className="status-card__title">Not in the {season} championship</p>
           <p className="status-card__body">{team} has no {season} standings. Try another season.</p>
@@ -53,33 +51,27 @@ export function TeamDetailScreen() {
 
   return (
     <section className="screen detail">
-      <BackButton />
-
-      <Panel title="Constructor" titleAs="h2" aside={teamCode(team)}>
-        <div className="dhead">
-          <div className="dhead__text">
-            <h1 className="dhead__name">{team}</h1>
-            <p className="who dhead__team">
-              <Stripe colour={colour} />
-              Constructors' championship {season}
-            </p>
-          </div>
+      <section className="hero">
+        <div className="hero__row">
+          <h1 className="label">Constructor</h1>
+          <span className="pill">
+            <i aria-hidden="true" />
+            {teamCode(team)}
+          </span>
         </div>
-        <dl className="sheet sheet--2">
-          <div>
-            <dt className="label">Pos</dt>
-            <dd className={`mono${standing.position === 1 ? ' accent' : ''}`}>P{standing.position}</dd>
-          </div>
-          <div>
-            <dt className="label">Pts</dt>
-            <dd className="mono">{fmtPoints(standing.points)}</dd>
-          </div>
-        </dl>
-      </Panel>
+        <span className="huge huge--name dhero__team-name">
+          <Stripe colour={colour} />
+          {team}
+        </span>
+        <div className="hero__row">
+          <span className="mid">P{standing.position}</span>
+          <span className="mid">{fmtPoints(standing.points)} pts</span>
+        </div>
+      </section>
 
       {teamDrivers.length > 0 && (
         <Panel title="Drivers">
-          <DriverTable list={teamDrivers} gap={false} />
+          <DriverTable list={teamDrivers} bars={false} />
         </Panel>
       )}
 

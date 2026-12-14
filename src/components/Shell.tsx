@@ -1,7 +1,8 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { useSeasonCalendar } from '../data/useSeasonCalendar'
+import { useCallback, useState } from 'react'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { HeaderContext, type HeaderInfo } from '../lib/header'
 import { useSeason } from '../season'
-import { CalendarIcon, GaugeIcon, ChevronDownIcon, PodiumIcon } from './Icons'
+import { BarsIcon, CalendarIcon, ChevronDownIcon, ChevronLeftIcon, HomeIcon } from './Icons'
 import './Shell.css'
 
 function SeasonPicker() {
@@ -26,33 +27,49 @@ function SeasonPicker() {
 }
 
 const tabs = [
-  { to: '/', label: 'Home', Icon: GaugeIcon, end: true },
-  { to: '/standings', label: 'Standings', Icon: PodiumIcon, end: false },
+  { to: '/', label: 'Home', Icon: HomeIcon, end: true },
+  { to: '/standings', label: 'Standings', Icon: BarsIcon, end: false },
   { to: '/calendar', label: 'Calendar', Icon: CalendarIcon, end: false },
 ]
 
-/** Green while any session is running; otherwise a dim dot. */
-function LiveDot() {
-  const { season } = useSeason()
-  const { calendar } = useSeasonCalendar(season)
-  const live = !!calendar?.rounds.some((r) => r.sessions.some((s) => s.state === 'live'))
-  return <span className={`shell__dot${live ? ' is-live' : ''}`} title={live ? 'Session live' : undefined} aria-hidden="true" />
-}
+const DETAIL = /^\/(race|driver|team)\//
 
 export function Shell() {
+  const [header, setHeader] = useState<HeaderInfo>({ title: 'Parc Fermé' })
+  const set = useCallback((h: HeaderInfo) => setHeader(h), [])
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const detail = DETAIL.test(pathname)
+
   return (
     <div className="shell">
       <header className="shell__header">
-        <span className="shell__brand">
-          <LiveDot />
-          Parc Fermé
+        {header.back ? (
+          <button
+            className="shell__back"
+            aria-label="Back"
+            onClick={() => ((window.history.state?.idx ?? 0) > 0 ? navigate(-1) : navigate(header.back!))}
+          >
+            <ChevronLeftIcon />
+          </button>
+        ) : (
+          <span className="shell__mark" aria-hidden="true">
+            PF
+          </span>
+        )}
+        <span className="shell__title">
+          <b>{header.title}</b>
+          {header.sub && <b className="shell__sub">{header.sub}</b>}
         </span>
-        <SeasonPicker />
+        {header.right != null ? <span className="shell__right">{header.right}</span> : <SeasonPicker />}
       </header>
+      <div className="shell__notch" aria-hidden="true" />
 
-      <main className="shell__main">
-        <Outlet />
-      </main>
+      <HeaderContext.Provider value={set}>
+        <main key={pathname} className={`shell__main${detail ? ' is-detail' : ''}`}>
+          <Outlet />
+        </main>
+      </HeaderContext.Provider>
 
       <nav className="tabbar" aria-label="Main">
         {tabs.map(({ to, label, Icon, end }) => (

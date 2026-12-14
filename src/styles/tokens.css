@@ -1,52 +1,56 @@
-/* Parc Fermé design tokens: "Pit wall".
-   A team engineering screen: dark panels with header strips, thin rules, Geist for text,
-   Geist Mono for every number, team colours as data channels, amber only for next / now / selected.
-   Dark is the lead look; light follows the phone setting with the same structure. */
+/* Parc Fermé design tokens: "Race card".
+   Big rounded cards on a warm pale grey, few lines, Saira Condensed for everything (heavy numbers),
+   yellow for the hero card of each screen, orange for "current", segmented tick bars.
+   Light is the lead look; dark follows the phone setting with the same structure. */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Surfaces, darkest to lightest */
-  --bg: #111318;          /* page ground */
-  --well: #0c0e13;        /* table heads, chart wells, map wells */
-  --panel: #1a1b21;       /* panel body */
-  --panel-head: #1e2025;  /* panel header strip, highlighted rows, tab bar */
-  --raise: #282a2f;       /* pressed rows */
-  --track: #33353a;       /* empty bar tracks */
-  --rule: #34373f;        /* 1px rules and panel borders */
+  /* Surfaces */
+  --bg: #efeeea;          /* page ground */
+  --top: #f6f5f2;         /* header strip and its notch */
+  --panel: #e4e3de;       /* cards */
+  --panel-head: #e4e3de;  /* card header (same as the card: no strips) */
+  --well: #ffffff;        /* highlighted row pill, podium steps */
+  --raise: #d9d8d2;       /* pressed cards and rows */
+  --track: #d4d3ce;       /* empty ticks and bar tracks */
+  --rule: #d4d3ce;        /* the rare line (chart grid) */
+  --tabbar: #e4e3de;
 
   /* Ink */
-  --ink: #e2e2e9;
-  --ink-2: #aaabb1;
-  --ink-3: #8f9097;
+  --ink: #121212;
+  --ink-2: #7b7a75;
+  --ink-3: #aeada8;
 
   /* Meaning */
-  --accent: #ffba43;      /* amber: next / now / selected (text, lines, borders) */
-  --accent-fill: #ffba43; /* amber as a fill (bars, P1 podium edge) */
-  --accent-ink: #432c00;  /* text on an amber fill */
-  --live: #22c55e;
-  --up: #22c55e;
-  --down: #ff6b5e;
-  --silver: #c0c6ce;
-  --bronze: #cd7f32;
-  --s1: #22c55e;
-  --s2: #ffba43;
-  --s3: #d25afd;
+  --yellow: #f5c543;      /* the hero card of a screen */
+  --y-ink: #121212;       /* text on yellow */
+  --y-off: rgb(18 18 18 / 0.16); /* empty ticks on yellow */
+  --accent: #c9521c;      /* orange as text (contrast-safe) */
+  --accent-fill: #e8642c; /* orange as a fill: current tick, active tab, selected sector */
+  --accent-ink: #ffffff;  /* text on orange */
+  --live: #1d8a4c;
+  --up: #1d8a4c;
+  --down: #d23c2a;
+  --silver: #8e959e;
+  --bronze: #b06a22;
 
-  /* Type */
-  --font-text: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-head: 'Metrophobic', 'Geist', sans-serif;
+  /* Type: one family, weight does the work */
+  --font-text: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  --font-mono: var(--font-text);
+  --font-head: var(--font-text);
 
-  --t-label: 12px;   /* uppercase labels, 600, 0.08em */
-  --t-mono-sm: 12px;
-  --t-body-sm: 13px;
-  --t-mono-md: 14px;
-  --t-body: 14px;
-  --t-title: 15px;   /* 600 */
-  --t-head: 18px;
-  --t-mono-lg: 22px;
-  --t-display: 28px; /* Metrophobic */
+  --t-label: 15px;   /* 700 uppercase labels */
+  --t-mono-sm: 14px;
+  --t-body-sm: 15px;
+  --t-mono-md: 17px;
+  --t-body: 17px;
+  --t-title: 19px;
+  --t-head: 22px;
+  --t-mono-lg: 34px; /* 800 tile values */
+  --t-display: 40px;
+  --t-huge: 64px;    /* 900 hero numbers */
+  --t-giant: 78px;   /* 900 race detail round */
 
   /* Space (4-pt) */
   --s-1: 4px;
@@ -55,63 +59,62 @@
   --s-4: 16px;
   --s-5: 24px;
 
-  --radius: 4px;
-  --radius-sm: 2px;
+  --radius: 14px;    /* cards */
+  --radius-sm: 10px; /* rows, buttons */
 
-  --tabbar-h: 60px;
+  --tabbar-h: 64px;
+
+  /* Motion: one easing, three durations */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
 }
 
-/* Light: the mockups' light surfaces (ground #f9f9ff, panels #f3f3fa, header strips #ededf4,
-   white wells), amber deepened for contrast. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    color-scheme: light;
-    --bg: #f9f9ff;
-    --well: #ffffff;
-    --panel: #f3f3fa;
-    --panel-head: #ededf4;
-    --raise: #e8e7ef;
-    --track: #e2e2e9;
-    --rule: #c6c6cd;
-    --ink: #1a1b21;
-    --ink-2: #45474c;
-    --ink-3: #75777d;
-    --accent: #805600;
-    --accent-fill: #ffb000;
-    --accent-ink: #3b2700;
-    --live: #16a34a;
-    --up: #15803d;
-    --down: #ba1a1a;
-    --silver: #8e959e;
-    --bronze: #b06a22;
-    --s1: #16a34a;
-    --s2: #e09b00;
-    --s3: #a63fd6;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #121211;
+    --top: #181817;
+    --panel: #1f1f1d;
+    --panel-head: #1f1f1d;
+    --well: #2d2d2a;
+    --raise: #34342f;
+    --track: #353531;
+    --rule: #353531;
+    --tabbar: #1f1f1d;
+    --ink: #f2f1ec;
+    --ink-2: #94938d;
+    --ink-3: #5f5e59;
+    --accent: #f2703a;
+    --accent-fill: #f2703a;
+    --live: #4cc98a;
+    --up: #4cc98a;
+    --down: #ff7a6b;
+    --silver: #c0c6ce;
+    --bronze: #cd7f32;
   }
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: #f9f9ff;
-  --well: #ffffff;
-  --panel: #f3f3fa;
-  --panel-head: #ededf4;
-  --raise: #e8e7ef;
-  --track: #e2e2e9;
-  --rule: #c6c6cd;
-  --ink: #1a1b21;
-  --ink-2: #45474c;
-  --ink-3: #75777d;
-  --accent: #805600;
-  --accent-fill: #ffb000;
-  --accent-ink: #3b2700;
-  --live: #16a34a;
-  --up: #15803d;
-  --down: #ba1a1a;
-  --silver: #8e959e;
-  --bronze: #b06a22;
-  --s1: #16a34a;
-  --s2: #e09b00;
-  --s3: #a63fd6;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121211;
+  --top: #181817;
+  --panel: #1f1f1d;
+  --panel-head: #1f1f1d;
+  --well: #2d2d2a;
+  --raise: #34342f;
+  --track: #353531;
+  --rule: #353531;
+  --tabbar: #1f1f1d;
+  --ink: #f2f1ec;
+  --ink-2: #94938d;
+  --ink-3: #5f5e59;
+  --accent: #f2703a;
+  --accent-fill: #f2703a;
+  --live: #4cc98a;
+  --up: #4cc98a;
+  --down: #ff7a6b;
+  --silver: #c0c6ce;
+  --bronze: #cd7f32;
 }

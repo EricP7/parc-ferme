@@ -1,19 +1,21 @@
-import { useMemo } from 'react'
+// Standings: the yellow leader card, Drivers / Teams tabs, and the classification as rows
+// (position, team stripe, name + team, places gained / lost, points, gap, points tick bar).
+
+import type { CSSProperties } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { queries, type Query } from '../api/openf1'
-import { useQuery } from '../api/useQuery'
 import { ChangeIcon } from '../components/Icons'
-import { Panel, Stripe } from '../components/Panel'
+import { Stripe } from '../components/Panel'
+import { seasonTicks } from '../data/seasonTicks'
 import { QueryStatus } from '../components/Status'
-import { TraceChart, type Trace } from '../components/TraceChart'
-import type { Round } from '../data/calendar'
-import { buildProgress, meetingRange } from '../data/progress'
+import { Ticks } from '../components/Ticks'
 import { useStandings, type DriverStanding, type TeamStanding } from '../data/useStandings'
-import { fmtPoints, surname, teamCode, teamColour } from '../lib/format'
+import { useHeader } from '../lib/header'
+import { fmtPoints, shortGpName, surname, teamColour } from '../lib/format'
 import { useSeason } from '../season'
 import './Standings.css'
 
 const pos2 = (n: number) => String(n).padStart(2, '0')
+const TICKS = 20
 
 function Change({ value }: { value: number }) {
   if (!value) return null
@@ -34,54 +36,43 @@ interface Row {
   change: number
   colour: string
   name: string
-  code: string
+  team: string
   points: number
 }
 
-/** Classification table: position, channel stripe + name + points bar, gap to the leader, points. */
-function StandingsTable({ rows, label, gap = true }: { rows: Row[]; label: string; gap?: boolean }) {
+/** Classification rows. `bars` adds the points tick bar and the gap to the leader. */
+function StandingsList({ rows, label, bars = true }: { rows: Row[]; label: string; bars?: boolean }) {
   const navigate = useNavigate()
   const lead = rows[0]?.points || 1
   return (
-    <table className="table st" aria-label={label}>
-      <thead>
-        <tr>
-          <th scope="col">Pos</th>
-          <th scope="col">{label.includes('Team') ? 'Team' : 'Driver'}</th>
-          {gap && (
-            <th scope="col" className="num">
-              Gap
-            </th>
+    <ol className="st" aria-label={label}>
+      {rows.map((r) => (
+        <li
+          key={r.key}
+          className={`st__row${r.position === 1 ? ' is-lead' : ''}${bars ? '' : ' st__row--short'}`}
+          onClick={() => navigate(r.to)}
+        >
+          <span className="st__pos">P{pos2(r.position)}</span>
+          <Stripe colour={r.colour} />
+          <span className="st__who">
+            <Link to={r.to} className="st__name" onClick={(e) => e.stopPropagation()}>
+              {r.name}
+            </Link>
+            {r.team && <small>{r.team}</small>}
+          </span>
+          <Change value={r.change} />
+          <span className="st__pts">
+            {fmtPoints(r.points)}
+            {bars && <small>{r.position === 1 ? 'Leader' : `-${fmtPoints(lead - r.points)}`}</small>}
+          </span>
+          {bars && (
+            <span className="st__bar" style={{ '--team': r.colour } as CSSProperties}>
+              <Ticks total={TICKS} on={Math.max(1, Math.round((r.points / lead) * TICKS))} thin />
+            </span>
           )}
-          <th scope="col" className="num">
-            Pts
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr key={r.key} className={`is-link${r.position === 1 ? ' is-lead' : ''}`} onClick={() => navigate(r.to)}>
-            <td className="pos">
-              {pos2(r.position)}
-              <Change value={r.change} />
-            </td>
-            <td className="st__who">
-              <span className="who">
-                <Stripe colour={r.colour} tall />
-                <Link to={r.to} className="who__name" onClick={(e) => e.stopPropagation()}>
-                  {r.name} <span className="who__code">{r.code}</span>
-                </Link>
-              </span>
-              <span className="bar" aria-hidden="true">
-                <i style={{ width: `${Math.max(2, (r.points / lead) * 100)}%`, '--team': r.colour } as React.CSSProperties} />
-              </span>
-            </td>
-            {gap && <td className="num dim">{r.position === 1 ? '—' : `-${fmtPoints(lead - r.points)}`}</td>}
-            <td className="num st__pts">{fmtPoints(r.points)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -93,7 +84,7 @@ const driverRows = (list: DriverStanding[]): Row[] =>
     change: s.change,
     colour: teamColour(s.driver?.team_colour),
     name: s.driver ? surname(s.driver.last_name) : `#${s.number}`,
-    code: teamCode(s.driver?.team_name),
+    team: s.driver?.team_name ?? '',
     points: s.points,
   }))
 
@@ -105,48 +96,16 @@ const teamRows = (list: TeamStanding[]): Row[] =>
     change: s.change,
     colour: teamColour(s.colour),
     name: s.team,
-    code: '',
+    team: '',
     points: s.points,
   }))
 
-export function DriverTable({ list, gap }: { list: DriverStanding[]; gap?: boolean }) {
-  return <StandingsTable rows={driverRows(list)} label="Drivers' championship" gap={gap} />
+export function DriverTable({ list, bars }: { list: DriverStanding[]; bars?: boolean }) {
+  return <StandingsList rows={driverRows(list)} label="Drivers' championship" bars={bars} />
 }
 
-export function TeamTable({ list, gap }: { list: TeamStanding[]; gap?: boolean }) {
-  return <StandingsTable rows={teamRows(list)} label="Teams' championship" gap={gap} />
-}
-
-/** Points traces for the top three drivers or teams. */
-function useTopTraces(view: 'drivers' | 'teams', rounds: Round[], season: number, drivers?: DriverStanding[], teams?: TeamStanding[]) {
-  const range = meetingRange(rounds)
-  const d = view === 'drivers' ? (drivers ?? []).slice(0, 3) : []
-  const t = view === 'teams' ? (teams ?? []).slice(0, 3) : []
-  // Driver and team rows share the fields the trace needs.
-  type Row = { session_key: number; points_current: number; position_current: number }
-  const q = (i: number): Query<Row[]> | null =>
-    range && d[i]
-      ? queries.driverProgress(d[i].number, range[0], range[1], season)
-      : range && t[i]
-        ? queries.teamProgress(t[i].team, range[0], range[1], season)
-        : null
-  const q0 = useQuery(q(0))
-  const q1 = useQuery(q(1))
-  const q2 = useQuery(q(2))
-  return useMemo<Trace[] | null>(() => {
-    const data = [q0.data, q1.data, q2.data]
-    const who: (DriverStanding | TeamStanding)[] = view === 'drivers' ? (drivers ?? []).slice(0, 3) : (teams ?? []).slice(0, 3)
-    if (!who.length || data.slice(0, who.length).some((x) => !x)) return null
-    return who.map((w, i) => {
-      const isDriver = 'number' in w
-      return {
-        key: isDriver ? String(w.number) : w.team,
-        code: isDriver ? (w.driver?.name_acronym ?? `#${w.number}`) : teamCode(w.team),
-        colour: teamColour(isDriver ? w.driver?.team_colour : w.colour),
-        points: buildProgress(data[i] ?? [], rounds),
-      }
-    })
-  }, [q0.data, q1.data, q2.data, view, rounds, drivers, teams])
+export function TeamTable({ list, bars }: { list: TeamStanding[]; bars?: boolean }) {
+  return <StandingsList rows={teamRows(list)} label="Teams' championship" bars={bars} />
 }
 
 export function StandingsScreen() {
@@ -154,12 +113,17 @@ export function StandingsScreen() {
   const [params, setParams] = useSearchParams()
   const view = params.get('view') === 'teams' ? 'teams' : 'drivers'
   const st = useStandings(season)
-  const rounds = useMemo(() => st.calendar?.rounds.filter((r) => r.round) ?? [], [st.calendar])
-  const traces = useTopTraces(view, rounds, season, st.drivers, st.teams)
-
   const after = st.after
-  const done = after && st.calendar && st.calendar.next === undefined && st.calendar.lastCompleted === after
-  const upTo = after?.round ? `R01–R${pos2(after.round)}` : ''
+  const done = !!(after && st.calendar && st.calendar.next === undefined && st.calendar.lastCompleted === after)
+  useHeader({
+    title: 'Standings',
+    sub: after ? `After R${after.round} · ${shortGpName(after.meeting.meeting_name)}` : `${season}`,
+  })
+
+  const rows = view === 'drivers' ? (st.drivers ? driverRows(st.drivers) : null) : st.teams ? teamRows(st.teams) : null
+  const leader = rows?.[0]
+  const second = rows?.[1]
+  const t = st.calendar ? seasonTicks(st.calendar.rounds) : null
 
   return (
     <section className="screen standings">
@@ -168,31 +132,57 @@ export function StandingsScreen() {
         <p className="empty panel">The {season} championship starts after the first race.</p>
       ) : (
         <>
-          <Panel title="Points trace" aside={<span className="accent">{done ? `FINAL ${season}` : upTo}</span>}>
-            {traces ? (
-              <TraceChart traces={traces} label={`Championship points by round for the top three ${view}, ${season}`} />
-            ) : (
-              <div className="trace trace--wait" aria-busy="true" />
-            )}
-          </Panel>
+          {leader && (
+            <section className="hero">
+              <div className="hero__row">
+                <h2 className="label">
+                  {done ? (view === 'drivers' ? 'World champion' : "Constructors' champion") : 'Championship leader'}
+                </h2>
+                <span className="pill">
+                  <i aria-hidden="true" />
+                  {done ? 'Final' : after?.round ? `R${after.round}` : season}
+                </span>
+              </div>
+              <Link to={leader.to} className="huge huge--name">
+                {leader.name}
+              </Link>
+              <div className="hero__row">
+                <span className="mid">{fmtPoints(leader.points)} pts</span>
+                {second && <span className="mid">+{fmtPoints(leader.points - second.points)} to P2</span>}
+              </div>
+              {t && (
+                <>
+                  <Ticks total={t.total} on={t.done} label={`${t.done} of ${t.total} rounds done`} />
+                  <div className="hero__row hero__row--small">
+                    <span>{t.done ? `R${t.done} done` : 'Season start'}</span>
+                    <span>{t.total - t.done ? `${t.total - t.done} to go` : 'Complete'}</span>
+                  </div>
+                </>
+              )}
+            </section>
+          )}
 
-          <section className="panel">
-            <div className="tabs" role="tablist" aria-label="Championship">
-              {(['drivers', 'teams'] as const).map((v) => (
-                <button
-                  key={v}
-                  role="tab"
-                  aria-selected={view === v}
-                  className="tabs__tab"
-                  onClick={() => setParams(v === 'teams' ? { view: 'teams' } : {}, { replace: true })}
-                >
-                  {v === 'drivers' ? 'Drivers' : 'Constructors'}
-                </button>
-              ))}
-            </div>
+          <div className="tabs" role="tablist" aria-label="Championship">
+            {(['drivers', 'teams'] as const).map((v) => (
+              <button
+                key={v}
+                role="tab"
+                aria-selected={view === v}
+                className="tabs__tab"
+                onClick={() => setParams(v === 'teams' ? { view: 'teams' } : {}, { replace: true })}
+              >
+                {v === 'drivers' ? 'Drivers' : 'Teams'}
+              </button>
+            ))}
+          </div>
+
+          <section className="panel st-card">
+            <header className="panel__head">
+              <h2 className="label">{view === 'drivers' ? 'Drivers' : 'Teams'}</h2>
+              <span className="panel__value">Pts · gap</span>
+            </header>
             <QueryStatus state={view === 'teams' ? st.teamsStatus : st.status} what={`the ${season} standings`} rows={10} />
-            {view === 'drivers' && st.drivers && <DriverTable list={st.drivers} />}
-            {view === 'teams' && st.teams && <TeamTable list={st.teams} />}
+            {rows && <StandingsList key={view} rows={rows} label={view === 'drivers' ? "Drivers' championship" : "Teams' championship"} />}
           </section>
         </>
       )}

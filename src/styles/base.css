@@ -1,11 +1,8 @@
-@import '@fontsource/geist/400';
-@import '@fontsource/geist/500';
-@import '@fontsource/geist/600';
-@import '@fontsource/geist/700';
-@import '@fontsource/geist-mono/400';
-@import '@fontsource/geist-mono/500';
-@import '@fontsource/geist-mono/600';
-@import '@fontsource/metrophobic/400';
+@import '@fontsource/saira-condensed/500';
+@import '@fontsource/saira-condensed/600';
+@import '@fontsource/saira-condensed/700';
+@import '@fontsource/saira-condensed/800';
+@import '@fontsource/saira-condensed/900';
 @import './tokens.css';
 @import './common.css';
 
@@ -33,7 +30,7 @@ body {
   color: var(--ink);
   font-family: var(--font-text);
   font-size: var(--t-body);
-  line-height: 1.43;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;

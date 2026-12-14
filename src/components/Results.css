@@ -13,22 +13,30 @@
 /* Quali: three time columns; keep them tight. */
 .res--quali td,
 .res--quali th {
-  padding-left: 6px;
-  padding-right: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.res--quali .num {
+  font-size: 15px;
 }
 
 .res--quali td:first-child,
 .res--quali th:first-child {
-  padding-left: var(--s-3);
+  padding-left: 10px;
 }
 
 .res--quali td:last-child,
 .res--quali th:last-child {
-  padding-right: var(--s-3);
+  padding-right: 10px;
 }
 
 .res--quali .who__name {
-  max-width: 22vw;
+  max-width: 21vw;
+}
+
+.res--quali .who {
+  gap: 8px;
 }
 
 .res--quali .who__code {

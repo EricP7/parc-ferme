@@ -1,14 +1,14 @@
 .skeleton {
   display: grid;
   gap: var(--s-3);
-  padding: var(--s-3);
+  padding: var(--s-4);
   background: var(--panel);
-  border: 1px solid var(--rule);
   border-radius: var(--radius);
 }
 
 .skeleton__row {
-  height: 12px;
+  height: 14px;
+  border-radius: 3px;
   background: var(--track);
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
@@ -23,19 +23,19 @@
   display: grid;
   gap: var(--s-2);
   justify-items: start;
-  padding: var(--s-3);
+  padding: var(--s-4);
   background: var(--panel);
-  border: 1px solid var(--rule);
-  border-left: 2px solid var(--down);
   border-radius: var(--radius);
 }
 
 .status-card__title {
-  font-weight: 600;
+  font-weight: 800;
   font-size: var(--t-title);
+  text-transform: uppercase;
 }
 
 .status-card__body {
+  font-weight: 600;
   font-size: var(--t-body-sm);
   color: var(--ink-2);
 }
@@ -45,10 +45,10 @@
 }
 
 .status-note {
-  padding: var(--s-2) var(--s-3);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  font-weight: 700;
   font-size: var(--t-mono-sm);
   color: var(--ink-2);
 }
@@ -65,26 +65,22 @@
 .button {
   display: inline-grid;
   place-items: center;
-  min-height: 36px;
-  padding: 0 var(--s-3);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: var(--t-mono-sm);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 800;
+  font-size: 17px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 80ms linear;
-}
-
-.button:hover {
-  background: var(--panel-head);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .button:active {
-  background: var(--raise);
+  transform: scale(0.98);
 }
 
 .button:disabled {

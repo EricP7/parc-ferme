@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **live** at https://parc-ferme-beta.vercel.app. Version 2 (§9, Pit board + circuit panel, podiums, practice tabs) built and deployed 2026-12-14. The user rejected the Pit board look (plain, cheap); **Version 3 (§10, Pit wall look from the user's Stitch mockups) built and deployed 2026-12-14.** Open: the extra OpenF1 detail in §9.2.
+Status: **live** at https://parc-ferme-beta.vercel.app. Version 2 (§9, Pit board + circuit panel, podiums, practice tabs) built and deployed 2026-12-14. The user rejected the Pit board look (plain, cheap); Version 3 (§10, Pit wall look from the user's Stitch mockups) built and deployed 2026-12-14; the user was still not convinced. **Version 4 (§11, "Race card" look from the user's reference) agreed and built 2026-12-14; motion pass (§11.3, second part) next.** Open: the extra OpenF1 detail in §9.2.
 
 ---
 
@@ -387,3 +387,76 @@ made in Google Stitch: `mockups/stitch_f1_pit_wall_telemetry/` (home, race_detai
 2. Tokens + fonts (Geist, Geist Mono), shell (header, tab bar), shared panel / table patterns.
 3. Screens: Home, Standings, Calendar, Race detail, Driver, Team. Content stays; the look changes.
 4. Compare each screen with its mockup in light and dark, finish review, DESIGN.md rewritten, deploy.
+
+---
+
+## 11. Version 4: "Race card" look (agreed and built 2026-12-14)
+
+Why: the Pit wall look (v3) still did not convince the user. They shared a reference (two iPhone screens of an
+F1 race-engineer app: yellow hero card, big condensed numbers, segmented tick bars, warm grey ground). From it the
+user picked: **big cards with few lines, yellow + orange, bold condensed numbers, tick bars**. We borrow the visual
+language, not the screens: no F1 logo (trademark), and no "you are the driver" parts (YOU, attack / defend,
+live speed and gear) because we have no live in-car data.
+
+Approved mock (real fonts, real data): `.impeccable/mocks/v4/race-card.html` (Home, Race detail, Standings,
+light and dark). Calendar mock approved too (same file).
+
+### 11.1 Look
+- **Ground:** warm pale grey (#efeeea), header strip #f6f5f2 with a small tab-shaped notch under it, cards
+  #e4e3de with 14px corners, no rules and no shadows. A highlighted row is a white pill (#fff).
+- **Light leads, dark follows** the phone setting: near-black ground #121211, cards #1f1f1d, pill #2d2d2a.
+  Yellow cards stay yellow in dark.
+- **Yellow #f5c543** = the hero card of each screen (next race countdown, championship leader, lap record),
+  with black text and a black button.
+- **Orange #e8642c** = "current": the current round in progress ticks, the selected sector, the active
+  segmented tab, the next session, the round number on Race detail.
+- **Type:** Saira Condensed (Google Fonts, self-hosted) for everything, 500–900. Huge numbers 900;
+  names and values 800; labels 700 uppercase. Tabular figures. Monospace is dropped (user's choice).
+- **Tick bars:** segmented bars for season progress (rounds), sector times, points vs leader.
+- **Rows:** position (P01) in pale ink, 4px team stripe, NAME in caps, value right-aligned.
+- **Map:** grey track with the selected sector in orange, corner numbers, start / finish mark.
+- **Segmented buttons** for tabs (session tabs, Drivers / Teams): grey pills, active one orange.
+- Tab bar: icon over caps label, active in ink, others pale.
+- No fake data: every number comes from the APIs.
+
+### 11.2 Screens
+- **Home fits on one screen (no scrolling).** Next race card (countdown, race start, round ticks,
+  weekend session chips FP1 ✓ … RACE with the next one in black, Race details button), latest result card
+  (latest session's top 3 during a weekend, last race podium between weekends, "Full →"), and two leader tiles
+  (drivers' and teams' leader, points, lead over P2). Off-season: season-complete version of the same.
+  Moved off Home: full schedule, lap-time chart, lap record (to Race detail), teams list (Standings).
+- **Race detail:** ROUND 11/23 and RACE IN (or the winner) as giant numbers; S1–S3 sector buttons with
+  times and tick bars driving the map; lap record yellow card + laps / length tile; segmented session tabs;
+  results card; lap-time chart (real laps, top 3); weekend schedule.
+- **Standings:** yellow leader card (name, points, lead, season ticks), Drivers / Teams segmented tabs,
+  rows with stripe, name + team, places gained / lost, points, gap and a points tick bar.
+- **Calendar** (mock approved 2026-12-14): yellow next-round card (name, race in, dates, round ticks, done /
+  cancelled / to go), then **Results / Ahead tabs** (replaces v3's single long page). Results: podium cards
+  newest first (P2 · P1 yellow with race time · P3, gaps), cancelled rounds struck through in place, pre-season
+  testing last. Ahead: a row per upcoming round (round, name, circuit, dates).
+- **Driver / Team detail:** same language (yellow card with position and points, rows per round).
+
+### 11.3 Motion
+Built in with v4 (structural):
+- shared motion tokens (one duration scale, one easing);
+- tick bars fill segment by segment when a card appears;
+- countdown digits roll when they change (kept from v3);
+- a short slide when opening a detail screen and going back.
+
+After the build, a separate motion pass reviewed on the deployed app with the user: cards settling in on first
+load, the selected sector running around the map, chart lines drawing in, tabs sliding between views, the live
+dot and next-session chip pulsing during a weekend. Everything off under Reduce Motion.
+
+### 11.4 Settled during the build
+- Standings drops v3's points-trace chart (not in the mock); points charts stay on driver and team pages.
+- Race detail: sector times are the fastest lap of whoever topped the shown session (note under them);
+  with no sector tapped the whole lap is orange. The header shows the race name, a back chevron and the dates.
+- App icon: yellow ground, black skewed card with a season tick bar (current tick orange).
+
+### 11.5 Order
+1. Calendar mock, user OK (done).
+2. Tokens + font (Saira Condensed), shell (header with notch, tab bar), card / row / tick-bar / segmented patterns,
+   motion tokens.
+3. Screens: Home (one screen), Race detail, Standings, Calendar, Driver, Team.
+4. Compare with the mock in light and dark at iPhone size, finish review, DESIGN.md rewritten, deploy.
+5. Motion pass with the user.

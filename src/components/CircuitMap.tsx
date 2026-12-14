@@ -1,12 +1,13 @@
-// The circuit drawn from its real outline: three sector channels, numbered corners,
-// and the start/finish line, on an engineering grid. A small version sits in the next-race panel.
+// The circuit drawn from its real outline: a wide grey track, the selected sector (or the whole
+// lap) in orange, numbered corners and the start/finish mark. Above it, S1–S3 buttons with real
+// sector times and tick bars; below it, the lap record (yellow) and the race distance.
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useTask } from '../api/useQuery'
 import { loadCircuitMap, loadLapRecord, type CircuitMap as Map_ } from '../data/circuitMap'
 import { fmtDuration } from '../lib/format'
 import { TRACK } from '../data/circuits'
-import { Panel } from './Panel'
+import { Ticks } from './Ticks'
 import './CircuitMap.css'
 
 const DAY = 24 * 60 * 60 * 1000
@@ -39,54 +40,9 @@ function geometry(map: Map_) {
   }
 }
 
-/** Dashed engineering grid behind a map. */
-function Grid({ g }: { g: ReturnType<typeof geometry> }) {
-  const [x0, y0, w, h] = g.viewBox.split(' ').map(Number)
-  const lines = [1, 2, 3]
-  return (
-    <g className="cmap__grid" aria-hidden="true">
-      {lines.map((i) => (
-        <line key={`h${i}`} x1={x0} x2={x0 + w} y1={y0 + (h * i) / 4} y2={y0 + (h * i) / 4} />
-      ))}
-      {lines.map((i) => (
-        <line key={`v${i}`} y1={y0} y2={y0 + h} x1={x0 + (w * i) / 4} x2={x0 + (w * i) / 4} />
-      ))}
-    </g>
-  )
-}
-
 function sectorPaths(map: Map_) {
   const s = map.sectors
   return s ? [slice(map.points, s[0], s[1]), slice(map.points, s[1], s[2]), slice(map.points, s[2], s[0])] : null
-}
-
-export function CircuitMini({ circuitKey, year }: { circuitKey: number; year: number }) {
-  const q = useCircuitMap(circuitKey, year)
-  const map = q.data
-  if (!map) return <div className="cmini cmini--empty" aria-hidden="true" />
-  const g = geometry(map)
-  const segs = sectorPaths(map)
-  const start = map.points[map.sectors?.[0] ?? 0]
-  return (
-    <div className="cmini" aria-hidden="true">
-      <svg viewBox={g.viewBox}>
-        <Grid g={g} />
-        {segs ? (
-          segs.map((pts, i) => <path key={i} className={`cmap__sector cmap__sector--${i + 1}`} d={toPath(pts)} />)
-        ) : (
-          <path className="cmap__sector cmap__sector--plain" d={`${toPath(map.points)}Z`} />
-        )}
-        <circle className="cmap__start" cx={start[0]} cy={start[1]} r={g.size * 0.03} />
-      </svg>
-      {segs && (
-        <div className="cmini__legend mono">
-          <span className="is-s1">S1</span>
-          <span className="is-s2">S2</span>
-          <span className="is-s3">S3</span>
-        </div>
-      )}
-    </div>
-  )
 }
 
 /**
@@ -152,69 +108,69 @@ function placeLabels(map: Map_, g: ReturnType<typeof geometry>) {
   })
 }
 
-const SECTOR_NAMES = ['Sector 1', 'Sector 2', 'Sector 3']
+export interface SectorTimes {
+  times: [number, number, number]
+  /** "Norris's best lap · Qualifying" */
+  note: string
+}
 
-export function CircuitPanel({
+export function CircuitBlock({
   circuitKey,
   year,
   name,
-  detail,
+  sectors: times,
 }: {
   circuitKey: number
   year: number
   name: string
-  detail: string
+  sectors?: SectorTimes | null
 }) {
   const q = useCircuitMap(circuitKey, year)
   const record = useTask(`record:v1:${circuitKey}`, DAY, () => loadLapRecord(circuitKey))
   const [sel, setSel] = useState<number | null>(null)
   const map = q.data
-
-  // Which corners fall in which sector, for the "Turns 4–9" line.
-  const cornersBySector = useMemo(() => {
-    if (!map?.sectors) return null
-    const n = map.points.length
-    const [s0, s1, s2] = map.sectors
-    const fwd = (i: number) => (i - s0 + n) % n
-    const out: number[][] = [[], [], []]
-    for (const c of map.corners) {
-      let bi = 0
-      let bd = Infinity
-      map.points.forEach(([x, y], i) => {
-        const d = (x - c.x) ** 2 + (y - c.y) ** 2
-        if (d < bd) {
-          bd = d
-          bi = i
-        }
-      })
-      const f = fwd(bi)
-      out[f < fwd(s1) ? 0 : f < fwd(s2) ? 1 : 2].push(c.n)
-    }
-    return out
-  }, [map])
-
   const g = map ? geometry(map) : null
-  const sectors = map?.sectors
   const segs = map ? sectorPaths(map) : null
-  const turns = sel != null && cornersBySector?.[sel]?.length ? cornersBySector[sel] : null
   const facts = TRACK[circuitKey]
+  const slowest = times ? Math.max(...times.times) : 0
 
   return (
-    <Panel title={name} aside={detail} className="cpanel">
-      <div className="cpanel__map">
+    <section className="cblock" aria-label={`${name} circuit`}>
+      {segs && (
+        <div className="cblock__sectors" role="group" aria-label="Highlight a sector">
+          {[0, 1, 2].map((i) => (
+            <button
+              key={i}
+              type="button"
+              className="sector"
+              aria-pressed={sel === i}
+              onClick={() => setSel(sel === i ? null : i)}
+            >
+              <span className="label">S{i + 1}</span>
+              <span className="sector__time">{times ? times.times[i].toFixed(3) : '—'}</span>
+              <Ticks total={8} on={times ? Math.round((times.times[i] / slowest) * 8) : 0} thin />
+            </button>
+          ))}
+        </div>
+      )}
+      {times && <p className="cblock__note">Sector times: {times.note}</p>}
+
+      <div className="cblock__map">
+        <span className="cblock__name">{name}</span>
         {map && g ? (
           <svg viewBox={g.viewBox} role="img" aria-label={`Map of ${name}${segs ? ' in three sectors' : ''}`}>
-            <Grid g={g} />
+            <path className="cmap__bed" d={`${toPath(map.points)}Z`} strokeWidth={g.size * 0.034} />
             {segs ? (
               segs.map((pts, i) => (
                 <path
                   key={i}
-                  className={`cmap__sector cmap__sector--${i + 1}${sel === i ? ' is-selected' : ''}${sel != null && sel !== i ? ' is-dim' : ''}`}
+                  className={`cmap__line${sel == null || sel === i ? ' is-on' : ''}`}
                   d={toPath(pts)}
+                  strokeWidth={g.size * (sel === i ? 0.017 : 0.011)}
                 />
               ))
             ) : (
-              <path className="cmap__sector cmap__sector--plain" d={`${toPath(map.points)}Z`} />
+              <path className="cmap__line is-on" d={`${toPath(map.points)}Z`} strokeWidth={g.size * 0.012} />
             )}
             {placeLabels(map, g).map((l) => (
               <text
@@ -229,69 +185,35 @@ export function CircuitPanel({
                 {l.text}
               </text>
             ))}
-            {sectors && (
+            {map.sectors && (
               <rect
-                className="cmap__line-mark"
-                x={map.points[sectors[0]][0] - g.size * 0.008}
-                y={map.points[sectors[0]][1] - g.size * 0.03}
-                width={g.size * 0.016}
-                height={g.size * 0.06}
+                className="cmap__start"
+                x={map.points[map.sectors[0]][0] - g.size * 0.009}
+                y={map.points[map.sectors[0]][1] - g.size * 0.024}
+                width={g.size * 0.018}
+                height={g.size * 0.048}
+                rx={g.size * 0.004}
               />
             )}
           </svg>
-        ) : q.loading ? (
-          <div className="cpanel__wait" aria-busy="true">Drawing the circuit…</div>
         ) : (
-          <div className="cpanel__wait">Circuit map not available.</div>
+          <div className="cblock__wait" aria-busy={q.loading}>
+            {q.loading ? 'Drawing the circuit…' : 'Circuit map not available.'}
+          </div>
         )}
       </div>
 
-      {segs && (
-        <div className="cpanel__sectors" role="group" aria-label="Highlight a sector">
-          {SECTOR_NAMES.map((label, i) => (
-            <button
-              key={label}
-              type="button"
-              className={`cpanel__sector is-s${i + 1}`}
-              aria-pressed={sel === i}
-              aria-label={label}
-              onClick={() => setSel(sel === i ? null : i)}
-            >
-              S{i + 1}
-            </button>
-          ))}
-          <span className="cpanel__turns mono" aria-live="polite">
-            {sel != null && (turns ? `T${turns[0]}${turns.length > 1 ? `–T${turns.at(-1)}` : ''}` : SECTOR_NAMES[sel])}
-          </span>
+      <div className="pair cblock__facts">
+        <div className="hero cblock__record">
+          <span className="label">Lap record</span>
+          <span className="cblock__time">{record.data ? fmtDuration(record.data.time) : record.loading ? '…' : '—'}</span>
+          <span className="label">{record.data ? `${record.data.driver} · ${record.data.year}` : ''}</span>
         </div>
-      )}
-
-      <dl className="cpanel__sheet">
-        <div>
-          <dt className="label">Length</dt>
-          <dd className="mono">{facts ? `${facts.km.toFixed(3)} km` : '—'}</dd>
+        <div className="tile cblock__laps">
+          <span className="cblock__time">{facts ? facts.laps : '—'}</span>
+          <span className="label">{facts ? `Laps · ${facts.km.toFixed(3)} km` : 'Laps'}</span>
         </div>
-        <div>
-          <dt className="label">Race laps</dt>
-          <dd className="mono">{facts ? facts.laps : '—'}</dd>
-        </div>
-        <div>
-          <dt className="label">Lap record</dt>
-          <dd className="mono accent">{record.data ? fmtDuration(record.data.time) : record.loading ? '…' : '—'}</dd>
-        </div>
-        <div>
-          <dt className="label">Record holder</dt>
-          <dd>
-            {record.data ? (
-              <>
-                {record.data.driver} <span className="mono cpanel__year">{record.data.year}</span>
-              </>
-            ) : (
-              '—'
-            )}
-          </dd>
-        </div>
-      </dl>
-    </Panel>
+      </div>
+    </section>
   )
 }

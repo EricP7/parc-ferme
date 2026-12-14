@@ -1,70 +1,127 @@
-.shell {
-  min-height: 100dvh;
-}
-
-/* Top bar: a thin telemetry strip. Extends under the status bar in standalone mode. */
+/* Header strip: PF mark (or back chevron), two-line title, season picker. A tab-shaped notch hangs under it. */
 .shell__header {
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--s-3);
-  padding: calc(env(safe-area-inset-top) + 6px) max(var(--s-3), env(safe-area-inset-right)) 6px
-    max(var(--s-3), env(safe-area-inset-left));
-  background: var(--panel-head);
-  border-bottom: 1px solid var(--rule);
+  min-height: 64px;
+  padding: calc(env(safe-area-inset-top) + 10px) max(18px, env(safe-area-inset-right)) 10px
+    max(18px, env(safe-area-inset-left));
+  background: var(--top);
 }
 
-.shell__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  font-weight: 600;
-  font-size: var(--t-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.shell__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  transform: skewX(-10deg);
+}
+
+.shell__back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
   color: var(--ink);
+  cursor: pointer;
 }
 
-.shell__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ink-3);
-  opacity: 0.6;
+.shell__back svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.6;
 }
 
-.shell__dot.is-live {
-  background: var(--live);
-  opacity: 1;
-  animation: live-pulse 1.6s ease-in-out infinite;
+.shell__back:active {
+  background: var(--raise);
+}
+
+.shell__title {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.shell__title b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+.shell__sub {
+  color: var(--ink-3);
+}
+
+.shell__right {
+  flex: none;
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.shell__notch {
+  position: sticky;
+  top: calc(env(safe-area-inset-top) + 64px);
+  z-index: 9;
+  height: 0;
+}
+
+.shell__notch::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 180px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: var(--top);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
 }
 
 .season-picker {
   position: relative;
-  display: inline-flex;
+  flex: none;
 }
 
 .season-picker__value {
-  font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 0 4px 0 8px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: var(--t-mono-sm);
-  color: var(--ink-2);
-  transition: background-color 80ms linear, color 80ms linear;
+  gap: 2px;
+  min-height: 36px;
+  padding: 0 6px 0 10px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--ink);
+  transition: background-color var(--dur-fast) linear;
 }
 
 .season-picker__value svg {
   width: 16px;
   height: 16px;
+  stroke-width: 2.4;
 }
 
 .season-picker select {
@@ -77,65 +134,77 @@
   font-size: 16px;
 }
 
-.season-picker:hover .season-picker__value,
 .season-picker select:active + .season-picker__value {
   background: var(--raise);
-  color: var(--ink);
 }
 
 .season-picker:has(select:focus-visible) .season-picker__value {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
+/* Content. Screens fade in; detail screens also slide in from the right. */
 .shell__main {
-  padding: var(--s-2) max(var(--s-3), env(safe-area-inset-right))
-    calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-5)) max(var(--s-3), env(safe-area-inset-left));
+  padding: 22px max(var(--s-4), env(safe-area-inset-right)) calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-5))
+    max(var(--s-4), env(safe-area-inset-left));
   max-width: 640px;
   margin: 0 auto;
+  animation: screen-in var(--dur) var(--ease-out);
 }
 
-/* Bottom tab bar: icon + uppercase label, an amber line over the active tab. */
+.shell__main.is-detail {
+  animation-name: screen-in-side;
+  animation-duration: var(--dur-slow);
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-in-side {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* Bottom tab bar: icon over caps label; active in ink, others pale. */
 .tabbar {
   position: fixed;
   inset: auto 0 0 0;
   z-index: 10;
   display: flex;
   justify-content: space-around;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--panel-head);
-  border-top: 1px solid var(--rule);
+  padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+  background: var(--tabbar);
 }
 
 .tabbar__tab {
-  position: relative;
+  display: grid;
   flex: 1;
-  max-width: 200px;
-  height: var(--tabbar-h);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  border-top: 2px solid transparent;
-  margin-top: -1px;
-  color: var(--ink-2);
-  font-weight: 600;
-  font-size: var(--t-label);
-  letter-spacing: 0.08em;
+  justify-items: center;
+  gap: 3px;
+  max-width: 160px;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  transition: color 80ms linear;
+  color: var(--ink-3);
+  transition: color var(--dur-fast) linear;
 }
 
-.tabbar__tab:hover {
+.tabbar__tab svg {
+  width: 26px;
+  height: 26px;
+}
+
+.tabbar__tab[aria-current='page'] {
   color: var(--ink);
 }
 
-.tabbar__tab.active {
-  color: var(--accent);
-  border-top-color: var(--accent-fill);
-}
-
-.tabbar__tab:focus-visible {
-  outline-offset: -4px;
+.tabbar__tab:active svg {
+  transform: scale(0.92);
 }

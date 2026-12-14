@@ -1,15 +1,77 @@
-.st .pos {
-  vertical-align: top;
-  padding-top: 10px;
+/* Classification rows: P01 · stripe · NAME / team · change · points / gap, then a points tick bar. */
+.st {
+  list-style: none;
+  padding: 0 10px 8px;
 }
 
-/* Places gained / lost, inline beside the position. */
+.st__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 4px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 9px 12px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) linear;
+}
+
+.st__row--short {
+  min-height: 52px;
+  padding-block: 6px;
+}
+
+.st__row.is-lead {
+  background: var(--well);
+}
+
+.st__row:active {
+  background: var(--raise);
+}
+
+.st__pos {
+  font-weight: 800;
+  font-size: var(--t-body);
+  color: var(--ink-3);
+}
+
+.st__row.is-lead .st__pos {
+  color: var(--ink-2);
+}
+
+.st__who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.05;
+}
+
+.st__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: 19px;
+  text-transform: uppercase;
+}
+
+.st__who small,
+.st__pts small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
 .st__change {
   display: inline-flex;
   align-items: center;
-  gap: 1px;
-  margin-left: 4px;
-  font-size: 11px;
+  gap: 2px;
+  font-weight: 800;
+  font-size: 14px;
 }
 
 .st__change svg {
@@ -25,31 +87,16 @@
   color: var(--down);
 }
 
-.st__who {
-  width: 100%;
-  max-width: 0;
-}
-
-.st .who__name {
-  font-size: var(--t-body);
-}
-
-.st .who__name:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.st .bar {
-  margin-left: 12px;
-}
-
 .st__pts {
-  font-size: var(--t-mono-md) !important;
-  font-weight: 600 !important;
-  color: var(--ink);
+  display: grid;
+  justify-items: end;
+  grid-column: 5;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
 }
 
-.trace--wait {
-  height: 196px;
-  animation: skeleton-pulse 1.4s ease-in-out infinite;
+.st__bar {
+  grid-column: 3 / -1;
 }

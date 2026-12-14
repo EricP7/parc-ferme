@@ -1,20 +1,40 @@
-.champs > div {
-  padding: var(--s-2) var(--s-3);
+.home {
+  gap: 10px;
 }
 
-.champs > div + div {
-  border-top: 1px solid var(--rule);
+.home-result td {
+  height: 42px;
 }
 
-.champs dd {
-  margin-top: var(--s-1);
-  font-size: var(--t-title);
-  font-weight: 600;
+.leader {
+  gap: 6px;
 }
 
-.champs__pts {
-  margin-left: auto;
-  font-size: var(--t-mono-md);
-  font-weight: 500;
-  color: var(--accent);
+.leader__who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+  font-weight: 800;
+  font-size: 19px;
+  text-transform: uppercase;
+}
+
+.leader__who > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leader__nums {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.leader__lead {
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--ink-2);
 }
