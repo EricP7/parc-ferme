@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **live** at https://parc-ferme-beta.vercel.app (deployed 2026-12-13). Pending: test on a real iPhone.
+Status: **live** at https://parc-ferme-beta.vercel.app (deployed 2026-12-13). Next: version 2 (§9), redesign + content, being planned.
 
 ---
 
@@ -252,3 +252,48 @@ Standings, results and driver/team tables stay plain, dense, standard lists. Thi
 ## 8. Open questions
 
 - ~~App icon~~: a tilted race ticket with a blue stub (`public/icons/icon.svg`). Change it if you prefer another.
+- Git remote: the repo was renamed to `EricP7/parc-ferme`, and port 22 to GitHub is blocked on this network.
+  Pushing works via `ssh://git@ssh.github.com:443/...`. `origin` hasn't been updated yet (your call).
+
+## 9. Version 2: redesign + content (look agreed 2026-12-14; build not started)
+
+### 9.1 New look: "Pit board" (agreed 2026-12-14)
+A **redesign** replacing Race ticket. Chosen sketch: `.impeccable/mocks/decision/model-pick.html`
+(the other two cards are kept beside it as the spent hand). Mode: Operate, phone-first PWA.
+
+- **Idea:** every key fact is a plate on the pit board the team holds out to the driver: big slotted
+  numbers, one fact per plate, readable at a glance. Refuses the gamey F1 concept look (no fake telemetry,
+  no "attack" buttons) and the official app's black-and-red.
+- **Palette:** matte black board, white numeral plates, **yellow only for "next / now / selected"**
+  (the countdown plate, P1 in a fresh result, the active tab). Team colours as small tabs beside a name.
+  Light mode keeps the black board as an object on a pale pit-wall grey; dark mode is the board everywhere.
+- **Type:** a condensed signage display face for plates, numbers and headings (sketch: Big Shoulders Display),
+  a plain sans for names and text (sketch: Archivo); all numbers tabular. The "technical" feel from A comes
+  from thin rules, tabular times and the true-time schedule, not from monospace costume.
+- **Signature move:** the slotted plate. The next race is always a board of plates (round, race time,
+  countdown in yellow); when a number changes (countdown, a new result), its plate flips like a split-flap.
+  Off with reduced motion.
+- **Keeps:** three tabs; Home adapting to the weekend; true-time schedule; the points chart (yellow line).
+- **Home first screen:** header with season; next-race board (always big); fresh results as P-plates
+  (P1 yellow) when a session just ended; drivers top 3; then teams.
+- **Elsewhere:** Calendar rows with a round plate, name, dates, and for finished races **P1–P3 as three small
+  plates** (codes); the next race with the yellow countdown plate; cancelled rounds kept in place, greyed and
+  marked cancelled. Race detail: plate header, schedule, result tabs **including FP1–FP3**.
+  Standings: position plates, team tab, points in display numerals. Driver/Team: number plate header, chart.
+- **Light and dark** both designed. Old `DESIGN.md` (Race ticket) is replaced at the end by the documenter.
+
+### 9.2 Content changes
+- **Calendar:** each finished race shows the **whole podium** (P1–P3), not just the winner.
+  Data: the same single season request, with `position<=3` instead of `position=1`.
+- **Practice sessions:** FP1–FP3 get result tabs in race detail (best lap, gap, laps), next to quali and race.
+  Data: `session_result` for practice sessions (already available).
+- **More detail: to decide.** You'll look through the OpenF1 data and pick what to add. Candidates on the free tier,
+  after a session ends: `starting_grid`, `pit` (stops and times), `stints` (tyre compounds), `laps` (lap times, sectors),
+  `race_control` (flags, penalties, safety car), `weather`, `overtakes`. Live in-session data probably needs
+  OpenF1's paid tier (to check).
+
+### 9.3 Order
+1. `/impeccable shape` (redesign), you pick a direction, update §9.1 with it.
+2. Decide the extra data for §9.2 and add it to this plan.
+3. Build: new tokens and components first, then screen by screen; content changes go in with their screens.
+4. Finish review, `DESIGN.md` rewritten, deploy.
