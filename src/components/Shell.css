@@ -81,10 +81,10 @@
   white-space: nowrap;
 }
 
+/* Part of the page, not the header: it scrolls away under the sticky header. */
 .shell__notch {
-  position: sticky;
-  top: calc(env(safe-area-inset-top) + 64px);
-  z-index: 9;
+  position: relative;
+  z-index: 1;
   height: 0;
 }
 
