@@ -287,6 +287,20 @@ A **redesign** replacing Race ticket. Chosen sketch: `.impeccable/mocks/decision
   Data: the same single season request, with `position<=3` instead of `position=1`.
 - **Practice sessions:** FP1–FP3 get result tabs in race detail (best lap, gap, laps), next to quali and race.
   Data: `session_result` for practice sessions (already available).
+- **Circuit panel on each race** (race detail; small version on the next-race board):
+  - **Track map with the 3 sectors and numbered corners.** Outline + corners from the MultiViewer circuits API
+    (`api.multiviewer.app/api/v1/circuits/{circuit_key}/{year}`, public, browser-readable, same `circuit_key`
+    as OpenF1). It has no timing-sector boundaries, so they're derived once per circuit from a real lap:
+    OpenF1 `laps` (sector times) + `location` (car position at the end of S1 and S2), snapped to the outline.
+    Cached forever per circuit and year. Fallback if a circuit fails: outline without sectors.
+    Drawn as our own SVG in the Pit board style (S1/S2/S3 as three tones, yellow for the selected sector).
+  - **Fan name of the circuit:** a small hand-kept table by `circuit_key` (Monza, Spa, Interlagos,
+    Red Bull Ring, COTA, Albert Park, Marina Bay...), falling back to OpenF1's `circuit_short_name`.
+    The official name stays as the smaller second line.
+  - **Track record and holder:** not in OpenF1 or MultiViewer, so a hand-kept table of the **official lap
+    record** (fastest race lap on the current layout): time, driver, year. Each season the app also checks
+    that year's race fastest lap (OpenF1 `laps`) and shows a new record if it's faster, so it doesn't go stale.
+    Layout changes (e.g. Barcelona 2023, Albert Park 2022, Yas Marina 2021) reset the record.
 - **More detail: to decide.** You'll look through the OpenF1 data and pick what to add. Candidates on the free tier,
   after a session ends: `starting_grid`, `pit` (stops and times), `stints` (tyre compounds), `laps` (lap times, sectors),
   `race_control` (flags, penalties, safety car), `weather`, `overtakes`. Live in-session data probably needs
