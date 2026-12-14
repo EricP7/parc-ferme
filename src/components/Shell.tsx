@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { useSeasonCalendar } from '../data/useSeasonCalendar'
 import { useSeason } from '../season'
-import { BoardIcon, CalendarIcon, ChevronDownIcon, PodiumIcon } from './Icons'
+import { CalendarIcon, GaugeIcon, ChevronDownIcon, PodiumIcon } from './Icons'
 import './Shell.css'
 
 function SeasonPicker() {
@@ -25,16 +26,27 @@ function SeasonPicker() {
 }
 
 const tabs = [
-  { to: '/', label: 'Home', Icon: BoardIcon, end: true },
+  { to: '/', label: 'Home', Icon: GaugeIcon, end: true },
   { to: '/standings', label: 'Standings', Icon: PodiumIcon, end: false },
   { to: '/calendar', label: 'Calendar', Icon: CalendarIcon, end: false },
 ]
+
+/** Green while any session is running; otherwise a dim dot. */
+function LiveDot() {
+  const { season } = useSeason()
+  const { calendar } = useSeasonCalendar(season)
+  const live = !!calendar?.rounds.some((r) => r.sessions.some((s) => s.state === 'live'))
+  return <span className={`shell__dot${live ? ' is-live' : ''}`} title={live ? 'Session live' : undefined} aria-hidden="true" />
+}
 
 export function Shell() {
   return (
     <div className="shell">
       <header className="shell__header">
-        <span className="shell__brand">Parc Fermé</span>
+        <span className="shell__brand">
+          <LiveDot />
+          Parc Fermé
+        </span>
         <SeasonPicker />
       </header>
 

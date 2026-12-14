@@ -14,12 +14,13 @@ const base: SVGProps<SVGSVGElement> = {
   'aria-hidden': true,
 }
 
-/** Home: a pit board on its pole. */
-export function BoardIcon(props: SVGProps<SVGSVGElement>) {
+/** Home: a gauge, needle off centre. */
+export function GaugeIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <rect x="3.5" y="3.5" width="17" height="12" rx="1.5" />
-      <path d="M7 7.5h5M7 11.5h10M12 15.5V21" />
+      <path d="M4.2 17.5a9 9 0 1 1 15.6 0" />
+      <path d="M12 14.5l4-5" />
+      <circle cx="12" cy="14.5" r="1.4" />
     </svg>
   )
 }

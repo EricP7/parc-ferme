@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **live** at https://parc-ferme-beta.vercel.app. Version 2 (§9, Pit board + circuit panel, podiums, practice tabs) built and deployed 2026-12-14. Open: the extra OpenF1 detail in §9.2.
+Status: **live** at https://parc-ferme-beta.vercel.app. Version 2 (§9, Pit board + circuit panel, podiums, practice tabs) built and deployed 2026-12-14. The user rejected the Pit board look (plain, cheap); **Version 3 (§10, Pit wall look from the user's Stitch mockups) built and deployed 2026-12-14.** Open: the extra OpenF1 detail in §9.2.
 
 ---
 
@@ -318,3 +318,72 @@ Notes from the build:
   the app tries the two races before it. Lap and position data is cached (it never changes).
 - MultiViewer letters split corners (1A, 12A); they are shown as labelled.
 - Lap records in `src/data/circuits.ts` are hand-kept and some still need checking against official sources.
+
+
+---
+
+## 10. Version 3: "Pit wall" look (agreed and built 2026-12-14)
+
+Why: the Pit board look (v2) felt plain and cheap. The user wants the app to feel like real F1 team
+telemetry / pit-wall engineering screens, with monospace numbers. Lesson: the v2 look was chosen from a
+rough sketch with no real fonts. This time the reference is a set of finished-looking mockups the user
+made in Google Stitch: `mockups/stitch_f1_pit_wall_telemetry/` (home, race_detail, standings, calendar).
+
+### 10.1 Look (from the mockups)
+- **Pit-wall screen:** dark ground (#111318), panels (#1e2025 / #1a1b21) with a header strip:
+  small uppercase label on the left, value on the right. Thin 1px rules (#34373f), 4px corners, no shadows.
+- **Type:** Geist for text, **Geist Mono for every number** (times, gaps, points, dates, rounds),
+  small uppercase labels with wide tracking (12px, 0.08em). Race name in a larger Geist/Metrophobic headline.
+- **Accent: amber** #FFBA43 (kept by the user): next race, active tab, P1, countdown, selected sector.
+  Never used as decoration.
+- **Team colours as data channels:** a 4px stripe beside names; each driver's line in charts in team colour.
+- **Sectors:** S1 green #22C55E, S2 amber #FFBA43, S3 purple #D25AFD (as in the mockups).
+- **Light mode kept** (user's choice): follows the phone setting. Built from the mockups' light tokens
+  (ground #f9f9ff, surfaces #f3f3fa / #ededf4, ink #1a1b21, amber deepened to #805600 for contrast),
+  same structure. Dark is the lead look.
+- Header keeps the app's name, "Parc Fermé", in the pit-wall header style, with the season picker on the
+  right (instead of the mockups' round code). The dot is green only while a session is live.
+- Bottom tab bar as in the mockups: icon + uppercase label, amber line over the active tab.
+- No fake data anywhere: every chart and number comes from the APIs.
+
+### 10.2 Screens
+- **Home:** next-race panel (name, circuit, race local time, countdown, small sector map),
+  schedule table (session / day / local start, race in amber), latest result panel with a
+  **real lap-time chart** of the top 3 (their laps in that session, from OpenF1 `laps`, team colours)
+  above the P1–P3 table, standings top 3 with points bars. Off-season keeps the season-complete
+  version in the new style.
+- **Standings:** points trace (top 3 drivers as lines in team colour, legend with points, gap to
+  leader), Drivers / Constructors tabs, table with position, team stripe, name + code, gap, points,
+  and a points bar.
+- **Calendar:** season progress bar (done / next / to go), next race as an amber-outlined panel with
+  countdown and race time, **every finished round** with podium blocks (P2 / P1 / P3, P1 raised
+  in amber with time, others with gap), then **every upcoming round** as a row. Cancelled rounds
+  stay in place, struck through. Testing stays at the top, compact.
+- **Race detail:** header (round, name, dates), session tabs **FP1, FP2, FP3, (Sprint Quali, Sprint), Quali,
+  Race** in the mockup's tab style, results table (pos, driver, time/gap, points), circuit panel as
+  a data sheet (map with the 3 sectors and corners, length, laps, lap record, holder), and the
+  weekend schedule table (not in the mockup; added in the same style).
+- **Driver / Team detail:** not mocked; built in the same panel language (header panel with number,
+  team stripe and key stats; points trace; per-round results table).
+
+### 10.3 Data notes
+- Lap-time chart: OpenF1 `laps` for the session, 3 drivers (3 requests, cached).
+- Circuit length / laps: from f1api.dev's circuit data if it is reliable enough and browser-readable
+  (to check); otherwise a small hand-kept table next to the lap records.
+
+### 10.4 Settled during the build (user OK 2026-12-14, finish review)
+- Approved comps: the user's own Stitch mockups (a pin of the look; no generated alternatives).
+- Times on the 24-hour clock everywhere, as in the mockups.
+- Race detail: full-width circuit map (not the mockup's half width) so corner numbers stay readable;
+  corners that would collide are merged ("10–11"). Session tabs cover FP1–FP3 too. Schedule panel added.
+- Calendar: testing at the top (compact), then progress, next round, every finished round newest first,
+  every upcoming round.
+- Places gained / lost stay in standings tables, inline beside the position.
+- Country flags beside circuit names (not in the mockups) kept for quick recognition.
+- Track length and race laps: hand-kept `TRACK` table in `src/data/circuits.ts` (f1api.dev's figures were wrong).
+
+### 10.5 Order
+1. User OKs this section.
+2. Tokens + fonts (Geist, Geist Mono), shell (header, tab bar), shared panel / table patterns.
+3. Screens: Home, Standings, Calendar, Race detail, Driver, Team. Content stays; the look changes.
+4. Compare each screen with its mockup in light and dark, finish review, DESIGN.md rewritten, deploy.

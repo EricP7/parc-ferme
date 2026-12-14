@@ -1,109 +1,41 @@
-.schedule {
-  list-style: none;
-}
-
-.schedule__row {
-  display: grid;
-  grid-template-columns: 34px 64px 1fr 30%;
-  align-items: center;
-  gap: var(--s-2);
-  min-height: 36px;
-  font-size: var(--step--1);
-}
-
-.schedule__row.is-new-day:not(:first-child) {
-  border-top: 1px solid var(--line-soft);
-}
-
-.schedule__day {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
-.schedule__time {
-  white-space: nowrap;
-  font-weight: 600;
-}
-
-.schedule__name {
+.sched__name {
   display: flex;
   align-items: center;
   gap: var(--s-2);
-  min-width: 0;
+}
+
+.sched tr.is-lead .sched__name {
+  font-weight: 600;
+  font-size: var(--t-title);
+}
+
+.sched__day {
   font-weight: 500;
-}
-
-.schedule__flag {
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 3px;
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 14px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.schedule__flag--void {
-  background: var(--line);
+  font-size: var(--t-mono-sm);
   color: var(--ink-2);
 }
 
-.schedule__track {
-  position: relative;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--line-soft);
-}
-
-.schedule__bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: 2px;
-  background: var(--ink);
-}
-
-.schedule__row.is-completed {
+.sched__flag {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-mono-sm);
   color: var(--ink-2);
 }
 
-.schedule__row.is-completed .schedule__bar {
-  background: var(--ink-3);
-  opacity: 0.6;
+.sched tr.is-lead .sched__flag {
+  color: var(--accent);
 }
 
-.schedule__row.is-next .schedule__time,
-.schedule__row.is-next .schedule__name,
-.schedule__row.is-live .schedule__time,
-.schedule__row.is-live .schedule__name {
-  font-weight: 700;
-}
-
-.schedule__row.is-next .schedule__bar,
-.schedule__row.is-live .schedule__bar {
-  background: var(--yellow);
-  box-shadow: 0 0 0 1px var(--ink);
-}
-
-.schedule__row.is-cancelled {
+.sched tr.is-completed td {
   color: var(--ink-3);
 }
 
-.schedule__row.is-cancelled .schedule__bar {
-  background: var(--line);
+.sched tr.is-cancelled td {
+  color: var(--ink-3);
+  text-decoration: line-through;
 }
 
-.schedule__empty {
-  color: var(--ink-2);
-  font-size: var(--step--1);
+.sched tr.is-cancelled .sched__flag {
+  text-decoration: none;
+  color: var(--down);
 }

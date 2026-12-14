@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar — PitWall Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'channel-mclaren': '#FF8000',
+        'channel-ferrari': '#EF1A2D',
+        'channel-mercedes': '#00D2BE',
+        'channel-redbull': '#3671C6',
+        'channel-aston': '#229971',
+        'channel-williams': '#64C4FF',
+        'channel-alpine': '#FF87BC',
+        'channel-haas': '#B6BABD',
+        'channel-sector-1': '#22C55E',
+        'channel-sector-2': '#FFBA43',
+        'channel-sector-3': '#D25AFD',
+        'status-live': '#22C55E',
+        'podium-silver': '#C0C6CE',
+        'podium-bronze': '#CD7F32',
+        'light-primary': '#805600',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFB000',
+        'light-on-primary-container': '#6A4700',
+        'light-secondary': '#00668A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#40C2FD',
+        'light-on-secondary-container': '#004D6A',
+        'light-tertiary': '#9815C5',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBA6FF',
+        'light-on-tertiary-container': '#8100A9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FA',
+        'light-surface-container': '#EDEDF4',
+        'light-surface-container-high': '#E8E7EF',
+        'light-surface-container-highest': '#E2E2E9',
+        'light-on-surface': '#1A1B21',
+        'light-on-surface-variant': '#45474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C6C6CD',
+        'dark-primary': '#FFBA43',
+        'dark-on-primary': '#432C00',
+        'dark-primary-container': '#FFB000',
+        'dark-on-primary-container': '#6A4700',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#F7CDFF',
+        'dark-on-tertiary': '#53006F',
+        'dark-tertiary-container': '#EBA6FF',
+        'dark-on-tertiary-container': '#8100A9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-on-surface-variant': '#AAABB1',
+        'dark-outline': '#8F9097',
+        'dark-outline-variant': '#34373F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '16px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Metrophobic"', 'sans-serif'],
+        'headline': ['"Metrophobic"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Metrophobic&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-md mx-auto min-h-[884px] flex flex-col bg-dark-surface border-x border-dark-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Pit-Wall Top Telemetry Bar -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container border-b border-dark-outline-variant px-page-margin py-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-status-live inline-block" aria-hidden="true"></span>
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface">PITWALL</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">R11 · HUN</span>
+      </div>
+    </header>
+
+    <!-- Main Telemetry Feed -->
+    <main class="flex-1 px-page-margin py-gutter-sm flex flex-col gap-gutter-sm pb-gutter-xl">
+
+      <!-- MODULE 1: SEASON PROGRESS BAR -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container-low border border-dark-outline-variant rounded overflow-hidden">
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container border-b border-dark-outline-variant">
+          <h1 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">2026 SEASON</h1>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">10 / 24</span>
+        </header>
+
+        <div class="p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="grid grid-cols-12 gap-gutter-xs h-2">
+            <div class="col-span-5 bg-dark-on-surface-variant rounded-sm"></div>
+            <div class="col-span-1 bg-dark-primary rounded-sm"></div>
+            <div class="col-span-6 bg-dark-surface-container-highest rounded-sm"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">R01–R10</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">R11 NEXT</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">R12–R24</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 2: NEXT ROUND CARD (R11 HUNGARIAN GP) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container-low border border-dark-primary rounded overflow-hidden">
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container border-b border-dark-outline-variant">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary">NEXT · R11</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">T-20H 30M</span>
+        </header>
+
+        <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface">Hungarian GP</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Hungaroring · Budapest</p>
+          </div>
+          <div class="text-right">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface tabular-nums">JUL 24–26</span>
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-primary tabular-nums">RACE SUN 16:00</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3: COMPLETED RACE CARDS WITH HORIZONTAL PODIUMS -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container-low border border-dark-outline-variant rounded overflow-hidden">
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container border-b border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">R10</span>
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface">British GP</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">JUL 03–05</span>
+        </header>
+
+        <div class="grid grid-cols-3 items-end gap-gutter-xs px-gutter-sm pt-gutter-sm bg-dark-surface-container-lowest">
+          <!-- P2 (Left, medium): 2 team-color lines -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-md bg-dark-surface-container border-t-2 border-t-podium-silver border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="2nd place">
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">ANT</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">+2.418</span>
+          </div>
+          <!-- P1 (Center, tallest): 1 team-color line -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-xl bg-dark-surface-container border-t-2 border-t-dark-primary border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="1st place">
+                <span class="w-1 h-3 bg-channel-mclaren -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">NOR</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">1:26:14</span>
+          </div>
+          <!-- P3 (Right, shortest): 3 team-color lines -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-sm bg-dark-surface-container-low border-t-2 border-t-podium-bronze border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="3rd place">
+                <span class="w-1 h-3 bg-channel-ferrari -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-ferrari -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-ferrari -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">HAM</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">+5.910</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container-low border border-dark-outline-variant rounded overflow-hidden">
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container border-b border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">R09</span>
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface">Austrian GP</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">JUN 26–28</span>
+        </header>
+
+        <div class="grid grid-cols-3 items-end gap-gutter-xs px-gutter-sm pt-gutter-sm bg-dark-surface-container-lowest">
+          <!-- P2 (Left, medium): 2 team-color lines -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-md bg-dark-surface-container border-t-2 border-t-podium-silver border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="2nd place">
+                <span class="w-1 h-3 bg-channel-ferrari -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-ferrari -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">LEC</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">+1.104</span>
+          </div>
+          <!-- P1 (Center, tallest): 1 team-color line -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-xl bg-dark-surface-container border-t-2 border-t-dark-primary border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="1st place">
+                <span class="w-1 h-3 bg-channel-ferrari -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">HAM</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">1:23:41</span>
+          </div>
+          <!-- P3 (Right, shortest): 3 team-color lines -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-sm bg-dark-surface-container-low border-t-2 border-t-podium-bronze border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="3rd place">
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">ANT</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">+4.872</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container-low border border-dark-outline-variant rounded overflow-hidden">
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container border-b border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">R08</span>
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface">Canadian GP</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">JUN 12–14</span>
+        </header>
+
+        <div class="grid grid-cols-3 items-end gap-gutter-xs px-gutter-sm pt-gutter-sm bg-dark-surface-container-lowest">
+          <!-- P2 (Left, medium): 2 team-color lines -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-md bg-dark-surface-container border-t-2 border-t-podium-silver border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="2nd place">
+                <span class="w-1 h-3 bg-channel-mclaren -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-mclaren -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">NOR</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">+3.290</span>
+          </div>
+          <!-- P1 (Center, tallest): 1 team-color line -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-xl bg-dark-surface-container border-t-2 border-t-dark-primary border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="1st place">
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">ANT</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">1:31:08</span>
+          </div>
+          <!-- P3 (Right, shortest): 3 team-color lines -->
+          <div class="px-gutter-sm pt-gutter-sm pb-gutter-sm bg-dark-surface-container-low border-t-2 border-t-podium-bronze border-x border-dark-outline-variant rounded-t flex flex-col gap-gutter-2xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-2xs shrink-0" aria-label="3rd place">
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+                <span class="w-1 h-3 bg-channel-mercedes -skew-x-12 inline-block"></span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">RUS</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">+8.645</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 4: UPCOMING ROUNDS -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container-low border border-dark-outline-variant rounded overflow-hidden">
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container border-b border-dark-outline-variant">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">UPCOMING ROUNDS</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">R12–R15</span>
+        </header>
+
+        <div class="divide-y divide-dark-outline-variant">
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+            <div>
+              <span data-design-text-token="body-sm" class="block font-body text-body-sm text-dark-on-surface">R12 · Belgian GP</span>
+              <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant">Spa-Francorchamps</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">AUG 21–23</span>
+          </div>
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+            <div>
+              <span data-design-text-token="body-sm" class="block font-body text-body-sm text-dark-on-surface">R13 · Dutch GP</span>
+              <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant">Zandvoort</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">AUG 28–30</span>
+          </div>
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+            <div>
+              <span data-design-text-token="body-sm" class="block font-body text-body-sm text-dark-on-surface">R14 · Italian GP</span>
+              <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant">Monza</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">SEP 04–06</span>
+          </div>
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+            <div>
+              <span data-design-text-token="body-sm" class="block font-body text-body-sm text-dark-on-surface">R15 · Spanish GP</span>
+              <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant">Madring</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">SEP 11–13</span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Bottom Tab Bar: Home, Standings, Calendar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="sticky bottom-0 z-40 w-full bg-dark-surface-container border-t border-dark-outline-variant">
+      <div role="tablist" aria-label="Primary navigation" class="grid grid-cols-3">
+        <button role="tab" id="tab-home" aria-selected="false" aria-controls="panel-home" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-sm border-t-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">speed</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Home</span>
+        </button>
+        <button role="tab" id="tab-standings" aria-selected="false" aria-controls="panel-standings" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-sm border-t-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Standings</span>
+        </button>
+        <button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-sm border-t-2 border-dark-primary text-dark-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Calendar</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

@@ -1,121 +1,95 @@
-/* Driver / Team detail: the header is a board with fact plates. */
-.detail-head {
-  display: grid;
-  gap: var(--s-3);
-}
-
-.detail-head__top {
+/* Driver / team header: photo, name, team stripe, car number; then a ruled stat sheet. */
+.dhead {
   display: flex;
   align-items: center;
   gap: var(--s-3);
+  padding: var(--s-3);
 }
 
-.detail-head__photo {
+.dhead__photo {
   flex: none;
-  width: 72px;
-  height: 72px;
-  border-radius: var(--radius-plate);
+  width: 64px;
+  height: 64px;
   object-fit: cover;
   object-position: top;
-  background: color-mix(in srgb, var(--team) 45%, var(--board-2));
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
 }
 
-.detail-head__text {
+.dhead__text {
   flex: 1;
   min-width: 0;
 }
 
-.detail-head__name {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--step-3);
-  line-height: 0.95;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+.dhead__name {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: var(--t-display);
+  line-height: 32px;
+  letter-spacing: -0.25px;
   text-wrap: balance;
 }
 
-.detail-head__team {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  margin-top: var(--s-2);
-  font-size: var(--step--1);
-  color: var(--board-ink-2);
+.dhead__team {
+  margin-top: 2px;
+  font-size: var(--t-body-sm);
+  color: var(--ink-2);
 }
 
-.detail-head__team .team-tab {
-  height: 16px;
-}
-
-.detail-head__number {
+.dhead__number {
   flex: none;
   align-self: flex-start;
-  min-width: 56px;
-  height: 48px;
-  padding: 0 var(--s-2);
-  font-size: 40px;
+  font-size: var(--t-mono-lg);
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--ink-2);
 }
 
-.detail-head__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
 }
 
-.detail-head__fact {
-  height: 40px;
-  padding: 0 var(--s-3);
-  font-size: 28px;
+.sheet--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* Per-round results table (extends .res). */
-.dres td {
-  padding-top: 8px;
-  padding-bottom: 8px;
+.sheet > div {
+  padding: var(--s-2) var(--s-3);
 }
 
-.dres th:nth-child(2) {
-  text-align: left;
+.sheet > div + div {
+  border-left: 1px solid var(--rule);
 }
 
+.sheet dd {
+  margin-top: 2px;
+  font-size: var(--t-mono-lg);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.02em;
+}
+
+/* Per-round tables. */
 .dres__gp {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--s-2);
-  min-width: 0;
-  font-weight: 600;
-}
-
-.dres__gp .flag {
-  width: 18px;
-  height: 12px;
-}
-
-.dres__gp span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-height: 28px;
+  color: var(--ink);
 }
 
 .dres__gp:hover span {
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 .dres .is-void {
   color: var(--down);
-  font-weight: 600;
 }
 
-.dres .is-win {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 19px;
-  color: var(--ink);
-}
-
-.dres .res__pos {
-  font-size: var(--step-0);
-  color: var(--ink-2);
+.dres tr.is-win td {
+  background: var(--well);
 }

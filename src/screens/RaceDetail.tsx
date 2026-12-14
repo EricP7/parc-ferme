@@ -6,7 +6,8 @@ import { Results } from '../components/Results'
 import { Schedule } from '../components/Schedule'
 import { QueryStatus, Skeleton } from '../components/Status'
 import { CircuitPanel } from '../components/CircuitMap'
-import { RaceHeaderBoard } from '../components/RaceBoard'
+import { Panel } from '../components/Panel'
+import { RaceHeader } from '../components/RacePanels'
 import type { Round, WeekendSession } from '../data/calendar'
 import { fanName } from '../data/circuits'
 import { useSeasonCalendar } from '../data/useSeasonCalendar'
@@ -37,7 +38,7 @@ export function RaceDetailScreen() {
 
   if (meetingQ.loading || (year && !calendar && !status.error)) {
     return (
-      <section className="race">
+      <section className="screen race">
         <BackButton fallback="/calendar" />
         <Skeleton rows={6} />
       </section>
@@ -46,7 +47,7 @@ export function RaceDetailScreen() {
 
   if (!round) {
     return (
-      <section className="race">
+      <section className="screen race">
         <BackButton fallback="/calendar" />
         {meetingQ.error || status.error ? (
           <QueryStatus state={meetingQ.error ? meetingQ : status} what="this race" />
@@ -72,56 +73,45 @@ export function RaceDetailScreen() {
   const winnerDriver = winner ? drivers.get(winner.driver_number) : undefined
 
   return (
-    <section className="race">
+    <section className="screen race">
       <BackButton fallback="/calendar" />
 
-      <RaceHeaderBoard round={round} now={now} winner={winner} winnerDriver={winnerDriver} />
-
-      {!round.isTesting && (
-        <>
-          <h2 className="section-title">Circuit</h2>
-          <CircuitPanel
-            circuitKey={m.circuit_key}
-            year={m.year}
-            name={fanName(m.circuit_key, m.circuit_short_name)}
-            detail={fanName(m.circuit_key, m.circuit_short_name) === m.circuit_short_name ? m.location : `${m.circuit_short_name} · ${m.location}`}
-          />
-        </>
-      )}
-
-      <h2 className="section-title">Schedule</h2>
-      <div className="panel">
-        <Schedule sessions={round.sessions} now={now} />
-        <p className="panel__note">Times in your local time zone.</p>
-      </div>
+      <RaceHeader round={round} now={now} winner={winner} winnerDriver={winnerDriver} />
 
       {tabs.length > 0 && active && (
-        <>
-          <h2 className="section-title">Results</h2>
-          {tabs.length > 1 && (
-            <div className="segmented" role="tablist" aria-label="Session">
-              {tabs.map((t) => (
-                <button
-                  key={t.session.session_key}
-                  role="tab"
-                  aria-selected={t === active}
-                  className="segmented__item"
-                  onClick={() => setTab(t.session.session_key)}
-                >
-                  {t.short}
-                </button>
-              ))}
-            </div>
-          )}
+        <section className="panel">
+          <h2 className="visually-hidden">Results</h2>
+          <div className="tabs" role="tablist" aria-label="Session">
+            {tabs.map((t) => (
+              <button
+                key={t.session.session_key}
+                role="tab"
+                aria-selected={t === active}
+                className="tabs__tab"
+                onClick={() => setTab(t.session.session_key)}
+              >
+                {t.short}
+              </button>
+            ))}
+          </div>
           <div role="tabpanel" aria-label={active.session.session_name}>
             <Results key={active.session.session_key} session={active} />
           </div>
-        </>
+        </section>
       )}
 
-      {round.state === 'cancelled' && (
-        <p className="race__note">This round was cancelled. It doesn't count toward the championship.</p>
+      {!round.isTesting && (
+        <CircuitPanel
+          circuitKey={m.circuit_key}
+          year={m.year}
+          name={fanName(m.circuit_key, m.circuit_short_name)}
+          detail={m.location}
+        />
       )}
+
+      <Panel title="Schedule" aside="Local">
+        <Schedule sessions={round.sessions} now={now} />
+      </Panel>
     </section>
   )
 }

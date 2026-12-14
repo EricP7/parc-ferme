@@ -1,180 +1,243 @@
-/* Testing: de-emphasised, compact rows above the season. */
-.testing {
-  margin-bottom: var(--s-5);
-  border-top: 1px solid var(--line);
+/* Season progress: done / next / to go as three bar segments. */
+.progress {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
 }
 
-.testing__row {
+.progress__bar {
   display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  min-height: 44px;
-  border-bottom: 1px solid var(--line);
-  font-size: var(--step--1);
+  gap: var(--s-1);
+  height: 8px;
+}
+
+.progress__bar i {
+  flex-basis: 0;
+  min-width: 8px;
+  border-radius: var(--radius-sm);
+}
+
+.progress__bar .is-done {
+  background: var(--ink-2);
+}
+
+.progress__bar .is-next {
+  background: var(--accent-fill);
+}
+
+.progress__bar .is-ahead {
+  background: var(--track);
+}
+
+.progress__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--t-mono-sm);
   color: var(--ink-2);
 }
 
-.testing__row .flag {
-  width: 18px;
-  height: 12px;
+/* A round as a linked panel. */
+.cal-card {
+  display: block;
+  transition: border-color 80ms linear;
 }
 
-.testing__name {
-  flex: 1;
-  font-weight: 600;
+.cal-card:hover {
+  border-color: var(--ink-3);
 }
 
-.testing__row:hover .testing__name {
-  color: var(--ink);
+.cal-card.panel--accent:hover {
+  border-color: var(--accent);
 }
 
-/* The season: one ruled row per round. */
-.cal {
-  list-style: none;
-  border-top: 1px solid var(--line);
+.cal-card:active .panel__head {
+  background: var(--raise);
 }
 
-.cal li {
-  border-bottom: 1px solid var(--line);
-}
-
-.cal__row {
-  display: grid;
-  grid-template-columns: 40px 1fr auto;
+.cal-card__title {
+  display: flex;
   align-items: center;
-  gap: var(--s-3);
-  min-height: 64px;
-  padding: var(--s-3) 2px;
-  scroll-margin: 96px 0 96px;
-  transition: background-color 150ms var(--ease-out);
-}
-
-.cal__row:hover {
-  background: var(--line-soft);
-}
-
-.cal__row:active {
-  background: var(--line);
-}
-
-.cal__round {
-  align-self: start;
-  height: 34px;
-  font-size: 24px;
-}
-
-.cal__body {
+  gap: var(--s-2);
   min-width: 0;
 }
 
-.cal__name {
+.cal-card__rnd {
+  font-size: var(--t-mono-sm);
+  color: var(--ink-2);
+}
+
+.cal-card__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--t-title);
+  line-height: 20px;
+}
+
+/* Podium: P2 · P1 · P3 as stepped blocks on a well. P1 tallest with an amber edge,
+   P2 silver, P3 bronze; the number of team-colour marks is the position. */
+.podium {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-2) 0;
+  background: var(--well);
+}
+
+.podium__step {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-2) var(--s-2) var(--s-3);
+  background: var(--panel-head);
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  border-top: 2px solid var(--silver);
+  border-radius: var(--radius) var(--radius) 0 0;
+  min-width: 0;
+}
+
+.podium__step.is-p1 {
+  padding-bottom: var(--s-5);
+  border-top-color: var(--accent-fill);
+}
+
+.podium__step.is-p3 {
+  padding-bottom: var(--s-2);
+  border-top-color: var(--bronze);
+  background: var(--panel);
+}
+
+.podium__who {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--step-2);
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  gap: var(--s-1);
+  font-size: var(--t-body-sm);
+  color: var(--ink);
 }
 
-.cal__name {
-  flex-wrap: wrap;
-  row-gap: 4px;
+.podium__marks {
+  display: inline-flex;
+  gap: 2px;
 }
 
-.cal__name > span:not(.tag) {
-  text-wrap: balance;
+.podium__marks i {
+  width: 4px;
+  height: 12px;
+  background: var(--team);
+  transform: skewX(-12deg);
 }
 
-.cal__meta {
-  margin-top: 4px;
-  font-size: var(--step--1);
+.podium__value {
+  font-size: var(--t-mono-sm);
   color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.cal__side {
+.podium__step.is-p1 .podium__value {
+  color: var(--accent);
+}
+
+/* Rows: upcoming rounds, testing, cancelled rounds. */
+.cal-list {
+  list-style: none;
+}
+
+.cal-list li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.cal-row {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 52px;
+  padding: var(--s-2) var(--s-3);
+  transition: background-color 80ms linear;
 }
 
-.cal__side-plate {
-  height: 34px;
-  padding: 0 var(--s-2);
-  font-size: 22px;
+.cal-row:hover {
+  background: var(--panel-head);
 }
 
-.cal__side-plate.is-muted {
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  opacity: 0.7;
+.cal-row:active {
+  background: var(--raise);
 }
 
-.cal__side-text {
-  font-size: var(--step--1);
-  font-weight: 600;
+.cal-row__main,
+.cal-next__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cal-row__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--s-2);
+  font-size: var(--t-body);
+  color: var(--ink);
+}
+
+.cal-row__rnd {
+  font-size: var(--t-mono-sm);
   color: var(--ink-2);
+}
+
+.cal-row__where {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-body-sm);
+  color: var(--ink-2);
+}
+
+.cal-row__side {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  flex: none;
+  font-size: var(--t-mono-sm);
   white-space: nowrap;
 }
 
-/* Finished rounds: the whole podium as three small plates. */
-.cal__podium {
-  list-style: none;
-  display: flex;
-  gap: 6px;
-  margin-top: var(--s-2);
+.cal-row__side .dim {
+  color: var(--ink-2);
 }
 
-.cal__pod {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 8px 0 0;
-  border-radius: var(--radius-plate);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.cal__pod-pos {
-  display: grid;
-  place-items: center;
-  align-self: stretch;
-  width: 22px;
-  background: var(--row-plate);
-  color: var(--row-plate-ink);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 16px;
-}
-
-.cal__pod .team-tab {
-  height: 14px;
-  width: 4px;
-}
-
-.cal__pod-code {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 17px;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-/* Finished rounds read quieter than what's still to come. */
-.cal__row.is-completed .cal__round {
-  opacity: 0.75;
-}
-
-/* Cancelled rounds keep their place, greyed and struck through. */
-.cal__row.is-cancelled .cal__round,
-.cal__row.is-cancelled .cal__body {
-  opacity: 0.5;
-}
-
-.cal__row.is-cancelled .cal__name > span:not(.tag) {
+.cal-row.is-cancelled .cal-row__name {
+  color: var(--ink-3);
   text-decoration: line-through;
-  text-decoration-thickness: 2px;
+}
+
+.cal-row__void {
+  color: var(--down);
+}
+
+.cal-row.is-testing .cal-row__name {
+  font-size: var(--t-body-sm);
+  color: var(--ink-2);
+}
+
+/* Next round. */
+.cal-next__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+}
+
+.cal-next__name {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 600;
+  font-size: var(--t-title);
 }

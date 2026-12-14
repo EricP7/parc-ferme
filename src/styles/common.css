@@ -1,276 +1,392 @@
-/* Shared screen-level patterns and the plate primitives. */
+/* Pit-wall primitives: panels with header strips, ruled tables, underline tabs,
+   team-colour stripes and bars. Every number is set in Geist Mono. */
 
-.screen-title {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--step-3);
-  line-height: 1;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  margin-bottom: var(--s-4);
+.screen {
+  display: grid;
+  gap: var(--s-2);
 }
 
-.screen-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s-3);
-  margin-bottom: var(--s-4);
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
-.screen-head .screen-title {
-  margin-bottom: 0;
-}
-
-.screen-head__sub {
-  font-size: var(--step--1);
+/* Small uppercase label. */
+.label {
+  font-family: var(--font-text);
   font-weight: 600;
+  font-size: var(--t-label);
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-2);
+}
+
+.accent {
+  color: var(--accent);
 }
 
 .empty {
+  padding: var(--s-3);
+  font-size: var(--t-body-sm);
   color: var(--ink-2);
 }
 
-.section-title {
-  margin: var(--s-6) 0 var(--s-2);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--step-1);
-  line-height: 1.1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+/* ---------------------------------------------------------------------------
+   Panel: a bordered module with a header strip (label left, value right). */
 
-/* Flat panel: no shadow, one hairline. */
 .panel {
-  padding: var(--s-2) var(--s-3) var(--s-3);
+  min-width: 0;
   background: var(--panel);
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
+  overflow: hidden;
 }
 
-.panel__note {
-  margin-top: var(--s-2);
-  font-size: 12px;
-  color: var(--ink-2);
+.panel--accent {
+  border-color: var(--accent);
 }
 
-/* Segmented control: black track with a yellow selected plate. Scrolls sideways when it has many items. */
-.segmented {
-  display: flex;
-  gap: 2px;
-  margin-bottom: var(--s-3);
-  padding: 3px;
-  border-radius: 8px;
-  background: var(--board);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.segmented::-webkit-scrollbar {
-  display: none;
-}
-
-.segmented__item {
-  flex: 1 0 auto;
-  min-width: 52px;
-  min-height: 34px;
-  padding: 0 var(--s-3);
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--board-ink-2);
-  cursor: pointer;
-  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
-}
-
-.segmented__item:hover {
-  color: var(--board-ink);
-}
-
-.segmented__item[aria-selected='true'] {
-  background: var(--yellow);
-  color: var(--yellow-ink);
-}
-
-.segmented__item:focus-visible {
-  outline-color: var(--yellow);
-  outline-offset: -2px;
-}
-
-/* Section heading with a trailing link ("Full result ›"). */
-.section-head {
+.panel__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  margin-bottom: var(--s-2);
-  padding-bottom: var(--s-1);
+  min-height: 36px;
+  padding: var(--s-2) var(--s-3);
+  background: var(--panel-head);
+  border-bottom: 1px solid var(--rule);
 }
 
-.section-head .section-title {
-  margin: 0;
+.panel__head > :first-child {
   min-width: 0;
+}
+
+.panel__head .label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.section-link {
+.panel--accent .panel__head .label {
+  color: var(--accent);
+}
+
+.panel__value {
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-mono-sm);
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Header link: "FULL RESULT >" */
+.panel__link {
+  font-weight: 500;
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 2px;
-  min-height: 32px;
-  font-size: var(--step--1);
-  font-weight: 700;
-  color: var(--link);
+  min-height: 28px;
+  margin: -4px -6px -4px 0;
+  padding: 0 4px 0 8px;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono-sm);
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border-radius: var(--radius-sm);
+  transition: color 80ms linear;
 }
 
-.section-link svg {
+.panel__link svg {
   width: 14px;
   height: 14px;
 }
 
-.section-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.panel__link:hover {
+  color: var(--ink);
 }
 
-/* Back button above detail screens. */
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  min-height: 40px;
-  margin: calc(-1 * var(--s-2)) 0 var(--s-2) calc(-1 * var(--s-2));
-  padding: 0 var(--s-2) 0 4px;
-  border: 0;
-  background: none;
-  color: var(--link);
-  font-weight: 700;
-  cursor: pointer;
+.panel__body {
+  padding: var(--s-3);
 }
 
-.back:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.panel__note {
+  padding: var(--s-2) var(--s-3);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--t-mono-sm);
+  color: var(--ink-3);
 }
 
 /* ---------------------------------------------------------------------------
-   Plates: enamel rectangles with display numerals. */
+   Ruled table. */
 
-.plate {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-plate);
-  background: var(--plate);
-  color: var(--plate-ink);
-  font-family: var(--font-display);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.02em;
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: var(--s-2) var(--s-3);
+  background: var(--well);
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+  font-size: var(--t-label);
+  line-height: 16px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--ink-2);
   white-space: nowrap;
+}
+
+.table td {
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--t-body-sm);
+  line-height: 18px;
+  vertical-align: middle;
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid var(--rule);
+}
+
+.table .num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-mono-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th.num {
+  font-family: var(--font-text);
+  font-size: var(--t-label);
+}
+
+.table .pos {
+  width: 1%;
+  padding-right: var(--s-1);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-mono-sm);
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.table .dim {
+  color: var(--ink-2);
+}
+
+.table tr.is-lead td {
+  background: var(--well);
+}
+
+.table tr.is-lead .pos,
+.table tr.is-lead .lead {
+  color: var(--accent);
+}
+
+/* Linked rows: the whole row is a tap target. */
+.table tr.is-link {
+  cursor: pointer;
+  transition: background-color 80ms linear;
+}
+
+.table tr.is-link:hover td {
+  background: var(--panel-head);
+}
+
+.table tr.is-link:active td {
+  background: var(--raise);
+}
+
+/* Driver / team cell: colour stripe, name, three-letter code. */
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.who__name {
+  min-width: 0;
   overflow: hidden;
-  perspective: 300px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
 }
 
-.plate--yellow {
-  background: var(--yellow);
-  color: var(--yellow-ink);
+.who__code {
+  color: var(--ink-2);
 }
 
-.plate--row {
-  background: var(--row-plate);
-  color: var(--row-plate-ink);
+.who__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
-.plate--label {
-  background: var(--board-2);
-  color: var(--board-ink);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
-.plate--muted {
-  background: transparent;
-  color: var(--board-ink-2);
-  box-shadow: inset 0 0 0 1.5px var(--board-line);
-}
-
-/* A plate's face flips down like a split-flap when its value changes. */
-.plate__face {
-  display: inline-flex;
-  align-items: baseline;
-  transform-origin: 50% 0;
-  animation: plate-flip 320ms var(--ease-out);
-}
-
-.plate__unit {
-  font-size: 0.5em;
-  margin: 0 0.18em 0 0.04em;
-  letter-spacing: 0.04em;
-}
-
-@keyframes plate-flip {
-  from {
-    transform: rotateX(-80deg);
-    opacity: 0.2;
-  }
-}
-
-/* Team colour as a small separate tab beside a name. */
-.team-tab {
+/* Team colour as a data-channel stripe. */
+.stripe {
   flex: none;
   display: inline-block;
-  width: 5px;
-  height: 22px;
-  border-radius: 2px;
+  width: 4px;
+  height: 12px;
+  background: var(--team, var(--ink-3));
+}
+
+.stripe--tall {
+  height: 16px;
+}
+
+/* Points bar under a name. */
+.bar {
+  display: block;
+  height: 4px;
+  margin-top: var(--s-1);
+  background: var(--track);
+  overflow: hidden;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--team, var(--ink-3));
+}
+
+/* ---------------------------------------------------------------------------
+   Underline tabs (session tabs, Drivers / Constructors). */
+
+.tabs {
+  display: flex;
+  background: var(--panel-head);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs__tab {
+  flex: 1 0 auto;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font-weight: 600;
+  font-size: var(--t-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 80ms linear, border-color 80ms linear;
+}
+
+.tabs__tab:hover {
+  color: var(--ink);
+}
+
+.tabs__tab[aria-selected='true'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent-fill);
+}
+
+.tabs__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Small parts. */
+
+/* Back link above detail screens. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 36px;
+  padding: 0 var(--s-2) 0 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: var(--t-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.back svg {
+  width: 16px;
+  height: 16px;
+}
+
+.back:hover {
+  color: var(--ink);
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
-  height: 18px;
-  padding: 0 6px;
-  border-radius: 3px;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 13px;
-  letter-spacing: 0.08em;
+  height: 16px;
+  padding: 0 5px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  border: 1.5px solid currentColor;
-  color: inherit;
+  color: var(--ink-2);
+  white-space: nowrap;
 }
 
 .flag {
   flex: none;
-  width: 22px;
-  height: 15px;
-  border-radius: 2px;
+  width: 18px;
+  height: 12px;
+  border-radius: 1px;
   object-fit: cover;
-  box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.35);
-  background: var(--line-soft);
+  box-shadow: 0 0 0 1px var(--rule);
+  background: var(--track);
 }
 
 .live-dot {
+  display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--live);
   animation: live-pulse 1.6s ease-in-out infinite;
 }
 
 @keyframes live-pulse {
   50% {
     opacity: 0.35;
+  }
+}
+
+/* A number that changes (countdown) rolls in from below. */
+.tick {
+  display: inline-block;
+  animation: tick 260ms var(--ease-out);
+}
+
+@keyframes tick {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
   }
 }

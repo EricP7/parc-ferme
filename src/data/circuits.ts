@@ -73,3 +73,37 @@ export const LAP_RECORDS: Record<number, LapRecord> = {
 export function fanName(circuitKey: number, fallback: string): string {
   return FAN_NAMES[circuitKey] ?? fallback
 }
+
+/** Lap length (km) and scheduled Grand Prix laps. Not in OpenF1; f1api.dev's figures were too unreliable (checked 2026-12). */
+export interface TrackFacts {
+  km: number
+  laps: number
+}
+
+export const TRACK: Record<number, TrackFacts> = {
+  2: { km: 5.891, laps: 52 },
+  4: { km: 4.381, laps: 70 },
+  6: { km: 4.909, laps: 63 },
+  7: { km: 7.004, laps: 44 },
+  9: { km: 5.513, laps: 56 },
+  10: { km: 5.278, laps: 58 },
+  14: { km: 4.309, laps: 71 },
+  15: { km: 4.657, laps: 66 },
+  19: { km: 4.318, laps: 71 },
+  22: { km: 3.337, laps: 78 },
+  23: { km: 4.361, laps: 70 },
+  39: { km: 5.793, laps: 53 },
+  46: { km: 5.807, laps: 53 },
+  49: { km: 5.451, laps: 56 },
+  55: { km: 4.259, laps: 72 },
+  61: { km: 4.94, laps: 62 },
+  63: { km: 5.412, laps: 57 },
+  65: { km: 4.304, laps: 71 },
+  70: { km: 5.281, laps: 58 },
+  144: { km: 6.003, laps: 51 },
+  149: { km: 6.174, laps: 50 },
+  150: { km: 5.419, laps: 57 },
+  151: { km: 5.412, laps: 57 },
+  152: { km: 6.201, laps: 50 },
+  153: { km: 5.474, laps: 57 },
+}

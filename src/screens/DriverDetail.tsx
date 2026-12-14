@@ -3,13 +3,13 @@ import { Link, useParams } from 'react-router-dom'
 import { queries } from '../api/openf1'
 import type { SessionResult } from '../api/types'
 import { useQuery } from '../api/useQuery'
-import { PointsChart } from '../components/PointsChart'
-import { Plate } from '../components/Plate'
+import { Panel, Stripe } from '../components/Panel'
+import { TraceChart } from '../components/TraceChart'
 import { QueryStatus, Skeleton } from '../components/Status'
 import { Flag } from '../components/Flag'
 import { buildProgress, meetingRange } from '../data/progress'
 import { useStandings } from '../data/useStandings'
-import { fmtPoints, shortGpName, teamColour } from '../lib/format'
+import { fmtPoints, shortGpName, surname, teamCode, teamColour } from '../lib/format'
 import { useSeason } from '../season'
 import { BackButton } from './BackButton'
 import './Detail.css'
@@ -59,7 +59,7 @@ export function DriverDetailScreen() {
 
   if (!st.drivers) {
     return (
-      <section className="detail">
+      <section className="screen detail">
         <BackButton />
         {st.status.error ? <QueryStatus state={st.status} what="this driver" /> : <Skeleton rows={6} />}
       </section>
@@ -68,7 +68,7 @@ export function DriverDetailScreen() {
 
   if (!standing) {
     return (
-      <section className="detail">
+      <section className="screen detail">
         <BackButton />
         <div className="status-card">
           <p className="status-card__title">Not in the {season} championship</p>
@@ -78,99 +78,109 @@ export function DriverDetailScreen() {
     )
   }
 
-  const colour = d?.team_colour
-  const name = d ? `${d.first_name} ${d.last_name.charAt(0)}${d.last_name.slice(1).toLowerCase()}` : `Driver #${number}`
+  const colour = teamColour(d?.team_colour)
+  const name = d ? `${d.first_name} ${surname(d.last_name)}` : `Driver #${number}`
 
   return (
-    <section className="detail">
+    <section className="screen detail">
       <BackButton />
 
-      <header className="board detail-head" style={{ '--team': teamColour(colour) } as React.CSSProperties}>
-        <div className="detail-head__top">
-          {d?.headshot_url && (
-            <img className="detail-head__photo" src={d.headshot_url} alt="" width={72} height={72} />
-          )}
-          <div className="detail-head__text">
-            <h1 className="detail-head__name">{name}</h1>
-            <p className="detail-head__team">
-              <span className="team-tab" style={{ background: teamColour(colour) }} aria-hidden="true" />
+      <Panel title={`Driver · #${number}`} titleAs="h2" aside={teamCode(d?.team_name)}>
+        <div className="dhead">
+          {d?.headshot_url && <img className="dhead__photo" src={d.headshot_url} alt="" width={64} height={64} />}
+          <div className="dhead__text">
+            <h1 className="dhead__name">{name}</h1>
+            <p className="who dhead__team">
+              <Stripe colour={colour} />
               {d?.team_name ?? '—'}
             </p>
           </div>
-          <Plate className="detail-head__number" label={`Car number ${number}`}>{number}</Plate>
+          <span className="dhead__number mono" aria-label={`Car number ${number}`}>
+            {number}
+          </span>
         </div>
-        <div className="detail-head__facts">
-          <Plate tone={standing.position === 1 ? 'yellow' : undefined} className="detail-head__fact">{`P${standing.position}`}</Plate>
-          <Plate tone="label" className="detail-head__fact">
-            {fmtPoints(standing.points)}
-            <span className="plate__unit">pts</span>
-          </Plate>
-          {wins > 0 && (
-            <Plate tone="label" className="detail-head__fact">
-              {wins}
-              <span className="plate__unit">{wins === 1 ? 'win' : 'wins'}</span>
-            </Plate>
-          )}
-          {podiums > 0 && (
-            <Plate tone="label" className="detail-head__fact">
-              {podiums}
-              <span className="plate__unit">{podiums === 1 ? 'podium' : 'podiums'}</span>
-            </Plate>
-          )}
-        </div>
-      </header>
+        <dl className="sheet">
+          <div>
+            <dt className="label">Pos</dt>
+            <dd className={`mono${standing.position === 1 ? ' accent' : ''}`}>P{standing.position}</dd>
+          </div>
+          <div>
+            <dt className="label">Pts</dt>
+            <dd className="mono">{fmtPoints(standing.points)}</dd>
+          </div>
+          <div>
+            <dt className="label">Wins</dt>
+            <dd className="mono">{wins}</dd>
+          </div>
+          <div>
+            <dt className="label">Podiums</dt>
+            <dd className="mono">{podiums}</dd>
+          </div>
+        </dl>
+      </Panel>
 
-      <h2 className="section-title">Points in {season}</h2>
-      {progressQ.data ? (
-        <PointsChart points={progress} colour="var(--yellow)" label={`${name}'s championship points by round, ${season}`} />
-      ) : (
-        <QueryStatus state={progressQ} what="the points history" rows={5} />
-      )}
-
-      <h2 className="section-title">Results</h2>
-      {resultsQ.data ? (
-        results.length ? (
-          <table className="res dres">
-            <thead>
-              <tr>
-                <th scope="col">Rd</th>
-                <th scope="col">Grand Prix</th>
-                <th scope="col">Quali</th>
-                {hasSprints && <th scope="col">Sprint</th>}
-                <th scope="col">Race</th>
-                <th scope="col">Pts</th>
-              </tr>
-            </thead>
-            <tbody>
-              {results.map(({ round, race, sprint, quali, points }) => {
-                const rc = cell(race)
-                const sc = cell(sprint)
-                return (
-                  <tr key={round.meeting.meeting_key}>
-                    <td className="res__pos">{round.round}</td>
-                    <td>
-                      <Link className="dres__gp" to={`/race/${round.meeting.meeting_key}`}>
-                        <Flag src={round.meeting.country_flag} country={round.meeting.country_name} />
-                        <span>{shortGpName(round.meeting.meeting_name).replace(/ GP$/, '')}</span>
-                      </Link>
-                    </td>
-                    <td className="res__num">{cell(quali).text}</td>
-                    {hasSprints && <td className={`res__num${sc.out ? ' is-void' : ''}`}>{sc.text}</td>}
-                    <td className={`res__num dres__race${rc.out ? ' is-void' : ''}${race?.position === 1 ? ' is-win' : ''}`}>
-                      {rc.text}
-                    </td>
-                    <td className="res__num res__pts">{points ? fmtPoints(points) : ''}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+      <Panel title={`Points trace · ${season}`} aside={progress.length ? `R01–R${String(progress.at(-1)!.round.round).padStart(2, '0')}` : undefined}>
+        {progressQ.data ? (
+          <TraceChart
+            traces={[{ key: String(number), code: d?.name_acronym ?? `#${number}`, colour, points: progress }]}
+            label={`${name}'s championship points by round, ${season}`}
+          />
         ) : (
-          <p className="empty">No results this season.</p>
-        )
-      ) : (
-        <QueryStatus state={resultsQ} what="this driver's results" rows={8} />
-      )}
+          <QueryStatus state={progressQ} what="the points history" rows={5} />
+        )}
+      </Panel>
+
+      <Panel title="Results">
+        {resultsQ.data ? (
+          results.length ? (
+            <table className="table dres">
+              <thead>
+                <tr>
+                  <th scope="col">Rd</th>
+                  <th scope="col">Grand Prix</th>
+                  <th scope="col" className="num">Q</th>
+                  {hasSprints && (
+                    <th scope="col" className="num">
+                      Spr
+                    </th>
+                  )}
+                  <th scope="col" className="num">
+                    Race
+                  </th>
+                  <th scope="col" className="num">
+                    Pts
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {results.map(({ round, race, sprint, quali, points }) => {
+                  const rc = cell(race)
+                  const sc = cell(sprint)
+                  return (
+                    <tr key={round.meeting.meeting_key} className={race?.position === 1 ? 'is-win' : undefined}>
+                      <td className="pos">{String(round.round).padStart(2, '0')}</td>
+                      <td>
+                        <Link className="dres__gp" to={`/race/${round.meeting.meeting_key}`}>
+                          <Flag src={round.meeting.country_flag} country={round.meeting.country_name} />
+                          <span>{shortGpName(round.meeting.meeting_name).replace(/ GP$/, '')}</span>
+                        </Link>
+                      </td>
+                      <td className="num dim">{cell(quali).text}</td>
+                      {hasSprints && <td className={`num${sc.out ? ' is-void' : ' dim'}`}>{sc.text}</td>}
+                      <td className={`num${rc.out ? ' is-void' : ''}${race?.position === 1 ? ' accent' : ''}`}>{rc.text}</td>
+                      <td className="num">{points ? fmtPoints(points) : ''}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          ) : (
+            <p className="empty">No results this season.</p>
+          )
+        ) : (
+          <QueryStatus state={resultsQ} what="this driver's results" rows={8} />
+        )}
+      </Panel>
     </section>
   )
 }

@@ -1,9 +1,10 @@
 // Formatting in the device's own locale and time zone. No date library.
 
 const dayMonth = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' })
-const weekdayTime = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })
+// Times on the 24-hour clock, as on a pit-wall timing screen.
+const weekdayTime = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'short' })
-const time = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' })
+const time = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 const fullDate = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' })
 
 export const fmtWeekdayTime = (d: Date) => weekdayTime.format(d)
@@ -56,6 +57,32 @@ export function fmtPoints(p: number | null | undefined): string {
 export function teamColour(hex: string | null | undefined): string {
   if (!hex) return 'var(--ink-3)'
   return hex.startsWith('#') ? hex : `#${hex}`
+}
+
+/** Three-letter team code for a table cell: "McLaren" → "MCL", "Red Bull Racing" → "RBR". */
+const TEAM_CODES: Record<string, string> = {
+  McLaren: 'MCL',
+  Ferrari: 'FER',
+  Mercedes: 'MER',
+  'Red Bull Racing': 'RBR',
+  'Racing Bulls': 'RCB',
+  Williams: 'WIL',
+  'Aston Martin': 'AMR',
+  Alpine: 'ALP',
+  'Haas F1 Team': 'HAA',
+  Audi: 'AUD',
+  'Kick Sauber': 'SAU',
+  Cadillac: 'CAD',
+}
+export function teamCode(team: string | null | undefined): string {
+  if (!team) return ''
+  return TEAM_CODES[team] ?? team.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase()
+}
+
+/** "LEWIS" / "Hamilton" → "Hamilton". OpenF1 sends some surnames in capitals. */
+export function surname(last: string | null | undefined): string {
+  if (!last) return ''
+  return last.charAt(0) + last.slice(1).toLowerCase()
 }
 
 /** "Abu Dhabi Grand Prix" → "Abu Dhabi GP". */

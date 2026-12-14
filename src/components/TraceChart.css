@@ -1,0 +1,83 @@
+.trace {
+  padding: var(--s-2) var(--s-3) var(--s-2);
+  background: var(--well);
+}
+
+.trace__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--s-3);
+  min-height: 20px;
+  margin-bottom: var(--s-2);
+  font-size: var(--t-mono-sm);
+  color: var(--ink-2);
+}
+
+.trace__chan {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.trace__chan i {
+  width: 4px;
+  height: 12px;
+}
+
+.trace__chan b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.trace__at {
+  margin-left: auto;
+  color: var(--ink-2);
+}
+
+.trace__svg {
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+  overflow: visible;
+}
+
+.trace__grid {
+  stroke: var(--rule);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 3;
+}
+
+.trace__grid.is-base {
+  stroke-dasharray: none;
+}
+
+.trace__grid.is-v {
+  opacity: 0.6;
+}
+
+.trace__axis {
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.trace__cross {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+
+.trace__dot {
+  stroke: var(--well);
+  stroke-width: 2;
+}
+
+.trace__x {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s-1);
+  padding: var(--s-1) 0 0 30px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-mono-sm);
+  color: var(--ink-2);
+}

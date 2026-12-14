@@ -1,9 +1,3 @@
-.race > .board + .section-title {
-  margin-top: var(--s-5);
-}
-
-.race__note {
-  margin-top: var(--s-4);
-  color: var(--ink-2);
-  font-size: var(--step--1);
+.race .tabs__tab {
+  min-width: 48px;
 }

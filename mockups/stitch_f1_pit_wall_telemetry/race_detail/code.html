@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>British GP — PitWall Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'channel-mclaren': '#FF8000',
+        'channel-ferrari': '#EF1A2D',
+        'channel-mercedes': '#00D2BE',
+        'channel-redbull': '#3671C6',
+        'channel-aston': '#229971',
+        'channel-williams': '#64C4FF',
+        'channel-alpine': '#FF87BC',
+        'channel-haas': '#B6BABD',
+        'channel-sector-1': '#22C55E',
+        'channel-sector-2': '#FFBA43',
+        'channel-sector-3': '#D25AFD',
+        'status-live': '#22C55E',
+        'podium-silver': '#C0C6CE',
+        'podium-bronze': '#CD7F32',
+        'light-primary': '#805600',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFB000',
+        'light-on-primary-container': '#6A4700',
+        'light-secondary': '#00668A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#40C2FD',
+        'light-on-secondary-container': '#004D6A',
+        'light-tertiary': '#9815C5',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBA6FF',
+        'light-on-tertiary-container': '#8100A9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FA',
+        'light-surface-container': '#EDEDF4',
+        'light-surface-container-high': '#E8E7EF',
+        'light-surface-container-highest': '#E2E2E9',
+        'light-on-surface': '#1A1B21',
+        'light-on-surface-variant': '#45474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C6C6CD',
+        'dark-primary': '#FFBA43',
+        'dark-on-primary': '#432C00',
+        'dark-primary-container': '#FFB000',
+        'dark-on-primary-container': '#6A4700',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#F7CDFF',
+        'dark-on-tertiary': '#53006F',
+        'dark-tertiary-container': '#EBA6FF',
+        'dark-on-tertiary-container': '#8100A9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-on-surface-variant': '#AAABB1',
+        'dark-outline': '#8F9097',
+        'dark-outline-variant': '#34373F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '16px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Metrophobic"', 'sans-serif'],
+        'headline': ['"Metrophobic"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Metrophobic&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-md mx-auto min-h-[884px] flex flex-col bg-dark-surface border-x border-dark-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container border-b border-dark-outline-variant px-page-margin py-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../calendar/Calendar.html" aria-label="Back to Calendar" class="inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface">R10 · BRITISH GP</h1>
+      </div>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">JUL 03–05</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-sm flex flex-col gap-gutter-sm pb-gutter-xl">
+
+      <!-- MODULE 1: SESSION SELECTOR + CLASSIFICATION TABLE -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="bg-dark-surface-container-low border border-dark-outline-variant rounded overflow-hidden">
+        <!-- Session Selector: FP1 | SPRINT | QUALI | RACE -->
+        <div role="tablist" aria-label="Weekend sessions" class="grid grid-cols-4 bg-dark-surface-container border-b border-dark-outline-variant">
+          <button role="tab" id="tab-fp1" aria-selected="false" aria-controls="panel-fp1" tabindex="-1" onclick="switchSession(&#39;fp1&#39;)" class="py-gutter-sm px-gutter-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm uppercase text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">FP1</span>
+          </button>
+          <button role="tab" id="tab-sprint" aria-selected="false" aria-controls="panel-sprint" tabindex="-1" onclick="switchSession(&#39;sprint&#39;)" class="py-gutter-sm px-gutter-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm uppercase text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">SPRINT</span>
+          </button>
+          <button role="tab" id="tab-quali" aria-selected="false" aria-controls="panel-quali" tabindex="-1" onclick="switchSession(&#39;quali&#39;)" class="py-gutter-sm px-gutter-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm uppercase text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">QUALI</span>
+          </button>
+          <button role="tab" id="tab-race" aria-selected="true" aria-controls="panel-race" tabindex="0" onclick="switchSession(&#39;race&#39;)" class="py-gutter-sm px-gutter-xs border-b-2 border-dark-primary text-dark-primary font-label text-label-sm uppercase text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">RACE</span>
+          </button>
+        </div>
+
+        <!-- PANEL: RACE -->
+        <div role="tabpanel" id="panel-race" aria-labelledby="tab-race" tabindex="0" data-component-id="table-standard" data-component-type="table" data-component-variant="compact">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant"><span data-design-text-token="label-sm">POS</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant"><span data-design-text-token="label-sm">DRIVER</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant text-right"><span data-design-text-token="label-sm">TIME / GAP</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant text-right"><span data-design-text-token="label-sm">PTS</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline-variant">
+              <tr class="bg-dark-surface-container-lowest">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-primary tabular-nums"><span data-design-text-token="mono-sm">P1</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-1 h-3.5 bg-channel-mclaren inline-block shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Norris <span class="text-dark-on-surface-variant">MCL</span></span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1:26:14.802</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-primary text-right tabular-nums"><span data-design-text-token="mono-sm">25</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P2</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-1 h-3.5 bg-channel-mercedes inline-block shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Antonelli <span class="text-dark-on-surface-variant">MER</span></span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+2.418</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">18</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P3</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-1 h-3.5 bg-channel-ferrari inline-block shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Hamilton <span class="text-dark-on-surface-variant">FER</span></span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+5.910</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">15</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P4</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-1 h-3.5 bg-channel-ferrari inline-block shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Leclerc <span class="text-dark-on-surface-variant">FER</span></span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+9.144</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">12</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P5</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-1 h-3.5 bg-channel-mclaren inline-block shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Piastri <span class="text-dark-on-surface-variant">MCL</span></span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+14.302</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">10</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P6</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-1 h-3.5 bg-channel-mercedes inline-block shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Russell <span class="text-dark-on-surface-variant">MER</span></span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+19.885</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">8</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P7</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-1 h-3.5 bg-channel-redbull inline-block shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Verstappen <span class="text-dark-on-surface-variant">RBR</span></span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+24.611</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">6</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P8</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-1 h-3.5 bg-channel-williams inline-block shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Sainz <span class="text-dark-on-surface-variant">WIL</span></span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+31.409</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">4</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PANEL: QUALIFYING -->
+        <div role="tabpanel" id="panel-quali" aria-labelledby="tab-quali" tabindex="0" hidden data-component-id="table-standard" data-component-type="table" data-component-variant="compact">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant"><span data-design-text-token="label-sm">POS</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant"><span data-design-text-token="label-sm">DRIVER</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant text-right"><span data-design-text-token="label-sm">Q3 TIME</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline-variant">
+              <tr class="bg-dark-surface-container-lowest">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-primary tabular-nums"><span data-design-text-token="mono-sm">P1</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-mclaren inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Norris <span class="text-dark-on-surface-variant">MCL</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1:25.814</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P2</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-ferrari inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Hamilton <span class="text-dark-on-surface-variant">FER</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+0.041</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P3</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-mercedes inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Antonelli <span class="text-dark-on-surface-variant">MER</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+0.118</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P4</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-ferrari inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Leclerc <span class="text-dark-on-surface-variant">FER</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+0.196</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P5</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-mclaren inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Piastri <span class="text-dark-on-surface-variant">MCL</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+0.284</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PANEL: SPRINT -->
+        <div role="tabpanel" id="panel-sprint" aria-labelledby="tab-sprint" tabindex="0" hidden data-component-id="table-standard" data-component-type="table" data-component-variant="compact">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant"><span data-design-text-token="label-sm">POS</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant"><span data-design-text-token="label-sm">DRIVER</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant text-right"><span data-design-text-token="label-sm">TIME / GAP</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant text-right"><span data-design-text-token="label-sm">PTS</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline-variant">
+              <tr class="bg-dark-surface-container-lowest">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-primary tabular-nums"><span data-design-text-token="mono-sm">P1</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-mercedes inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Antonelli <span class="text-dark-on-surface-variant">MER</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">25:11.409</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-primary text-right tabular-nums"><span data-design-text-token="mono-sm">8</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P2</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-mclaren inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Norris <span class="text-dark-on-surface-variant">MCL</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+0.812</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">7</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P3</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-ferrari inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Hamilton <span class="text-dark-on-surface-variant">FER</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+1.945</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">6</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PANEL: FP1 -->
+        <div role="tabpanel" id="panel-fp1" aria-labelledby="tab-fp1" tabindex="0" hidden data-component-id="table-standard" data-component-type="table" data-component-variant="compact">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant"><span data-design-text-token="label-sm">POS</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant"><span data-design-text-token="label-sm">DRIVER</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-dark-on-surface-variant text-right"><span data-design-text-token="label-sm">BEST LAP</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline-variant">
+              <tr class="bg-dark-surface-container-lowest">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-primary tabular-nums"><span data-design-text-token="mono-sm">P1</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-ferrari inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Hamilton <span class="text-dark-on-surface-variant">FER</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1:27.402</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P2</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-mclaren inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Norris <span class="text-dark-on-surface-variant">MCL</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+0.089</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">P3</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface"><div class="flex items-center gap-gutter-sm"><span class="w-1 h-3.5 bg-channel-mercedes inline-block" aria-hidden="true"></span><span data-design-text-token="body-sm">Antonelli <span class="text-dark-on-surface-variant">MER</span></span></div></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">+0.154</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODULE 2: CIRCUIT MAP, LENGTH & LAP RECORD -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container-low border border-dark-outline-variant rounded overflow-hidden">
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container border-b border-dark-outline-variant">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">SILVERSTONE CIRCUIT</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">52 LAPS</span>
+        </header>
+
+        <div class="p-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+          <!-- Silverstone 3-Sector Map -->
+          <div class="col-span-5 flex flex-col items-center justify-center bg-dark-surface-container-lowest border border-dark-outline-variant rounded-sm p-gutter-xs">
+            <svg viewBox="0 0 140 100" class="w-full h-24" role="img" aria-label="Silverstone circuit map split into 3 sectors">
+              <line x1="0" y1="25" x2="140" y2="25" class="stroke-dark-outline-variant" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.45"></line>
+              <line x1="0" y1="50" x2="140" y2="50" class="stroke-dark-outline-variant" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.45"></line>
+              <line x1="0" y1="75" x2="140" y2="75" class="stroke-dark-outline-variant" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.45"></line>
+              <line x1="35" y1="0" x2="35" y2="100" class="stroke-dark-outline-variant" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.45"></line>
+              <line x1="70" y1="0" x2="70" y2="100" class="stroke-dark-outline-variant" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.45"></line>
+              <line x1="105" y1="0" x2="105" y2="100" class="stroke-dark-outline-variant" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.45"></line>
+
+              <!-- Sector 1: Abbey -> Farm -> Village -> The Loop -> Wellington Straight -->
+              <path d="M 46 82 L 78 82 L 90 66 L 76 58 L 88 46 L 44 24" fill="none" class="stroke-channel-sector-1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+              <!-- Sector 2: Brooklands -> Luffield -> Copse -> Maggotts -> Becketts -->
+              <path d="M 44 24 C 34 19 26 26 32 35 L 44 40 L 66 20 L 106 16 C 118 16 122 26 112 34 L 100 40 L 114 48" fill="none" class="stroke-channel-sector-2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+              <!-- Sector 3: Hangar Straight -> Stowe -> Vale -> Club -->
+              <path d="M 114 48 L 112 76 C 112 84 102 86 94 82 L 46 82" fill="none" class="stroke-channel-sector-3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+              <line x1="62" y1="78" x2="62" y2="86" class="stroke-dark-on-surface" stroke-width="1.5"></line>
+            </svg>
+            <div class="w-full flex items-center justify-between px-gutter-xs pt-gutter-2xs border-t border-dark-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-channel-sector-1">S1</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-channel-sector-2">S2</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-channel-sector-3">S3</span>
+            </div>
+          </div>
+
+          <!-- Circuit Specs: Length, Lap Record, Holder -->
+          <div class="col-span-7 flex flex-col gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-dark-on-surface-variant">LENGTH</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">5.891 km</span>
+            </div>
+            <div class="pt-gutter-xs border-t border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-dark-on-surface-variant">LAP RECORD</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">1:27.097</span>
+            </div>
+            <div class="pt-gutter-xs border-t border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-dark-on-surface-variant">RECORD HOLDER</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">M. Verstappen <span class="text-dark-on-surface-variant">2020</span></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Bottom Tab Bar: Home, Standings, Calendar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="sticky bottom-0 z-40 w-full bg-dark-surface-container border-t border-dark-outline-variant">
+      <div role="tablist" aria-label="Primary navigation" class="grid grid-cols-3">
+        <button role="tab" id="tab-home" aria-selected="false" aria-controls="panel-home" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-sm border-t-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">speed</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Home</span>
+        </button>
+        <button role="tab" id="tab-standings" aria-selected="false" aria-controls="panel-standings" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-sm border-t-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Standings</span>
+        </button>
+        <button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-sm border-t-2 border-dark-primary text-dark-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Calendar</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    function switchSession(session) {
+      const sessions = ['fp1', 'sprint', 'quali', 'race'];
+      sessions.forEach((s) => {
+        const active = s === session;
+        const tab = document.getElementById('tab-' + s);
+        const panel = document.getElementById('panel-' + s);
+        if (!tab || !panel) return;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tab.classList.toggle('border-dark-primary', active);
+        tab.classList.toggle('text-dark-primary', active);
+        tab.classList.toggle('border-transparent', !active);
+        tab.classList.toggle('text-dark-on-surface-variant', !active);
+        panel.hidden = !active;
+      });
+    }
+  </script>
+
+
+
+</body></html>

@@ -4,7 +4,8 @@ import { queries } from '../api/openf1'
 import type { Driver, SessionResult } from '../api/types'
 import { useQuery } from '../api/useQuery'
 import { isFinal, type WeekendSession } from '../data/calendar'
-import { fmtDuration, fmtGap, fmtPoints, teamColour } from '../lib/format'
+import { fmtDuration, fmtGap, fmtPoints, surname, teamCode, teamColour } from '../lib/format'
+import { Stripe } from './Panel'
 import { QueryStatus } from './Status'
 import './Results.css'
 
@@ -15,7 +16,7 @@ function statusLabel(r: SessionResult): string {
   if (r.dsq) return 'DSQ'
   if (r.dns) return 'DNS'
   if (r.dnf) return 'DNF'
-  return r.position != null ? String(r.position) : 'NC'
+  return r.position != null ? `P${r.position}` : 'NC'
 }
 
 function sortRows(rows: SessionResult[]): SessionResult[] {
@@ -23,22 +24,16 @@ function sortRows(rows: SessionResult[]): SessionResult[] {
   return [...rows].sort((a, b) => rank(a) - rank(b) || (b.number_of_laps ?? 0) - (a.number_of_laps ?? 0))
 }
 
-function lastName(d: Driver | undefined, number: number): string {
-  if (!d) return `#${number}`
-  const n = d.last_name || d.full_name
-  return n.charAt(0) + n.slice(1).toLowerCase()
-}
-
 function DriverCell({ d, number }: { d: Driver | undefined; number: number }) {
   return (
     <td>
-      <div className="res__driver">
-        <span className="swatch" style={{ background: teamColour(d?.team_colour) }} aria-hidden="true" />
-        <span className="res__name">
-          <b>{lastName(d, number)}</b>
-          {d?.team_name && <small>{d.team_name}</small>}
+      <span className="who">
+        <Stripe colour={teamColour(d?.team_colour)} />
+        <span className="who__name">
+          {d ? surname(d.last_name || d.full_name) : `#${number}`}{' '}
+          <span className="who__code">{teamCode(d?.team_name)}</span>
         </span>
-      </div>
+      </span>
     </td>
   )
 }
@@ -62,7 +57,7 @@ export function Results({ session }: { session: WeekendSession }) {
   const rows = sortRows(results.data ?? [])
   if (!rows.length) {
     return (
-      <p className="res__empty">
+      <p className="empty">
         {session.state === 'live' ? 'Session in progress. Results appear when it ends.' : 'No results published yet.'}
       </p>
     )
@@ -73,65 +68,63 @@ export function Results({ session }: { session: WeekendSession }) {
   return (
     <>
       <QueryStatus state={results} what="the result" />
-      <table className={`res${quali ? ' res--quali' : ''}`}>
+      <table className={`table res${quali ? ' res--quali' : ''}`}>
         <thead>
           {practice ? (
             <tr>
               <th scope="col">Pos</th>
               <th scope="col">Driver</th>
-              <th scope="col">Laps</th>
-              <th scope="col">Best</th>
-              <th scope="col">Gap</th>
+              <th scope="col" className="num">Laps</th>
+              <th scope="col" className="num">Best</th>
+              <th scope="col" className="num">Gap</th>
             </tr>
           ) : quali ? (
             <tr>
               <th scope="col">Pos</th>
               <th scope="col">Driver</th>
-              <th scope="col">Q1</th>
-              <th scope="col">Q2</th>
-              <th scope="col">Q3</th>
+              <th scope="col" className="num">Q1</th>
+              <th scope="col" className="num">Q2</th>
+              <th scope="col" className="num">Q3</th>
             </tr>
           ) : (
             <tr>
               <th scope="col">Pos</th>
               <th scope="col">Driver</th>
-              <th scope="col">Laps</th>
-              <th scope="col">Time</th>
-              <th scope="col">Pts</th>
+              <th scope="col" className="num">Time / Gap</th>
+              <th scope="col" className="num">Pts</th>
             </tr>
           )}
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.driver_number} className={out(r) ? 'is-out' : undefined}>
-              <td className="res__pos">{statusLabel(r)}</td>
+            <tr key={r.driver_number} className={out(r) ? 'is-out' : r.position === 1 ? 'is-lead' : undefined}>
+              <td className="pos">{statusLabel(r)}</td>
               <DriverCell d={byNumber.get(r.driver_number)} number={r.driver_number} />
               {practice ? (
                 <>
-                  <td className="res__num">{r.number_of_laps ?? '—'}</td>
-                  <td className="res__num">{fmtDuration(at(r.duration, 0) as number | null)}</td>
-                  <td className="res__num">{r.position === 1 ? '' : fmtGap(at(r.gap_to_leader, 0))}</td>
+                  <td className="num dim">{r.number_of_laps ?? '—'}</td>
+                  <td className="num">{fmtDuration(at(r.duration, 0) as number | null)}</td>
+                  <td className="num dim">{r.position === 1 ? '' : fmtGap(at(r.gap_to_leader, 0))}</td>
                 </>
               ) : quali ? (
                 [0, 1, 2].map((i) => {
                   const t = at(r.duration, i)
                   return (
-                    <td key={i} className="res__num">
+                    <td key={i} className={`num${i === 2 ? '' : ' dim'}`}>
                       {t == null ? '—' : fmtDuration(t)}
                     </td>
                   )
                 })
               ) : (
                 <>
-                  <td className="res__num">{r.number_of_laps ?? '—'}</td>
-                  <td className="res__num">
+                  <td className={`num${r.position === 1 ? '' : ' dim'}`}>
                     {out(r)
                       ? ''
                       : r.position === 1
                         ? fmtDuration(at(r.duration, 0) as number | null)
                         : fmtGap(at(r.gap_to_leader, 0))}
                   </td>
-                  <td className="res__num res__pts">{r.points ? fmtPoints(r.points) : ''}</td>
+                  <td className="num lead">{r.points ? fmtPoints(r.points) : ''}</td>
                 </>
               )}
             </tr>

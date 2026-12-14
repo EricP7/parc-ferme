@@ -80,3 +80,17 @@ export interface Driver {
   team_colour: string | null
   headshot_url: string | null
 }
+
+/** One lap of one driver (OpenF1 `laps`). */
+export interface Lap {
+  session_key: number
+  driver_number: number
+  lap_number: number
+  date_start: string | null
+  /** Seconds; null for laps without a full timing (out-laps, aborted laps). */
+  lap_duration: number | null
+  duration_sector_1: number | null
+  duration_sector_2: number | null
+  duration_sector_3: number | null
+  is_pit_out_lap: boolean
+}

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#161719"/>
-  <!-- A pit board: label slots, one white plate, one yellow plate, on its pole. -->
-  <rect x="96" y="104" width="320" height="248" rx="18" fill="#26282c"/>
-  <rect x="120" y="128" width="64" height="84" rx="8" fill="#3a3d42"/>
-  <rect x="196" y="128" width="196" height="84" rx="8" fill="#f2f2ee"/>
-  <rect x="120" y="226" width="64" height="102" rx="8" fill="#3a3d42"/>
-  <rect x="196" y="226" width="196" height="102" rx="8" fill="#ffd000"/>
-  <rect x="240" y="352" width="32" height="96" fill="#26282c"/>
+  <rect width="512" height="512" fill="#111318"/>
+  <!-- A telemetry panel: header strip, dashed grid, two traces; the lead trace in amber. -->
+  <rect x="72" y="112" width="368" height="288" rx="14" fill="#1a1b21" stroke="#34373f" stroke-width="6"/>
+  <path d="M75 170h362" stroke="#34373f" stroke-width="6"/>
+  <circle cx="112" cy="141" r="11" fill="#22c55e"/>
+  <path d="M104 236h304M104 300h304M104 364h304" stroke="#34373f" stroke-width="4" stroke-dasharray="10 12"/>
+  <path d="M104 352 L160 318 L210 330 L262 268 L314 282 L366 222 L408 214" fill="none" stroke="#00d2be" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104 330 L160 296 L210 304 L262 236 L314 246 L366 200 L408 190" fill="none" stroke="#ffba43" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

@@ -7,6 +7,7 @@ import type {
   ChampionshipDriver,
   ChampionshipTeam,
   Driver,
+  Lap,
   Meeting,
   Session,
   SessionResult,
@@ -99,6 +100,10 @@ export const queries = {
       { team_name: teamName, 'meeting_key>=': firstMeeting, 'meeting_key<=': lastMeeting },
       seasonMaxAge(year),
     ),
+
+  /** Every lap of one driver in one session. */
+  laps: (sessionKey: number, driverNumber: number, final: boolean) =>
+    query<Lap[]>('laps', { session_key: sessionKey, driver_number: driverNumber }, final ? FOREVER : MINUTE * 10),
 
   drivers: (sessionKey: number) =>
     query<Driver[]>('drivers', { session_key: sessionKey }, FOREVER),

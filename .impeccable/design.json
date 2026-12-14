@@ -1,748 +1,917 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T07:41:47+00:00",
+  "generatedAt": "2026-12-14T09:58:16+00:00",
   "title": "Design System: Parc Fermé",
   "extensions": {
     "colorMeta": {
-      "pit-wall": {
+      "ground": {
         "role": "neutral",
-        "displayName": "Pit-Wall Grey",
-        "canonical": "#e6e7e3",
-        "theme": "light",
+        "displayName": "Ground",
+        "canonical": "#111318",
+        "theme": "dark",
+        "purpose": "Page ground.",
         "tonalRamp": [
-          "#272824",
-          "#45473d",
-          "#626657",
-          "#7f8471",
-          "#9a9e8e",
-          "#b5b8ad",
-          "#d3d5ce",
-          "#f3f3f2"
+          "#0b0b0c",
+          "#242528",
+          "#404247",
+          "#5f6167",
+          "#7f8289",
+          "#a2a5ab",
+          "#c7c9ce",
+          "#eeeef0"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "#0c0e13",
+        "theme": "dark",
+        "purpose": "Recessed data surfaces: table heads, chart and map wells, leading row, podium floor.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404247",
+          "#5e6168",
+          "#7f8289",
+          "#a2a5ab",
+          "#c7c9ce",
+          "#eeeef0"
         ]
       },
       "panel": {
         "role": "neutral",
         "displayName": "Panel",
-        "canonical": "#f7f7f4",
-        "theme": "light",
+        "canonical": "#1a1b21",
+        "theme": "dark",
+        "purpose": "Panel body.",
         "tonalRamp": [
-          "#2a2a23",
-          "#4d4d38",
-          "#6d6d4f",
-          "#8e8e67",
-          "#a7a786",
-          "#bfbfa6",
-          "#d8d8ca",
-          "#f3f3f1"
+          "#0b0b0c",
+          "#242529",
+          "#404247",
+          "#5f6168",
+          "#808289",
+          "#a3a4ab",
+          "#c8c9ce",
+          "#eeeef0"
         ]
       },
-      "line": {
+      "panel-head": {
         "role": "neutral",
-        "displayName": "Line",
-        "canonical": "#c9cbc5",
-        "theme": "light",
+        "displayName": "Panel Head",
+        "canonical": "#1e2025",
+        "theme": "dark",
+        "purpose": "Header strips, app header, tab bars, hover.",
         "tonalRamp": [
-          "#272825",
-          "#44463f",
-          "#606359",
-          "#7d8174",
-          "#989c91",
-          "#b4b7ae",
-          "#d2d4cf",
-          "#f2f3f2"
+          "#0b0b0c",
+          "#242528",
+          "#404247",
+          "#5f6167",
+          "#808288",
+          "#a3a5ab",
+          "#c7c9cd",
+          "#eeeef0"
         ]
       },
-      "line-soft": {
+      "raise": {
         "role": "neutral",
-        "displayName": "Line Soft",
-        "canonical": "#dcddd8",
-        "theme": "light",
+        "displayName": "Raise",
+        "canonical": "#282a2f",
+        "theme": "dark",
+        "purpose": "Pressed rows and controls.",
         "tonalRamp": [
-          "#272825",
-          "#45473e",
-          "#626558",
-          "#7f8372",
-          "#9b9e8f",
-          "#b6b8ad",
-          "#d3d4ce",
-          "#f3f3f2"
+          "#0b0b0c",
+          "#242528",
+          "#404247",
+          "#5f6167",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#eeeef0"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Track",
+        "canonical": "#33353a",
+        "theme": "dark",
+        "purpose": "Empty bar tracks, skeletons.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404246",
+          "#5f6167",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#eeeef0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#34373f",
+        "theme": "dark",
+        "purpose": "Every 1px border and divider.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3f4249",
+          "#5e616a",
+          "#7f828b",
+          "#a2a5ad",
+          "#c7c9cf",
+          "#edeef1"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#141517",
-        "theme": "light",
+        "canonical": "#e2e2e9",
+        "theme": "dark",
+        "purpose": "Primary text.",
         "tonalRamp": [
-          "#252628",
-          "#3e4147",
-          "#585c65",
-          "#727883",
-          "#8f949e",
-          "#adb1b8",
-          "#ced0d4",
-          "#f2f2f3"
+          "#0b0b0c",
+          "#252528",
+          "#414146",
+          "#616066",
+          "#828288",
+          "#a4a4aa",
+          "#c9c9cd",
+          "#eeeef0"
         ]
       },
       "ink-2": {
         "role": "neutral",
         "displayName": "Ink 2",
-        "canonical": "#4d5157",
-        "theme": "light",
+        "canonical": "#aaabb1",
+        "theme": "dark",
+        "purpose": "Labels, codes, secondary values.",
         "tonalRamp": [
-          "#252628",
-          "#3e4146",
-          "#595d64",
-          "#737982",
-          "#90959d",
-          "#aeb2b7",
-          "#ced1d4",
-          "#f2f2f3"
+          "#0b0b0c",
+          "#242528",
+          "#414246",
+          "#606166",
+          "#818287",
+          "#a4a5aa",
+          "#c8c9cd",
+          "#eeeef0"
         ]
       },
       "ink-3": {
         "role": "neutral",
         "displayName": "Ink 3",
-        "canonical": "#7b7f86",
-        "theme": "light",
+        "canonical": "#8f9097",
+        "theme": "dark",
+        "purpose": "Completed or cancelled rows, idle dot.",
         "tonalRamp": [
-          "#252627",
-          "#3f4245",
-          "#5a5d62",
-          "#757980",
-          "#92959b",
-          "#afb2b6",
-          "#cfd1d3",
-          "#f2f2f3"
+          "#0b0b0c",
+          "#242528",
+          "#414247",
+          "#606167",
+          "#818289",
+          "#a4a4ab",
+          "#c8c9cd",
+          "#eeeef0"
         ]
       },
-      "board": {
+      "amber": {
         "role": "primary",
-        "displayName": "Board Black",
-        "canonical": "#161719",
-        "theme": "light",
+        "displayName": "Signal Amber",
+        "canonical": "#ffba43",
+        "theme": "dark",
+        "purpose": "Next / now / selected / leader only.",
         "tonalRamp": [
-          "#252628",
-          "#3e4147",
-          "#585c64",
-          "#737882",
-          "#90949d",
-          "#aeb1b7",
-          "#ced0d4",
-          "#f2f2f3"
+          "#140800",
+          "#3d1b00",
+          "#673400",
+          "#8f5100",
+          "#b37300",
+          "#d29936",
+          "#ecc283",
+          "#fdecd3"
         ]
       },
-      "board-2": {
+      "amber-ink": {
         "role": "primary",
-        "displayName": "Board Slot",
-        "canonical": "#26282c",
-        "theme": "light",
+        "displayName": "Amber Ink",
+        "canonical": "#432c00",
+        "theme": "dark",
+        "purpose": "Text on an amber fill.",
         "tonalRamp": [
-          "#252628",
-          "#3d4147",
-          "#575c65",
-          "#717783",
-          "#8f949e",
-          "#adb1b8",
-          "#ced0d4",
-          "#f2f2f3"
+          "#0f0a04",
+          "#30220c",
+          "#533e1d",
+          "#765d35",
+          "#987e56",
+          "#b9a17e",
+          "#d8c6ac",
+          "#f5ede3"
         ]
       },
-      "board-line": {
-        "role": "primary",
-        "displayName": "Board Rule",
-        "canonical": "#34373c",
-        "theme": "light",
+      "live-green": {
+        "role": "data",
+        "displayName": "Live Green",
+        "canonical": "#22c55e",
+        "theme": "dark",
+        "purpose": "Live dot and places gained.",
         "tonalRamp": [
-          "#252628",
-          "#3e4147",
-          "#585d65",
-          "#727883",
-          "#8f959e",
-          "#adb1b8",
-          "#ced0d4",
-          "#f2f2f3"
+          "#001002",
+          "#003300",
+          "#005700",
+          "#007c12",
+          "#009f3b",
+          "#47c169",
+          "#90df9f",
+          "#d9f8de"
         ]
       },
-      "board-ink": {
-        "role": "primary",
-        "displayName": "Board Ink",
-        "canonical": "#f2f2ee",
-        "theme": "light",
+      "down-red": {
+        "role": "data",
+        "displayName": "Down Red",
+        "canonical": "#ff6b5e",
+        "theme": "dark",
+        "purpose": "Places lost, retirements, cancelled notes, error edge.",
         "tonalRamp": [
-          "#292923",
-          "#4b4b39",
-          "#6b6b52",
-          "#8b8b6a",
-          "#a4a489",
-          "#bdbda8",
-          "#d7d7cb",
-          "#f3f3f1"
+          "#1b0302",
+          "#4f0000",
+          "#820004",
+          "#b1201e",
+          "#d94b41",
+          "#f8796c",
+          "#ffaca0",
+          "#ffe4de"
         ]
       },
-      "board-ink-2": {
-        "role": "primary",
-        "displayName": "Board Ink Muted",
-        "canonical": "#a9acb2",
-        "theme": "light",
+      "podium-silver": {
+        "role": "data",
+        "displayName": "Podium Silver",
+        "canonical": "#c0c6ce",
+        "theme": "dark",
+        "purpose": "P2 podium edge.",
         "tonalRamp": [
-          "#252628",
-          "#3f4146",
-          "#595d64",
-          "#747881",
-          "#91959c",
-          "#aeb1b7",
-          "#cfd0d4",
-          "#f2f2f3"
+          "#0a0b0d",
+          "#222529",
+          "#3e4248",
+          "#5c6269",
+          "#7d838a",
+          "#a0a5ac",
+          "#c6c9ce",
+          "#edeef1"
         ]
       },
-      "tabbar": {
-        "role": "primary",
-        "displayName": "Tabbar Black",
-        "canonical": "#0f1012",
-        "theme": "light",
+      "podium-bronze": {
+        "role": "data",
+        "displayName": "Podium Bronze",
+        "canonical": "#cd7f32",
+        "theme": "dark",
+        "purpose": "P3 podium edge.",
         "tonalRamp": [
-          "#242628",
-          "#3c4048",
-          "#565b67",
-          "#6f7786",
-          "#8d93a0",
-          "#acb0b9",
-          "#cdd0d5",
-          "#f2f2f3"
+          "#150800",
+          "#401800",
+          "#6b2f00",
+          "#944c00",
+          "#b96d1d",
+          "#d89457",
+          "#f0be93",
+          "#ffead9"
         ]
       },
-      "enamel": {
-        "role": "primary",
-        "displayName": "Enamel",
-        "canonical": "#f2f2ee",
-        "theme": "light",
+      "sector-1": {
+        "role": "data",
+        "displayName": "Sector 1",
+        "canonical": "#22c55e",
+        "theme": "dark",
+        "purpose": "Circuit-map sector 1.",
         "tonalRamp": [
-          "#292923",
-          "#4b4b39",
-          "#6b6b52",
-          "#8b8b6a",
-          "#a4a489",
-          "#bdbda8",
-          "#d7d7cb",
-          "#f3f3f1"
-        ]
-      },
-      "enamel-ink": {
-        "role": "primary",
-        "displayName": "Enamel Ink",
-        "canonical": "#141517",
-        "theme": "light",
-        "tonalRamp": [
-          "#252628",
-          "#3e4147",
-          "#585c65",
-          "#727883",
-          "#8f949e",
-          "#adb1b8",
-          "#ced0d4",
-          "#f2f2f3"
-        ]
-      },
-      "signal-yellow": {
-        "role": "secondary",
-        "displayName": "Signal Yellow",
-        "canonical": "#ffd000",
-        "theme": "light",
-        "tonalRamp": [
-          "#3d350f",
-          "#856c00",
-          "#bd9a00",
-          "#f5c800",
-          "#ffd82e",
-          "#ffe366",
-          "#ffeea3",
-          "#faf7eb"
-        ]
-      },
-      "signal-yellow-ink": {
-        "role": "secondary",
-        "displayName": "Signal Yellow Ink",
-        "canonical": "#141517",
-        "theme": "light",
-        "tonalRamp": [
-          "#252628",
-          "#3e4147",
-          "#585c65",
-          "#727883",
-          "#8f949e",
-          "#adb1b8",
-          "#ced0d4",
-          "#f2f2f3"
-        ]
-      },
-      "up": {
-        "role": "neutral",
-        "displayName": "Up",
-        "canonical": "#13804a",
-        "theme": "light",
-        "tonalRamp": [
-          "#153726",
-          "#117343",
-          "#18a45f",
-          "#20d57b",
-          "#49e497",
-          "#7aebb3",
-          "#aff3d1",
-          "#edf8f2"
-        ]
-      },
-      "down": {
-        "role": "neutral",
-        "displayName": "Down",
-        "canonical": "#c23a2b",
-        "theme": "light",
-        "tonalRamp": [
-          "#351b18",
-          "#6d2018",
-          "#9a2e22",
-          "#c83c2c",
-          "#d96154",
-          "#e38b82",
-          "#eebab4",
-          "#f7eeed"
+          "#001002",
+          "#003300",
+          "#005700",
+          "#007c12",
+          "#009f3b",
+          "#47c169",
+          "#90df9f",
+          "#d9f8de"
         ]
       },
       "sector-2": {
-        "role": "neutral",
-        "displayName": "Sector 2 Grey",
-        "canonical": "#8f9399",
-        "theme": "light",
+        "role": "data",
+        "displayName": "Sector 2",
+        "canonical": "#ffba43",
+        "theme": "dark",
+        "purpose": "Circuit-map sector 2.",
         "tonalRamp": [
-          "#252627",
-          "#3f4245",
-          "#5a5d63",
-          "#757980",
-          "#92959b",
-          "#afb2b6",
-          "#cfd1d3",
-          "#f2f2f3"
+          "#140800",
+          "#3d1b00",
+          "#673400",
+          "#8f5100",
+          "#b37300",
+          "#d29936",
+          "#ecc283",
+          "#fdecd3"
         ]
       },
       "sector-3": {
+        "role": "data",
+        "displayName": "Sector 3",
+        "canonical": "#d25afd",
+        "theme": "dark",
+        "purpose": "Circuit-map sector 3.",
+        "tonalRamp": [
+          "#15021c",
+          "#3f0054",
+          "#6a008a",
+          "#9301ba",
+          "#b740e0",
+          "#d773fc",
+          "#efa9ff",
+          "#ffe3ff"
+        ]
+      },
+      "light-ground": {
         "role": "neutral",
-        "displayName": "Sector 3 Grey",
-        "canonical": "#565a61",
+        "displayName": "Ground (light)",
+        "canonical": "#f9f9ff",
         "theme": "light",
+        "purpose": "Page ground.",
         "tonalRamp": [
-          "#252628",
-          "#3e4146",
-          "#595d64",
-          "#737882",
-          "#90959d",
-          "#aeb1b7",
-          "#ced0d4",
-          "#f2f2f3"
+          "#0b0b0c",
+          "#252527",
+          "#414146",
+          "#616166",
+          "#828287",
+          "#a4a4a9",
+          "#c9c9cc",
+          "#eeeef0"
         ]
       },
-      "night-ground": {
+      "light-well": {
         "role": "neutral",
-        "displayName": "Night Ground",
-        "canonical": "#0d0e10",
-        "theme": "dark",
+        "displayName": "Well (light)",
+        "canonical": "#ffffff",
+        "theme": "light",
+        "purpose": "Recessed data surfaces: table heads, chart and map wells, leading row, podium floor.",
         "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "light-panel": {
+        "role": "neutral",
+        "displayName": "Panel (light)",
+        "canonical": "#f3f3fa",
+        "theme": "light",
+        "purpose": "Panel body.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252528",
+          "#414146",
+          "#616166",
+          "#828288",
+          "#a4a4aa",
+          "#c9c9cd",
+          "#eeeef0"
+        ]
+      },
+      "light-panel-head": {
+        "role": "neutral",
+        "displayName": "Panel Head (light)",
+        "canonical": "#ededf4",
+        "theme": "light",
+        "purpose": "Header strips, app header, tab bars, hover.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252528",
+          "#414146",
+          "#616166",
+          "#828288",
+          "#a4a4aa",
+          "#c9c9cd",
+          "#eeeef0"
+        ]
+      },
+      "light-raise": {
+        "role": "neutral",
+        "displayName": "Raise (light)",
+        "canonical": "#e8e7ef",
+        "theme": "light",
+        "purpose": "Pressed rows and controls.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252428",
+          "#424147",
+          "#616067",
+          "#828188",
+          "#a5a4aa",
+          "#c9c8cd",
+          "#eeeef0"
+        ]
+      },
+      "light-track": {
+        "role": "neutral",
+        "displayName": "Track (light)",
+        "canonical": "#e2e2e9",
+        "theme": "light",
+        "purpose": "Empty bar tracks, skeletons.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252528",
+          "#414146",
+          "#616066",
+          "#828288",
+          "#a4a4aa",
+          "#c9c9cd",
+          "#eeeef0"
+        ]
+      },
+      "light-rule": {
+        "role": "neutral",
+        "displayName": "Rule (light)",
+        "canonical": "#c6c6cd",
+        "theme": "light",
+        "purpose": "Every 1px border and divider.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252528",
+          "#414146",
+          "#606067",
+          "#828288",
+          "#a4a4aa",
+          "#c9c9cd",
+          "#eeeef0"
+        ]
+      },
+      "light-ink": {
+        "role": "neutral",
+        "displayName": "Ink (light)",
+        "canonical": "#1a1b21",
+        "theme": "light",
+        "purpose": "Primary text.",
+        "tonalRamp": [
+          "#0b0b0c",
           "#242529",
-          "#3b4049",
-          "#555b68",
-          "#6e7687",
-          "#8c93a1",
-          "#abb0ba",
-          "#ccd0d6",
-          "#f1f2f3"
+          "#404247",
+          "#5f6168",
+          "#808289",
+          "#a3a4ab",
+          "#c8c9ce",
+          "#eeeef0"
         ]
       },
-      "night-panel": {
+      "light-ink-2": {
         "role": "neutral",
-        "displayName": "Night Panel",
-        "canonical": "#17181b",
-        "theme": "dark",
+        "displayName": "Ink 2 (light)",
+        "canonical": "#45474c",
+        "theme": "light",
+        "purpose": "Labels, codes, secondary values.",
         "tonalRamp": [
+          "#0b0b0c",
           "#242528",
-          "#3d4048",
-          "#575b66",
-          "#717684",
-          "#8e929f",
-          "#acafb9",
-          "#cdcfd5",
-          "#f2f2f3"
+          "#404246",
+          "#5f6166",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#eeeef0"
         ]
       },
-      "night-line": {
+      "light-ink-3": {
         "role": "neutral",
-        "displayName": "Night Line",
-        "canonical": "#2c2e33",
-        "theme": "dark",
+        "displayName": "Ink 3 (light)",
+        "canonical": "#75777d",
+        "theme": "light",
+        "purpose": "Completed or cancelled rows, idle dot.",
         "tonalRamp": [
-          "#252628",
-          "#3d4047",
-          "#575b65",
-          "#717783",
-          "#8f939e",
-          "#adb0b8",
-          "#ced0d4",
-          "#f2f2f3"
+          "#0b0b0c",
+          "#242528",
+          "#404246",
+          "#5f6167",
+          "#808288",
+          "#a3a5aa",
+          "#c8c9cd",
+          "#eeeef0"
         ]
       },
-      "night-line-soft": {
-        "role": "neutral",
-        "displayName": "Night Line Soft",
-        "canonical": "#222428",
-        "theme": "dark",
-        "tonalRamp": [
-          "#242628",
-          "#3d4148",
-          "#575c66",
-          "#707784",
-          "#8e949f",
-          "#acb0b9",
-          "#cdd0d5",
-          "#f2f2f3"
-        ]
-      },
-      "night-ink": {
-        "role": "neutral",
-        "displayName": "Night Ink",
-        "canonical": "#efefeb",
-        "theme": "dark",
-        "tonalRamp": [
-          "#292924",
-          "#4a4a3b",
-          "#696954",
-          "#88886d",
-          "#a2a28b",
-          "#bbbbaa",
-          "#d6d6cc",
-          "#f3f3f1"
-        ]
-      },
-      "night-ink-2": {
-        "role": "neutral",
-        "displayName": "Night Ink 2",
-        "canonical": "#a9acb2",
-        "theme": "dark",
-        "tonalRamp": [
-          "#252628",
-          "#3f4146",
-          "#595d64",
-          "#747881",
-          "#91959c",
-          "#aeb1b7",
-          "#cfd0d4",
-          "#f2f2f3"
-        ]
-      },
-      "night-ink-3": {
-        "role": "neutral",
-        "displayName": "Night Ink 3",
-        "canonical": "#74787f",
-        "theme": "dark",
-        "tonalRamp": [
-          "#252627",
-          "#3f4145",
-          "#5a5d63",
-          "#757980",
-          "#92959b",
-          "#afb2b6",
-          "#cfd1d3",
-          "#f2f2f3"
-        ]
-      },
-      "night-board": {
+      "light-amber": {
         "role": "primary",
-        "displayName": "Night Board Black",
-        "canonical": "#1b1d20",
-        "theme": "dark",
+        "displayName": "Signal Amber (light)",
+        "canonical": "#805600",
+        "theme": "light",
+        "purpose": "Next / now / selected / leader only.",
         "tonalRamp": [
-          "#242628",
-          "#3d4148",
-          "#565d66",
-          "#707885",
-          "#8e959f",
-          "#acb1b9",
-          "#cdd0d5",
-          "#f2f2f3"
+          "#110a02",
+          "#362000",
+          "#5c3a00",
+          "#815808",
+          "#a57935",
+          "#c59e64",
+          "#e1c49c",
+          "#f9eddc"
         ]
       },
-      "night-board-2": {
+      "light-amber-fill": {
         "role": "primary",
-        "displayName": "Night Board Slot",
-        "canonical": "#2c2e33",
-        "theme": "dark",
+        "displayName": "Amber Fill (light)",
+        "canonical": "#ffb000",
+        "theme": "light",
+        "purpose": "Amber as a fill: bars, underlines, P1 podium edge.",
         "tonalRamp": [
-          "#252628",
-          "#3d4047",
-          "#575b65",
-          "#717783",
-          "#8f939e",
-          "#adb0b8",
-          "#ced0d4",
-          "#f2f2f3"
+          "#150800",
+          "#401900",
+          "#6b3000",
+          "#944d00",
+          "#b97000",
+          "#d89615",
+          "#f0c078",
+          "#ffebcf"
         ]
       },
-      "night-board-line": {
+      "light-amber-ink": {
         "role": "primary",
-        "displayName": "Night Board Rule",
-        "canonical": "#383b40",
-        "theme": "dark",
+        "displayName": "Amber Ink (light)",
+        "canonical": "#3b2700",
+        "theme": "light",
+        "purpose": "Text on an amber fill.",
         "tonalRamp": [
-          "#252628",
-          "#3e4147",
-          "#585d65",
-          "#727883",
-          "#8f959d",
-          "#adb1b8",
-          "#ced0d4",
-          "#f2f2f3"
+          "#0f0a05",
+          "#2f230f",
+          "#513f20",
+          "#735d39",
+          "#967f59",
+          "#b7a281",
+          "#d6c7af",
+          "#f4eee4"
         ]
       },
-      "night-tabbar": {
-        "role": "primary",
-        "displayName": "Night Tabbar Black",
-        "canonical": "#0a0b0c",
-        "theme": "dark",
+      "light-live-green": {
+        "role": "data",
+        "displayName": "Live Green (light)",
+        "canonical": "#16a34a",
+        "theme": "light",
+        "purpose": "Live dot and places gained.",
         "tonalRamp": [
-          "#242628",
-          "#3c4248",
-          "#565e67",
-          "#6f7a86",
-          "#8d96a0",
-          "#acb2b9",
-          "#cdd1d5",
-          "#f2f2f3"
+          "#001003",
+          "#003101",
+          "#005507",
+          "#007922",
+          "#0c9c45",
+          "#59be71",
+          "#98dda4",
+          "#dcf7df"
         ]
       },
-      "night-up": {
-        "role": "neutral",
-        "displayName": "Night Up",
-        "canonical": "#4cc98a",
-        "theme": "dark",
+      "light-up-green": {
+        "role": "data",
+        "displayName": "Up Green (light)",
+        "canonical": "#15803d",
+        "theme": "light",
+        "purpose": "Places gained.",
         "tonalRamp": [
-          "#1a3326",
-          "#1f6642",
-          "#2c915e",
-          "#39bc7a",
-          "#5ecf96",
-          "#89dcb2",
-          "#b8ead1",
-          "#eef6f2"
+          "#020f04",
+          "#00300b",
+          "#00521b",
+          "#017534",
+          "#399855",
+          "#6bba7d",
+          "#a2d9ac",
+          "#dff5e3"
         ]
       },
-      "night-down": {
-        "role": "neutral",
-        "displayName": "Night Down",
-        "canonical": "#ff7a6b",
-        "theme": "dark",
+      "light-down-red": {
+        "role": "data",
+        "displayName": "Down Red (light)",
+        "canonical": "#ba1a1a",
+        "theme": "light",
+        "purpose": "Places lost, retirements, cancelled notes, error edge.",
         "tonalRamp": [
-          "#3d140f",
-          "#850d00",
-          "#bd1300",
-          "#f51900",
-          "#ff432e",
-          "#ff7666",
-          "#ffada3",
-          "#faeceb"
+          "#1b0302",
+          "#500000",
+          "#850000",
+          "#b41617",
+          "#dd453c",
+          "#fc7669",
+          "#ffab9e",
+          "#ffe3dd"
+        ]
+      },
+      "light-podium-silver": {
+        "role": "data",
+        "displayName": "Podium Silver (light)",
+        "canonical": "#8e959e",
+        "theme": "light",
+        "purpose": "P2 podium edge.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#22252a",
+          "#3d4249",
+          "#5b626a",
+          "#7c838c",
+          "#9fa6ae",
+          "#c5cacf",
+          "#edeff1"
+        ]
+      },
+      "light-podium-bronze": {
+        "role": "data",
+        "displayName": "Podium Bronze (light)",
+        "canonical": "#b06a22",
+        "theme": "light",
+        "purpose": "P3 podium edge.",
+        "tonalRamp": [
+          "#140801",
+          "#3e1a00",
+          "#683100",
+          "#904e00",
+          "#b5702b",
+          "#d5955e",
+          "#eebf97",
+          "#feeada"
+        ]
+      },
+      "light-sector-1": {
+        "role": "data",
+        "displayName": "Sector 1 (light)",
+        "canonical": "#16a34a",
+        "theme": "light",
+        "purpose": "Circuit-map sector 1.",
+        "tonalRamp": [
+          "#001003",
+          "#003101",
+          "#005507",
+          "#007922",
+          "#0c9c45",
+          "#59be71",
+          "#98dda4",
+          "#dcf7df"
+        ]
+      },
+      "light-sector-2": {
+        "role": "data",
+        "displayName": "Sector 2 (light)",
+        "canonical": "#e09b00",
+        "theme": "light",
+        "purpose": "Circuit-map sector 2.",
+        "tonalRamp": [
+          "#140800",
+          "#3e1b00",
+          "#683300",
+          "#905000",
+          "#b47300",
+          "#d39932",
+          "#ecc181",
+          "#feecd2"
+        ]
+      },
+      "light-sector-3": {
+        "role": "data",
+        "displayName": "Sector 3 (light)",
+        "canonical": "#a63fd6",
+        "theme": "light",
+        "purpose": "Circuit-map sector 3.",
+        "tonalRamp": [
+          "#13031c",
+          "#3b0053",
+          "#640089",
+          "#8b1fb8",
+          "#af4bdf",
+          "#ce7afb",
+          "#e9aeff",
+          "#fce4ff"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Screen titles, next-race board name, circuit name, chart readout, driver/team name."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Race name on the race-detail board."
-      },
-      "plate-numeral-big": {
-        "displayName": "Plate Numeral Big",
-        "purpose": "The countdown or live value in a big 72px slot."
-      },
-      "plate-numeral": {
-        "displayName": "Plate Numeral",
-        "purpose": "Values in a standard 46px board slot."
+        "purpose": "Race name and driver/team name in a header panel; Metrophobic only here."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Section titles."
+        "purpose": "Round names on calendar cards, next race row, champions."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text; tabular figures globally."
+        "purpose": "Driver names in standings, calendar rows."
       },
-      "name": {
-        "displayName": "Name",
-        "purpose": "Driver or team name in a list row."
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Table cells, circuit and team sub-lines."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Meta lines, subheads, section links."
+        "purpose": "Uppercase panel labels, table heads, tabs, tab-bar labels, brand."
+      },
+      "mono-lg": {
+        "displayName": "Mono Large",
+        "purpose": "Stat values in detail sheets."
+      },
+      "mono-md": {
+        "displayName": "Mono Medium",
+        "purpose": "Readout values; standings points at 600."
+      },
+      "mono-sm": {
+        "displayName": "Mono Small",
+        "purpose": "Table numbers, positions, header values, legends."
+      },
+      "mono-xs": {
+        "displayName": "Mono Extra Small",
+        "purpose": "Chart axis ticks and places-gained counts."
       }
     },
     "shadows": [
       {
-        "name": "plate-muted-ring",
-        "value": "inset 0 0 0 1.5px var(--board-line)",
-        "purpose": "Outlined muted plate (cancelled slot value)."
-      },
-      {
-        "name": "next-bar-ring",
-        "value": "0 0 0 1px var(--ink)",
-        "purpose": "Hairline around the yellow next/live bar on the ground-level schedule."
-      },
-      {
-        "name": "flag-edge",
-        "value": "0 0 0 1px rgba(127,127,127,0.35)",
-        "purpose": "Edge of a flag image."
+        "name": "flag-ring",
+        "value": "0 0 0 1px var(--rule)",
+        "purpose": "1px rule ring around flag images; acts as a border. No other shadows."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All transitions (150 to 200ms) and the plate flip."
+        "purpose": "Countdown tick and circuit sector emphasis."
       },
       {
-        "name": "plate-flip",
-        "value": "320ms rotateX(-80deg) to 0, opacity 0.2 to 1",
-        "purpose": "Split-flap flip when a plate's value changes."
+        "name": "state-change",
+        "value": "80ms linear",
+        "purpose": "Hover, pressed and selected colour changes on rows, tabs, links, buttons."
+      },
+      {
+        "name": "sector-emphasis",
+        "value": "150ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Sector stroke width and opacity on the circuit map."
+      },
+      {
+        "name": "tick",
+        "value": "260ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A changing countdown number rolls in from 40% below."
       },
       {
         "name": "live-pulse",
-        "value": "1.6s ease-in-out infinite, opacity to 0.35",
-        "purpose": "The live dot."
+        "value": "1.6s ease-in-out infinite",
+        "purpose": "Live dot opacity pulse to 0.35."
       },
       {
         "name": "skeleton-pulse",
-        "value": "1.4s ease-in-out infinite, opacity to 0.45",
-        "purpose": "Loading skeleton rows."
+        "value": "1.4s ease-in-out infinite",
+        "purpose": "Loading rows and chart wells pulse to 0.45."
       },
       {
         "name": "reduced-motion",
-        "value": "durations 0.01ms",
-        "purpose": "prefers-reduced-motion collapses all animation."
+        "value": "0.01ms",
+        "purpose": "All animation and transition durations under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "column-max",
+        "name": "content-max",
         "value": "640px"
       }
-    ]
+    ],
+    "themes": {
+      "lead": "dark",
+      "light": "follows prefers-color-scheme; data-theme attribute overrides"
+    }
   },
   "components": [
     {
-      "name": "Pit Board",
+      "name": "Panel",
       "kind": "card",
-      "refersTo": "board",
-      "description": "The signature board: race name, label plate and value plates, yellow countdown in the big slot.",
-      "html": "<div class=\"ds-board\"><div class=\"ds-board__name\">Hungarian GP</div><div class=\"ds-board__meta\">Hungaroring · Jul 24–26</div><div class=\"ds-slot\"><span class=\"ds-plate ds-plate--label\">Rnd</span><span class=\"ds-plate ds-slot__value\">R11 · HUN</span></div><div class=\"ds-slot ds-slot--big\"><span class=\"ds-plate ds-plate--label\">In</span><span class=\"ds-plate ds-plate--yellow ds-slot__value\">20<small>h</small>30<small>m</small></span></div></div>",
-      "css": ".ds-board{background:#161719;color:#f2f2ee;border-radius:8px;padding:12px;font-family:Archivo,-apple-system,sans-serif;display:grid;gap:6px;max-width:360px}.ds-board__name{font:900 2rem/0.95 'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em}.ds-board__meta{font-size:13px;color:#a9acb2;margin-bottom:6px}.ds-slot{display:grid;grid-template-columns:72px 1fr;gap:6px;height:46px}.ds-slot--big{height:72px}.ds-plate{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:#f2f2ee;color:#141517;font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:900;line-height:1;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden}.ds-plate--label{background:#26282c;color:#f2f2ee;font-weight:800;letter-spacing:.06em;font-size:19px}.ds-plate--yellow{background:#ffd000;color:#141517}.ds-slot__value{justify-content:flex-start;padding:0 12px;font-size:34px}.ds-slot--big .ds-slot__value{font-size:62px}.ds-slot__value small{font-size:.5em;margin:0 .18em 0 .04em}"
+      "refersTo": "panel",
+      "description": "Bordered module with a header strip: label left, mono value right.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel__head\"><span class=\"ds-label\">Schedule</span><span class=\"ds-panel__value\">LOCAL</span></header><div class=\"ds-panel__body\">Panel body</div></section>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-panel{background:var(--panel);border:1px solid var(--rule);border-radius:4px;overflow:hidden;color:var(--ink);font-family:var(--font-text);font-size:14px}.ds-panel__head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding:8px 12px;background:var(--panel-head);border-bottom:1px solid var(--rule)}.ds-label{font-family:var(--font-text);font-weight:600;font-size:12px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2)}.ds-panel__value{font-family:var(--font-mono);font-weight:500;font-size:12px;color:var(--ink-2)}.ds-panel__body{padding:12px}"
     },
     {
-      "name": "Row Plate",
-      "kind": "chip",
-      "refersTo": "plate-row",
-      "description": "List position plate: black on the pale ground in light mode, enamel in dark; yellow only for the leader or a fresh P1.",
-      "html": "<div class=\"ds-rows\"><span class=\"ds-rplate ds-rplate--yellow\">P1</span><span class=\"ds-rplate\">P2</span><span class=\"ds-rplate\">P3</span></div>",
-      "css": ".ds-rows{display:flex;gap:8px;padding:12px;background:#e6e7e3}.ds-rplate{display:inline-flex;align-items:center;justify-content:center;width:44px;height:32px;border-radius:4px;background:#161719;color:#f2f2ee;font:900 22px/1 'Big Shoulders Display','Arial Narrow',sans-serif}.ds-rplate--yellow{background:#ffd000;color:#141517}@media (prefers-color-scheme:dark){.ds-rows{background:#0d0e10}.ds-rplate{background:#f2f2ee;color:#141517}.ds-rplate--yellow{background:#ffd000}}"
+      "name": "Next Round Panel",
+      "kind": "card",
+      "refersTo": "panel-accent-head",
+      "description": "The next or live round: amber border and header, race name in Metrophobic, readouts with the amber countdown.",
+      "html": "<section class=\"ds-panel ds-panel--accent\"><header class=\"ds-panel__head\"><span class=\"ds-label\">Next race</span><span class=\"ds-panel__value\">ROUND 11 · JUL 24 – 26</span></header><div class=\"ds-panel__body\"><div class=\"ds-name\">Hungarian GP</div><dl class=\"ds-readouts\"><div><dt class=\"ds-label\">Race local</dt><dd>SUN 16:00</dd></div><div><dt class=\"ds-label\">Countdown</dt><dd class=\"ds-amber\">20h 30m</dd></div></dl></div></section>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-panel{background:var(--panel);border:1px solid var(--accent);border-radius:4px;overflow:hidden;color:var(--ink);font-family:var(--font-text)}.ds-panel__head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding:8px 12px;background:var(--panel-head);border-bottom:1px solid var(--rule)}.ds-label{font-family:var(--font-text);font-weight:600;font-size:12px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2)}.ds-panel__head .ds-label,.ds-panel__value,.ds-amber{color:var(--accent)}.ds-panel__value{font-family:var(--font-mono);font-weight:500;font-size:12px}.ds-panel__body{padding:12px}.ds-name{font-family:var(--font-head);font-size:28px;line-height:32px;letter-spacing:-0.25px}.ds-readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0;padding-top:8px;border-top:1px solid var(--rule)}.ds-readouts dd{margin:2px 0 0;font-family:var(--font-mono);font-weight:500;font-size:14px}"
     },
     {
-      "name": "Result Row",
+      "name": "Ruled Table",
       "kind": "custom",
-      "refersTo": "plate-row",
-      "description": "Ruled result row: P-plate, team tab, name block, time in display numerals.",
-      "html": "<ul class=\"ds-rlist\"><li class=\"ds-rrow\"><span class=\"ds-rpos\">P2</span><span class=\"ds-tab\" style=\"background:#e8002d\"></span><span class=\"ds-rname\"><b>Hamilton</b><small>Ferrari</small></span><span class=\"ds-rval\">+0.012</span></li></ul>",
-      "css": ".ds-rlist{list-style:none;margin:0;padding:0 12px;background:#e6e7e3;font-family:Archivo,-apple-system,sans-serif;color:#141517}.ds-rrow{display:grid;grid-template-columns:44px 5px 1fr auto;align-items:center;gap:10px;min-height:48px;border-top:1px solid #c9cbc5;border-bottom:1px solid #c9cbc5}.ds-rpos{display:inline-flex;align-items:center;justify-content:center;height:32px;border-radius:4px;background:#161719;color:#f2f2ee;font:900 22px/1 'Big Shoulders Display','Arial Narrow',sans-serif}.ds-tab{width:5px;height:22px;border-radius:2px}.ds-rname{display:grid;line-height:1.2}.ds-rname small{font-size:13px;color:#4d5157}.ds-rval{font:800 1.5rem/1 'Big Shoulders Display','Arial Narrow',sans-serif}"
+      "refersTo": "table-row",
+      "description": "Well header row, 1px rules, mono numbers right-aligned; leading row on the well with amber position; team stripe and points bar.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Pos</th><th>Driver</th><th class=\"ds-num\">Pts</th></tr></thead><tbody><tr class=\"ds-lead\"><td class=\"ds-pos\">01</td><td><span class=\"ds-who\"><i class=\"ds-stripe\" style=\"--team:#27f4d2\"></i>Antonelli <span class=\"ds-code\">MER</span></span><span class=\"ds-bar\"><i style=\"--team:#27f4d2;width:100%\"></i></span></td><td class=\"ds-num ds-pts\">204</td></tr><tr><td class=\"ds-pos\">02</td><td><span class=\"ds-who\"><i class=\"ds-stripe\" style=\"--team:#e8002d\"></i>Hamilton <span class=\"ds-code\">FER</span></span><span class=\"ds-bar\"><i style=\"--team:#e8002d;width:78%\"></i></span></td><td class=\"ds-num ds-pts\">159</td></tr></tbody></table>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-table{width:100%;border-collapse:collapse;background:var(--panel);color:var(--ink);font-family:var(--font-text)}.ds-table th{padding:8px 12px;background:var(--well);border-bottom:1px solid var(--rule);text-align:left;font-family:var(--font-text);font-weight:600;font-size:12px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2)}.ds-table td{padding:8px 12px;font-size:13px;line-height:18px}.ds-table tbody tr+tr td{border-top:1px solid var(--rule)}.ds-table tbody tr{cursor:pointer;transition:background-color 80ms linear}.ds-table tbody tr:hover td{background:var(--panel-head)}.ds-table tbody tr:active td{background:var(--raise)}.ds-num{text-align:right!important;font-family:var(--font-mono);font-weight:500}.ds-pts{font-size:14px;font-weight:600}.ds-pos{width:1%;font-family:var(--font-mono);font-weight:500;font-size:12px;color:var(--ink-2)}.ds-lead td{background:var(--well)}.ds-lead .ds-pos{color:var(--accent)}.ds-who{display:flex;align-items:center;gap:8px;font-size:14px}.ds-code{color:var(--ink-2)}.ds-stripe{width:4px;height:12px;background:var(--team)}.ds-bar{display:block;height:4px;margin:4px 0 0 12px;background:var(--track)}.ds-bar i{display:block;height:100%;background:var(--team)}"
     },
     {
-      "name": "Segmented Control",
+      "name": "Underline Tabs",
       "kind": "nav",
-      "refersTo": "segmented-item",
-      "description": "Black track; the selected item is a yellow plate.",
-      "html": "<div class=\"ds-seg\" role=\"tablist\"><button class=\"ds-seg__item\" role=\"tab\" aria-selected=\"true\">Drivers</button><button class=\"ds-seg__item\" role=\"tab\" aria-selected=\"false\">Teams</button></div>",
-      "css": ".ds-seg{display:flex;gap:2px;padding:3px;border-radius:8px;background:#161719;max-width:320px}.ds-seg__item{flex:1 0 auto;min-height:34px;padding:0 12px;border:0;border-radius:5px;background:transparent;color:#a9acb2;font:800 16px 'Big Shoulders Display','Arial Narrow',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background-color 200ms cubic-bezier(.16,1,.3,1),color 200ms cubic-bezier(.16,1,.3,1)}.ds-seg__item:hover{color:#f2f2ee}.ds-seg__item[aria-selected='true']{background:#ffd000;color:#141517}.ds-seg__item:focus-visible{outline:2px solid #ffd000;outline-offset:-2px}"
+      "refersTo": "tab",
+      "description": "Session and Drivers / Constructors tabs; selected is amber with a 2px amber underline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\">FP1</button><button class=\"ds-tab\" role=\"tab\">Quali</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Race</button></div>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-tabs{display:flex;background:var(--panel-head);border-bottom:1px solid var(--rule)}.ds-tab{flex:1 0 auto;min-width:56px;min-height:44px;padding:0 12px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-family:var(--font-text);font-weight:600;font-size:12px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:color 80ms linear,border-color 80ms linear}.ds-tab:hover{color:var(--ink)}.ds-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ds-tab:active{background:var(--raise)}.ds-tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent-fill)}"
     },
     {
       "name": "Tab Bar",
       "kind": "nav",
       "refersTo": "tabbar-tab",
-      "description": "Fixed black tab bar, SVG icon over an 11px label; active tab yellow.",
-      "html": "<nav class=\"ds-tabbar\"><a class=\"ds-tab-i ds-active\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"12\" rx=\"1\"/><path d=\"M8 8h8M8 12h5M12 16v4\"/></svg>Home</a><a class=\"ds-tab-i\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 20h18M5 20v-6h4v6M10 20V9h4v11M15 20v-8h4v8\"/></svg>Standings</a></nav>",
-      "css": ".ds-tabbar{display:flex;justify-content:space-around;background:#0f1012;border-top:1px solid #34373c;font-family:Archivo,-apple-system,sans-serif}.ds-tab-i{flex:1;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#a9acb2;font-size:11px;font-weight:600;text-decoration:none;transition:color 150ms cubic-bezier(.16,1,.3,1)}.ds-tab-i:hover{color:#f2f2ee}.ds-tab-i.ds-active{color:#ffd000}.ds-tab-i:focus-visible{outline:2px solid #ffd000;outline-offset:-4px}"
+      "description": "Bottom navigation: icon over uppercase label, amber line over the active tab.",
+      "html": "<nav class=\"ds-tabbar\"><a class=\"ds-tabbar__tab is-active\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M4 16a8 8 0 1 1 16 0\"/><path d=\"M12 16l4-5\"/></svg>Home</a><a class=\"ds-tabbar__tab\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M3 20h18M5 20v-6h4v6M10 20V9h4v11M15 20v-8h4v8\"/></svg>Standings</a><a class=\"ds-tabbar__tab\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/></svg>Calendar</a></nav>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-tabbar{display:flex;justify-content:space-around;background:var(--panel-head);border-top:1px solid var(--rule)}.ds-tabbar__tab{flex:1;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-top:2px solid transparent;margin-top:-1px;text-decoration:none;font-family:var(--font-text);font-weight:600;font-size:12px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);transition:color 80ms linear}.ds-tabbar__tab:hover{color:var(--ink)}.ds-tabbar__tab:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}.ds-tabbar__tab:active{background:var(--raise)}.ds-tabbar__tab.is-active{color:var(--accent);border-top-color:var(--accent-fill)}"
     },
     {
-      "name": "Sector Toggle",
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "panel-head",
+      "description": "Sticky header strip: status dot (green only while live), brand label, season picker.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-brand\"><i class=\"ds-dot is-live\"></i>Parc Fermé</span><span class=\"ds-picker\">2026<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 9l6 6 6-6\"/></svg></span></header>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:var(--panel-head);border-bottom:1px solid var(--rule)}.ds-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-text);font-weight:600;font-size:12px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink)}.ds-dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3);opacity:.6}.ds-dot.is-live{background:var(--live);opacity:1;animation:ds-pulse 1.6s ease-in-out infinite}@keyframes ds-pulse{50%{opacity:.35}}.ds-picker{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 4px 0 8px;border:1px solid var(--rule);border-radius:4px;font-family:var(--font-mono);font-size:12px;color:var(--ink-2);cursor:pointer;transition:background-color 80ms linear}.ds-picker:hover{background:var(--raise);color:var(--ink)}.ds-picker:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-picker:active{background:var(--raise)}"
+    },
+    {
+      "name": "Button",
       "kind": "button",
-      "refersTo": "plate-label",
-      "description": "Circuit sector toggles with their stroke swatch; the pressed one turns yellow.",
-      "html": "<div class=\"ds-sectors\"><button class=\"ds-sec\" aria-pressed=\"true\"><i class=\"ds-sw1\"></i>S1</button><button class=\"ds-sec\" aria-pressed=\"false\"><i class=\"ds-sw2\"></i>S2</button><button class=\"ds-sec\" aria-pressed=\"false\"><i class=\"ds-sw3\"></i>S3</button></div>",
-      "css": ".ds-sectors{display:flex;gap:8px;padding:12px;background:#161719;border-radius:8px}.ds-sec{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:0;border-radius:4px;background:#26282c;color:#f2f2ee;font:900 17px 'Big Shoulders Display','Arial Narrow',sans-serif;letter-spacing:.04em;cursor:pointer}.ds-sec i{width:18px;height:5px;border-radius:2px}.ds-sw1{background:#f2f2ee}.ds-sw2{background:#8f9399}.ds-sw3{background:repeating-linear-gradient(90deg,#565a61 0 3px,transparent 3px 6px)}.ds-sec[aria-pressed='true']{background:#ffd000;color:#141517}.ds-sec[aria-pressed='true'] i{background:#141517}.ds-sec:hover{filter:brightness(1.1)}.ds-sec:focus-visible{outline:2px solid #ffd000;outline-offset:2px}"
+      "refersTo": "button",
+      "description": "Amber outline action (retry), mono uppercase.",
+      "html": "<button class=\"ds-button\">Retry</button>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-button{display:inline-grid;place-items:center;min-height:36px;padding:0 12px;border:1px solid var(--accent);border-radius:4px;background:transparent;color:var(--accent);font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background-color 80ms linear}.ds-button:hover{background:var(--panel-head)}.ds-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-button:active{background:var(--raise)}.ds-button:disabled{opacity:.5;cursor:default}"
     },
     {
-      "name": "Status Button",
-      "kind": "button",
-      "refersTo": "plate-yellow",
-      "description": "Retry action on the error status card.",
-      "html": "<button class=\"ds-btn\">Try again</button>",
-      "css": ".ds-btn{min-height:40px;padding:0 16px;border:0;border-radius:4px;background:#ffd000;color:#141517;font:900 1.125rem 'Big Shoulders Display','Arial Narrow',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:filter 150ms cubic-bezier(.16,1,.3,1),transform 150ms cubic-bezier(.16,1,.3,1)}.ds-btn:hover{filter:brightness(1.08)}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:2px solid #141517;outline-offset:2px}.ds-btn:disabled{opacity:.5}"
+      "name": "Podium",
+      "kind": "custom",
+      "refersTo": "podium-step",
+      "description": "P2 / P1 / P3 stepped blocks on a well; P1 tallest with an amber edge and amber time.",
+      "html": "<ol class=\"ds-podium\"><li class=\"ds-step\"><span class=\"ds-who\"><span class=\"ds-marks\"><i style=\"--team:#e8002d\"></i><i style=\"--team:#e8002d\"></i></span>HAM</span><span class=\"ds-val\">+0.012</span></li><li class=\"ds-step is-p1\"><span class=\"ds-who\"><span class=\"ds-marks\"><i style=\"--team:#ff8000\"></i></span>NOR</span><span class=\"ds-val\">1:32:07.9</span></li><li class=\"ds-step is-p3\"><span class=\"ds-who\"><span class=\"ds-marks\"><i style=\"--team:#e8002d\"></i><i style=\"--team:#e8002d\"></i><i style=\"--team:#e8002d\"></i></span>LEC</span><span class=\"ds-val\">+0.238</span></li></ol>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-podium{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:4px;padding:8px 8px 0;background:var(--well);font-family:var(--font-text)}.ds-step{display:grid;gap:2px;padding:8px 8px 12px;background:var(--panel-head);border:1px solid var(--rule);border-bottom:0;border-top:2px solid var(--silver);border-radius:4px 4px 0 0}.ds-step.is-p1{padding-bottom:24px;border-top-color:var(--accent-fill)}.ds-step.is-p3{padding-bottom:8px;border-top-color:var(--bronze);background:var(--panel)}.ds-who{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--ink)}.ds-marks{display:inline-flex;gap:2px}.ds-marks i{width:4px;height:12px;background:var(--team);transform:skewX(-12deg)}.ds-val{font-family:var(--font-mono);font-weight:500;font-size:12px;color:var(--ink-2)}.ds-step.is-p1 .ds-val{color:var(--accent)}"
     },
     {
-      "name": "Sprint Tag",
+      "name": "Sector Buttons",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "Outlined display tag beside a race name.",
-      "html": "<span class=\"ds-tag\">Sprint</span>",
-      "css": ".ds-tag{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:3px;border:1.5px solid currentColor;color:#141517;font:900 13px 'Big Shoulders Display','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase}"
+      "description": "Circuit-map sector toggles in F1-timing hues; pressed takes its sector colour as a border.",
+      "html": "<div class=\"ds-sectors\"><button class=\"ds-sector ds-s1\" aria-pressed=\"true\">S1</button><button class=\"ds-sector ds-s2\" aria-pressed=\"false\">S2</button><button class=\"ds-sector ds-s3\" aria-pressed=\"false\">S3</button></div>",
+      "css": ":host{--bg:#111318;--well:#0c0e13;--panel:#1a1b21;--panel-head:#1e2025;--raise:#282a2f;--track:#33353a;--rule:#34373f;--ink:#e2e2e9;--ink-2:#aaabb1;--ink-3:#8f9097;--accent:#ffba43;--accent-fill:#ffba43;--live:#22c55e;--up:#22c55e;--down:#ff6b5e;--s1:#22c55e;--s2:#ffba43;--s3:#d25afd;--silver:#c0c6ce;--bronze:#cd7f32;--font-text:'Geist',-apple-system,sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;--font-head:'Metrophobic','Geist',sans-serif;}.ds-sectors{display:flex;gap:4px}.ds-sector{min-width:48px;min-height:32px;padding:0 8px;border:1px solid var(--rule);border-radius:2px;background:var(--well);font-family:var(--font-mono);font-size:12px;cursor:pointer;transition:background-color 80ms linear,border-color 80ms linear}.ds-s1{color:var(--s1)}.ds-s2{color:var(--s2)}.ds-s3{color:var(--s3)}.ds-sector:hover{background:var(--panel-head)}.ds-sector:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-sector:active{background:var(--raise)}.ds-sector[aria-pressed=true]{border-color:currentColor;background:var(--panel-head)}"
     }
   ],
   "narrative": {
-    "northStar": "The Pit Board",
-    "overview": "**Creative North Star: \"The Pit Board\"**\n\nEvery key fact is a plate hung on a pit board: a matte black panel with slots, a short label plate on the left, a wide white enamel plate on the right carrying one big condensed numeral or word. The reader takes it in the way a driver reads the board passing the pit wall, in one glance, without hunting. Round, race time, countdown, position, points: each gets its own plate, and the plate is the hierarchy.\n\nBlack boards carry the important things in both themes (header, next-race board, race header, circuit panel, points chart, tab bar). In light mode they sit on a pale pit-wall grey; in dark mode the ground itself goes near-black and the boards lift one step above it. Everything else (standings, results, the season calendar) is a plain ruled list on the ground with small plates for positions. One signal colour, yellow, marks what is next, what is happening now, and what is selected; nothing else is allowed to borrow it.\n\nThe world rejects the gamey F1 concept app (fake telemetry, mode buttons, glowing HUDs) and the official app's black-and-red. Team identity enters only as small separate colour tabs beside a name, never as a fill.",
+    "northStar": "The Pit Wall",
+    "overview": "**Creative North Star: \"The Pit Wall\"**\n\nParc Fermé reads like the engineering screen a team watches from the pit wall: dark modules with a header strip, thin 1px rules, a ruled table under every heading, and every number set in monospace so columns of times and gaps line up like timing data. The look is pinned by the user's own Google Stitch mockups (`mockups/stitch_f1_pit_wall_telemetry/`); it replaced the v2 \"Pit board\" look, which felt plain.\n\nColour carries meaning, never mood. The ground is near-black blue-grey and ink is cool white; one amber marks what is next, now, selected, or leading. Team colours appear only as data channels, the way telemetry traces are coloured by car. Sectors use the colours of F1 timing. Dark is the lead look; light follows the phone setting with the same structure built from the mockups' light tokens, with amber deepened for contrast.\n\nEverything on screen is real: every chart and number is drawn from the APIs, and nothing is placeholder data dressed as telemetry.",
     "keyCharacteristics": [
-      "Black slotted boards with white enamel plates and big Big Shoulders numerals.",
-      "One signal colour, yellow, for next / now / selected only.",
-      "Flat: no ambient shadows, hairline rules, square-ish 4px plates inside 8px boards.",
-      "Tabular figures everywhere; Archivo for names and running text.",
-      "Plates flip like a split-flap when their value changes."
+      "Bordered panels with a header strip: uppercase label left, mono value right.",
+      "Ruled tables with a dark well header row; the leading row sits on the well with amber position.",
+      "Geist for words, Geist Mono for every number, Metrophobic only for race and driver names.",
+      "One amber for next / now / selected / leader; team colour only as 4px stripes, bars and trace lines.",
+      "Flat: 1px rules and tonal surfaces, no shadows, 4px corners."
     ],
     "rules": [
       {
-        "name": "The Yellow Means Now Rule",
-        "body": "Yellow is reserved for next / now / selected: countdown and live plates (and the matching schedule flag and day-track mark); the next round's plate on the Calendar; P1 of a fresh result on Home; the active tab, the selected segment, and the selected sector on the circuit map; the points-chart line; and the championship leader (P1 plate in standings and on a driver or team header, and the season champion on the off-season Home board), which is the only standings exception. Wins and past P1s are never yellow: a finished round's podium and a past race's P1 use the row plate. Three interaction and wayfinding uses are also sanctioned: links and focus rings in dark mode (where ink would vanish), the one retry button on a status card, and the start/finish mark on the circuit maps.",
+        "name": "The Amber Means Now Rule",
+        "body": "Amber is reserved for next / now / selected / leader: the countdown, the next round, the active tab, the schedule's race row when it is next, P1 position and points in results, the leader's position, the lap record value, the P1 podium edge, and a panel header's status value where the mockups put it (the season's done / total, the points trace's round range or FINAL, the season panel's COMPLETE). Never decoration.",
         "section": "colors"
       },
       {
-        "name": "The Plate Follows The Ground Rule",
-        "body": "List plates (standings positions, result P-plates, calendar round numbers, podium positions) are black on the pale pit-wall ground in light mode, because white enamel would vanish into it, and white enamel in dark mode. Plates on a board are always white enamel.",
+        "name": "The Data Channel Rule",
+        "body": "Team colours appear only as 4px data-channel stripes, points bars and trace lines; never as text, fills of panels, or backgrounds.",
         "section": "colors"
       },
       {
-        "name": "The Team Tab Rule",
-        "body": "Team colour appears only as a separate 5px tab (22px tall in lists, 26px in a board slot, 14px in a podium chip). It never fills a plate, row, or text.",
+        "name": "The Timing Sectors Rule",
+        "body": "Sectors use F1-timing hues (S1 green, S2 amber, S3 purple) and those hues mean sectors only on the circuit map.",
         "section": "colors"
+      },
+      {
+        "name": "The Mono Numbers Rule",
+        "body": "Every number is set in Geist Mono at weight 500 (600 for headline points and stat values). No number is set in Geist.",
+        "section": "typography"
+      },
+      {
+        "name": "The 24-Hour Rule",
+        "body": "Times use the 24-hour clock in the reader's local time (`hourCycle: 'h23'`, no time zone override).",
+        "section": "typography"
+      },
+      {
+        "name": "The Recessed Well Rule",
+        "body": "Data surfaces (table headers, charts, maps, the leading row, the podium floor) sit lower than the panel, never higher.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** put every key fact on its own plate: a label plate (72px) and a value plate in a 46px or 72px slot.",
-      "**Do** keep yellow (#ffd000) to next / now / selected and the championship leader, exactly as The Yellow Means Now Rule lists.",
-      "**Do** use black row plates (#161719) on the pit-wall ground in light mode and white enamel (#f2f2ee) in dark mode.",
-      "**Do** show every session time in the reader's local time, and say so on the board (“Local time”).",
-      "**Do** draw circuit sectors as S1 enamel, S2 mid-grey, S3 dashed dark grey, and label corners with MultiViewer's labels including letters (1A).",
-      "**Do** carry team colour only as a separate 5px tab.",
-      "**Do** keep figures tabular and set numerals in Big Shoulders Display."
+      "Do set every number in Geist Mono at 500, and headline points and stat values at 600.",
+      "Do keep amber (#ffba43 dark, #805600 light) for the countdown, the next round, the active tab, the next race row, P1 in results, the leader's position, the lap record and the P1 podium edge.",
+      "Do show team colour as a 4px stripe, a 4px bar or a trace line.",
+      "Do colour sectors S1 green, S2 amber, S3 purple, on the circuit map only.",
+      "Do draw every chart from API data; show a skeleton or an empty note while waiting.",
+      "Do show times on the 24-hour clock in the reader's local time.",
+      "Do strike through a cancelled round or session and keep it in place, with the reason in Down Red.",
+      "Do separate with 1px Rule lines and tonal surfaces, at 4px or 2px corners."
     ],
     "donts": [
-      "**Don't** make wins or past P1s yellow; a finished podium uses row plates.",
-      "**Don't** use strike-through for anything but cancelled.",
-      "**Don't** add shadows for depth; boards and panels are flat, separated by tone and 1px rules.",
-      "**Don't** fill plates, rows or text with team colour.",
-      "**Don't** use the official app's black-and-red pairing, or fake telemetry and HUD effects.",
-      "**Don't** put white enamel list plates on the light pit-wall ground."
+      "Don't use amber as decoration, a heading colour, or a brand accent.",
+      "Don't use team colour for text, panel fills or backgrounds.",
+      "Don't add shadows or glows; depth is tonal.",
+      "Don't use strike-through for anything but cancelled.",
+      "Don't make the header dot green unless a session is live.",
+      "Don't invent or interpolate data for a chart, or show placeholder numbers as real.",
+      "Don't set Metrophobic for anything but the race or driver/team name in a header."
     ]
   }
 }

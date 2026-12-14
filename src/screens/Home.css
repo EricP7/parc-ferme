@@ -1,12 +1,20 @@
-.home > .board + .home__block,
-.home__block + .home__block {
-  margin-top: var(--s-5);
+.champs > div {
+  padding: var(--s-2) var(--s-3);
 }
 
-.board--season .board__head {
-  margin-bottom: var(--s-3);
+.champs > div + div {
+  border-top: 1px solid var(--rule);
 }
 
-.board--season .board__head:last-child {
-  margin-bottom: 0;
+.champs dd {
+  margin-top: var(--s-1);
+  font-size: var(--t-title);
+  font-weight: 600;
+}
+
+.champs__pts {
+  margin-left: auto;
+  font-size: var(--t-mono-md);
+  font-weight: 500;
+  color: var(--accent);
 }

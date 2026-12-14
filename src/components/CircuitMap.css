@@ -1,80 +1,20 @@
-/* Circuit maps. Drawn on the board in both themes. */
+/* Circuit maps on an engineering grid: three sector channels, corners, start/finish. */
 
-.cmap-mini {
-  width: 84px;
-  height: 64px;
-  flex: none;
-}
-
-.cmap-mini--empty {
-  display: block;
-}
-
-.cmap__line {
-  fill: none;
-  stroke: var(--board-ink);
-  stroke-width: 2.25px;
-  stroke-linejoin: round;
+.cmap__grid line {
+  stroke: var(--rule);
+  stroke-width: 0.6px;
+  stroke-dasharray: 2 3;
   vector-effect: non-scaling-stroke;
-}
-
-.cmap__start {
-  fill: var(--yellow);
-}
-
-.cpanel {
-  padding: var(--s-3) var(--s-3) var(--s-3);
-  background: var(--board);
-  color: var(--board-ink);
-  border-radius: var(--radius);
-}
-
-.cpanel__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--s-3);
-}
-
-.cpanel__name {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--step-3);
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-}
-
-.cpanel__detail {
-  font-size: var(--step--1);
-  color: var(--board-ink-2);
-}
-
-.cpanel__map {
-  margin: var(--s-2) 0 var(--s-1);
-}
-
-.cpanel__map svg {
-  width: 100%;
-  height: auto;
-  max-height: 300px;
-}
-
-.cpanel__wait {
-  display: grid;
-  place-items: center;
-  height: 200px;
-  font-size: var(--step--1);
-  color: var(--board-ink-2);
+  opacity: 0.6;
 }
 
 .cmap__sector {
   fill: none;
-  stroke-width: 5px;
+  stroke-width: 3px;
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  transition: stroke 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  transition: opacity 150ms var(--ease-out), stroke-width 150ms var(--ease-out);
 }
 
 .cmap__sector--1 {
@@ -87,123 +27,160 @@
 
 .cmap__sector--3 {
   stroke: var(--s3);
-  stroke-dasharray: 2 7;
+}
+
+.cmap__sector--plain {
+  stroke: var(--ink);
 }
 
 .cmap__sector.is-selected {
-  stroke: var(--yellow);
-  stroke-dasharray: none;
+  stroke-width: 5px;
 }
 
 .cmap__sector.is-dim {
-  opacity: 0.45;
+  opacity: 0.25;
+}
+
+.cmap__start,
+.cmap__line-mark {
+  fill: var(--ink);
 }
 
 .cmap__corner {
-  fill: var(--board-ink);
-  opacity: 0.78;
-  font-family: var(--font-display);
-  font-weight: 800;
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+  font-weight: 500;
 }
 
-.cmap__line-mark {
-  fill: var(--yellow);
+/* Mini map in the next-race panel. */
+.cmini {
+  display: flex;
+  flex-direction: column;
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: var(--s-1);
+}
+
+.cmini svg {
+  width: 100%;
+  height: 84px;
+}
+
+.cmini--empty {
+  min-height: 110px;
+}
+
+.cmini__legend {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px var(--s-1) 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-mono-sm);
+}
+
+.is-s1 {
+  color: var(--s1);
+}
+
+.is-s2 {
+  color: var(--s2);
+}
+
+.is-s3 {
+  color: var(--s3);
+}
+
+/* Race detail panel. */
+.cpanel__map {
+  margin: var(--s-3) var(--s-3) 0;
+  padding: var(--s-2);
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.cpanel__map svg {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+}
+
+.cpanel__wait {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono-sm);
+  color: var(--ink-2);
 }
 
 .cpanel__sectors {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
+  gap: var(--s-1);
+  margin: var(--s-2) var(--s-3) 0;
 }
 
 .cpanel__sector {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 var(--s-3);
-  border: 0;
-  border-radius: var(--radius-plate);
-  background: var(--board-2);
-  color: var(--board-ink);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 17px;
-  letter-spacing: 0.04em;
+  min-width: 48px;
+  min-height: 32px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--well);
+  font-family: var(--font-mono);
+  font-size: var(--t-mono-sm);
   cursor: pointer;
-  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+  transition: background-color 80ms linear, border-color 80ms linear;
 }
 
-.cpanel__sector i {
-  width: 18px;
-  height: 5px;
-  border-radius: 2px;
-}
-
-.cpanel__sector--1 i {
-  background: var(--s1);
-}
-
-.cpanel__sector--2 i {
-  background: var(--s2);
-}
-
-.cpanel__sector--3 i {
-  background: repeating-linear-gradient(90deg, var(--s3) 0 3px, transparent 3px 6px);
+.cpanel__sector:hover {
+  background: var(--panel-head);
 }
 
 .cpanel__sector[aria-pressed='true'] {
-  background: var(--yellow);
-  color: var(--yellow-ink);
-}
-
-.cpanel__sector[aria-pressed='true'] i {
-  background: var(--yellow-ink);
-  box-shadow: none;
-}
-
-.cpanel__sector:focus-visible {
-  outline-color: var(--yellow);
+  border-color: currentColor;
+  background: var(--panel-head);
 }
 
 .cpanel__turns {
   margin-left: auto;
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--board-ink-2);
+  font-size: var(--t-mono-sm);
+  color: var(--ink-2);
 }
 
-.cpanel__record {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  margin-top: var(--s-3);
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--board-line);
-}
-
-.cpanel__record-label {
-  height: 34px;
-  padding: 0 var(--s-2);
-  font-size: 15px;
-}
-
-.cpanel__record-time {
-  height: 34px;
-  padding: 0 var(--s-2);
-  font-size: 24px;
-}
-
-.cpanel__holder {
+/* Data sheet: label over value, ruled. */
+.cpanel__sheet {
   display: grid;
-  min-width: 0;
-  font-weight: 600;
-  font-size: var(--step--1);
-  line-height: 1.25;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--s-3);
+  border-top: 1px solid var(--rule);
 }
 
-.cpanel__holder small {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--board-ink-2);
+.cpanel__sheet > div {
+  padding: var(--s-2) var(--s-3);
+  min-width: 0;
+}
+
+.cpanel__sheet > div:nth-child(odd) {
+  border-right: 1px solid var(--rule);
+}
+
+.cpanel__sheet > div:nth-child(n + 3) {
+  border-top: 1px solid var(--rule);
+}
+
+.cpanel__sheet dd {
+  margin-top: 2px;
+  font-size: var(--t-body);
+}
+
+.cpanel__sheet dd.mono {
+  font-size: var(--t-mono-md);
+}
+
+.cpanel__year {
+  font-size: var(--t-mono-sm);
+  color: var(--ink-2);
 }

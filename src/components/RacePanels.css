@@ -1,0 +1,82 @@
+.next__body {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  transition: background-color 80ms linear;
+}
+
+.next__body:active {
+  background: var(--panel-head);
+}
+
+.next__info {
+  min-width: 0;
+}
+
+.next__name,
+.rhead__name {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: var(--t-display);
+  line-height: 32px;
+  letter-spacing: -0.25px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.next__where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--s-2);
+  font-size: var(--t-body-sm);
+  color: var(--ink-2);
+}
+
+/* Label-over-value readouts, ruled above. */
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--rule);
+}
+
+.readouts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.readouts dd {
+  margin-top: 2px;
+  font-weight: 500;
+  font-size: var(--t-mono-md);
+  white-space: nowrap;
+}
+
+.readouts dd.who {
+  font-size: var(--t-body);
+}
+
+/* Race detail header. */
+.rhead__body {
+  padding: var(--s-3);
+}
+
+.rhead.is-cancelled .rhead__name {
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+
+.rhead__void {
+  margin-top: var(--s-2);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-mono-sm);
+  color: var(--down);
+}
