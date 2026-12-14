@@ -64,6 +64,24 @@
   background: var(--well);
 }
 
+.podium__step {
+  animation: step-up var(--dur-slow) var(--ease-out) backwards;
+}
+
+.podium__step.is-p2 {
+  animation-delay: 120ms;
+}
+
+.podium__step.is-p3 {
+  animation-delay: 220ms;
+}
+
+@keyframes step-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
 .podium__step.is-p1 {
   padding-bottom: 30px;
   background: var(--yellow);

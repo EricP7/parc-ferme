@@ -42,6 +42,21 @@
   color: #fff;
 }
 
+/* The next session breathes, so the eye finds it. */
+.chip.is-next {
+  animation: chip-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes chip-breathe {
+  0% {
+    box-shadow: 0 0 0 0 rgb(18 18 18 / 0.35);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgb(18 18 18 / 0);
+  }
+}
+
 .chip.is-live i {
   width: 6px;
   height: 6px;

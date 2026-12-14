@@ -6,6 +6,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChangeIcon } from '../components/Icons'
 import { Stripe } from '../components/Panel'
 import { seasonTicks } from '../data/seasonTicks'
+import { Segmented } from '../components/Segmented'
 import { QueryStatus } from '../components/Status'
 import { Ticks } from '../components/Ticks'
 import { useStandings, type DriverStanding, type TeamStanding } from '../data/useStandings'
@@ -162,19 +163,15 @@ export function StandingsScreen() {
             </section>
           )}
 
-          <div className="tabs" role="tablist" aria-label="Championship">
-            {(['drivers', 'teams'] as const).map((v) => (
-              <button
-                key={v}
-                role="tab"
-                aria-selected={view === v}
-                className="tabs__tab"
-                onClick={() => setParams(v === 'teams' ? { view: 'teams' } : {}, { replace: true })}
-              >
-                {v === 'drivers' ? 'Drivers' : 'Teams'}
-              </button>
-            ))}
-          </div>
+          <Segmented
+            label="Championship"
+            items={[
+              { key: 'drivers', label: 'Drivers' },
+              { key: 'teams', label: 'Teams' },
+            ]}
+            value={view}
+            onChange={(v) => setParams(v === 'teams' ? { view: 'teams' } : {}, { replace: true })}
+          />
 
           <section className="panel st-card">
             <header className="panel__head">

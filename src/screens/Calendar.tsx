@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import type { Driver, SessionResult } from '../api/types'
 import { Stripe } from '../components/Panel'
 import { seasonTicks } from '../data/seasonTicks'
+import { Segmented } from '../components/Segmented'
 import { QueryStatus } from '../components/Status'
 import { Ticks } from '../components/Ticks'
 import type { Round } from '../data/calendar'
@@ -179,24 +180,15 @@ export function CalendarScreen() {
         <>
           {next ? <NextRoundHero round={next} rounds={rounds} now={now} /> : <SeasonDoneHero season={season} rounds={rounds} />}
 
-          <div className="tabs" role="tablist" aria-label="Rounds">
-            <button
-              role="tab"
-              aria-selected={tab === 'results'}
-              className="tabs__tab"
-              onClick={() => setParams({}, { replace: true })}
-            >
-              Results · {done}
-            </button>
-            <button
-              role="tab"
-              aria-selected={tab === 'ahead'}
-              className="tabs__tab"
-              onClick={() => setParams({ tab: 'ahead' }, { replace: true })}
-            >
-              Ahead · {ahead.filter((r) => r.state !== 'cancelled').length}
-            </button>
-          </div>
+          <Segmented
+            label="Rounds"
+            items={[
+              { key: 'results', label: `Results · ${done}` },
+              { key: 'ahead', label: `Ahead · ${ahead.filter((r) => r.state !== 'cancelled').length}` },
+            ]}
+            value={tab}
+            onChange={(v) => setParams(v === 'ahead' ? { tab: 'ahead' } : {}, { replace: true })}
+          />
 
           <div key={tab} role="tabpanel" className="cal-list-wrap">
             {tab === 'results' ? (

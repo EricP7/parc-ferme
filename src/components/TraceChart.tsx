@@ -103,6 +103,7 @@ export function TraceChart({ traces, label }: { traces: Trace[]; label: string }
         {ticks.map((i) => (
           <line key={i} className="trace__grid is-v" x1={geo.x(i)} x2={geo.x(i)} y1={PAD.top} y2={H - PAD.bottom} />
         ))}
+        <g className="draw">
         {[...traces].reverse().map((t) => (
           <path
             key={t.key}
@@ -114,6 +115,7 @@ export function TraceChart({ traces, label }: { traces: Trace[]; label: string }
             strokeLinecap="round"
           />
         ))}
+        </g>
         {active !== null && <line className="trace__cross" x1={geo.x(active)} x2={geo.x(active)} y1={PAD.top} y2={H - PAD.bottom} />}
         {traces.map((t) => {
           const i = Math.min(shown, t.points.length - 1)

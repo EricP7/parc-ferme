@@ -6,7 +6,7 @@ Home-screen label: "Parc Fermé" (10 chars, fits under the iPhone icon).
 A clean, fast, personal F1 app: standings, calendar and results. No bloat.
 Personal, non-commercial use only. Installable on iPhone as a home-screen web app (PWA).
 
-Status: **live** at https://parc-ferme-beta.vercel.app. Version 2 (§9, Pit board + circuit panel, podiums, practice tabs) built and deployed 2026-12-14. The user rejected the Pit board look (plain, cheap); Version 3 (§10, Pit wall look from the user's Stitch mockups) built and deployed 2026-12-14; the user was still not convinced. **Version 4 (§11, "Race card" look from the user's reference) agreed and built 2026-12-14; motion pass (§11.3, second part) next.** Open: the extra OpenF1 detail in §9.2.
+Status: **live** at https://parc-ferme-beta.vercel.app. Version 2 (§9, Pit board + circuit panel, podiums, practice tabs) built and deployed 2026-12-14. The user rejected the Pit board look (plain, cheap); Version 3 (§10, Pit wall look from the user's Stitch mockups) built and deployed 2026-12-14; the user was still not convinced. **Version 4 (§11, "Race card" look from the user's reference) agreed and built 2026-12-14; motion pass built 2026-12-14, waiting for the user's review on the phone.** Open: the extra OpenF1 detail in §9.2.
 
 ---
 
@@ -446,6 +446,17 @@ Built in with v4 (structural):
 After the build, a separate motion pass reviewed on the deployed app with the user: cards settling in on first
 load, the selected sector running around the map, chart lines drawing in, tabs sliding between views, the live
 dot and next-session chip pulsing during a weekend. Everything off under Reduce Motion.
+
+Motion pass built 2026-12-14:
+- cards settle in on open (fade + 10px rise, 50ms stagger);
+- the map draws the lap sector by sector, a pressed sector redraws and a car dot runs round it;
+- points and lap-time lines reveal left to right;
+- segmented tabs get a sliding orange thumb;
+- podium steps rise (P1, then P2, then P3);
+- the next-session chip breathes.
+
+Under Reduce Motion, delays and loops are dropped too, so everything shows at once and nothing loops.
+To review with the user on the phone; trim anything that reads as decoration.
 
 ### 11.4 Settled during the build
 - Standings drops v3's points-trace chart (not in the mock); points charts stay on driver and team pages.

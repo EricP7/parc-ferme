@@ -13,6 +13,7 @@ import { Panel } from '../components/Panel'
 import { RaceHero } from '../components/RacePanels'
 import { Results } from '../components/Results'
 import { Schedule } from '../components/Schedule'
+import { Segmented } from '../components/Segmented'
 import { QueryStatus, Skeleton } from '../components/Status'
 import { isFinal, type Round, type WeekendSession } from '../data/calendar'
 import { fanName } from '../data/circuits'
@@ -134,19 +135,12 @@ export function RaceDetailScreen() {
 
       {tabs.length > 0 && active && (
         <>
-          <div className="tabs" role="tablist" aria-label="Session">
-            {tabs.map((t) => (
-              <button
-                key={t.session.session_key}
-                role="tab"
-                aria-selected={t === active}
-                className="tabs__tab"
-                onClick={() => setTab(t.session.session_key)}
-              >
-                {t.short}
-              </button>
-            ))}
-          </div>
+          <Segmented
+            label="Session"
+            items={tabs.map((t) => ({ key: t.session.session_key, label: t.short }))}
+            value={active.session.session_key}
+            onChange={setTab}
+          />
           <Panel key={active.session.session_key} title={active.session.session_name} className="race-result">
             {top.ready && top.top.length > 1 && <LapTrace session={active} numbers={top.top} drivers={top.drivers} />}
             <div role="tabpanel" aria-label={active.session.session_name}>

@@ -2,7 +2,7 @@
 // lap) in orange, numbered corners and the start/finish mark. Above it, S1–S3 buttons with real
 // sector times and tick bars; below it, the lap record (yellow) and the race distance.
 
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { useTask } from '../api/useQuery'
 import { loadCircuitMap, loadLapRecord, type CircuitMap as Map_ } from '../data/circuitMap'
 import { fmtDuration } from '../lib/format'
@@ -128,6 +128,8 @@ export function CircuitBlock({
   const q = useCircuitMap(circuitKey, year)
   const record = useTask(`record:v1:${circuitKey}`, DAY, () => loadLapRecord(circuitKey))
   const [sel, setSel] = useState<number | null>(null)
+  const [intro, setIntro] = useState(true)
+  const still = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const map = q.data
   const g = map ? geometry(map) : null
   const segs = map ? sectorPaths(map) : null
@@ -144,7 +146,10 @@ export function CircuitBlock({
               type="button"
               className="sector"
               aria-pressed={sel === i}
-              onClick={() => setSel(sel === i ? null : i)}
+              onClick={() => {
+                setIntro(false)
+                setSel(sel === i ? null : i)
+              }}
             >
               <span className="label">S{i + 1}</span>
               <span className="sector__time">{times ? times.times[i].toFixed(3) : '—'}</span>
@@ -163,14 +168,21 @@ export function CircuitBlock({
             {segs ? (
               segs.map((pts, i) => (
                 <path
-                  key={i}
-                  className={`cmap__line${sel == null || sel === i ? ' is-on' : ''}`}
+                  key={sel === i ? `${i}-sel` : i}
+                  className={`cmap__line${sel == null || sel === i ? ' is-on' : ''}${intro ? ' is-intro' : ''}${sel === i ? ' is-sel' : ''}`}
+                  style={{ '--seg': i } as CSSProperties}
+                  pathLength={1}
                   d={toPath(pts)}
                   strokeWidth={g.size * (sel === i ? 0.017 : 0.011)}
                 />
               ))
             ) : (
               <path className="cmap__line is-on" d={`${toPath(map.points)}Z`} strokeWidth={g.size * 0.012} />
+            )}
+            {segs && sel != null && !still && (
+              <circle key={`car-${sel}`} className="cmap__car" r={g.size * 0.014}>
+                <animateMotion dur={`${1.1 + segs[sel].length / map.points.length * 3}s`} repeatCount="indefinite" path={toPath(segs[sel])} />
+              </circle>
             )}
             {placeLabels(map, g).map((l) => (
               <text

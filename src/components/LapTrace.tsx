@@ -128,6 +128,7 @@ export function LapTrace({
             )}
           </g>
         ))}
+        <g className="draw">
         {[...channels].reverse().map((c) => (
           <g key={c.number}>
             <polyline
@@ -142,6 +143,7 @@ export function LapTrace({
               c.laps.map((l) => <circle key={l.n} cx={x(l.n)} cy={y(l.t)} r={2.2} fill={c.colour} />)}
           </g>
         ))}
+        </g>
         {active != null && <line className="laptrace__cross" x1={x(active)} x2={x(active)} y1={PAD.top} y2={H - PAD.bottom} />}
       </svg>
     </figure>
